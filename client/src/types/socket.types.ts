@@ -13,6 +13,18 @@ export interface NewRequestPayload {
 
 export interface ServerToClientEvents {
     [SOCKET_EVENTS.NEW_REQUEST]: (payload: NewRequestPayload) => void
+    [SOCKET_EVENTS.NEW_BID]: (payload: BidEventPayload) => void
+    [SOCKET_EVENTS.BID_ACCEPTED]: (payload: BidEventPayload) => void
+    [SOCKET_EVENTS.BID_REJECTED]: (payload: BidRejectedPayload) => void
 }
 
 export type ClientToServerEvents = Record<never, never>
+
+export interface BidEventPayload {
+    requestId: string
+    bidId: string
+}
+
+export interface BidRejectedPayload {
+    requestId: string
+}

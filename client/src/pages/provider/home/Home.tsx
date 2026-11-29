@@ -1,11 +1,12 @@
 import { AvailabilityToggle, RequestCard } from '@/components/providerHome'
-import { useAuth, useIncomingRequests, useSocket } from '@/hooks'
+import { useAuth, useSocket } from '@/hooks'
 import { setProviderOnlineStatus } from '@/services/userService'
+import { useProviderRequests } from '@/hooks/useProviderRequests'
 
 export function Home() {
     const { user, refreshUser } = useAuth()
     const { isConnected } = useSocket()
-    const requests = useIncomingRequests()
+    const { requests, isLoading, error, reload } = useProviderRequests()
 
     if (user?.role !== 'provider') return null
 
@@ -24,12 +25,16 @@ export function Home() {
 
             <h2 className='text-lg font-semibold'>Incoming requests</h2>
 
-            {requests.length === 0 ? (
-                <p className='text-sm text-gray-500'>
-                    No requests yet. Stay online to receive new ones.
+            {isLoading ? (
+                <p className='text-sm text-gray-500'>Loading requests...</p>
+            ) : error ? (
+                <p role='alert' className='text-sm text-red-700'>
+                    {error}
                 </p>
+            ) : requests.length === 0 ? (
+                <p className='text-sm text-gray-500'>No open requests. Stay online to receive new ones.</p>
             ) : (
-                requests.map((r) => <RequestCard key={r.requestId} request={r} />)
+                requests.map((r) => <RequestCard key={r.requestId} request={r} onBidPlaced={reload} />)
             )}
         </div>
     )

@@ -1,7 +1,6 @@
 export { useAuth } from './useAuth'
 export { useGeolocation } from './useGeolocation'
 export { useSocket } from './useSocket'
-export { useIncomingRequests } from './useIncomingRequests'
 export { useNearbyProviders } from './useNearbyProviders'
 export { useSelectedCategory } from './useSelectedCategory'
 export { useProviderRequests } from './useProviderRequests'

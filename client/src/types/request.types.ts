@@ -1,5 +1,6 @@
 import type { GeoPoint } from '@/types/auth.types'
 import type { ServiceCategory } from '@/constants/categories'
+import type { MyBid } from '@/types/bid.types'
 
 export type RequestMode = 'direct' | 'broadcast'
 export type RequestStatus = 'open' | 'closed' | 'expired'
@@ -35,4 +36,15 @@ export interface ServiceRequest {
     status: RequestStatus
     createdAt: string
     updatedAt: string
+}
+
+export interface IncomingRequest {
+    requestId: string
+    category: ServiceCategory
+    description: string
+    photoUrl?: string
+    mode: RequestMode
+    location: GeoPoint
+    createdAt: string
+    myBid: MyBid | null
 }

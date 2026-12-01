@@ -1,0 +1,83 @@
+import { useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { Button } from '@/components/ui'
+import { BidCard } from '@/components/waitingBids'
+import { CLIENT_HOME_PATH } from '@/constants/routes'
+import { useRequestBids } from '@/hooks'
+import { acceptBid } from '@/services/bidService'
+
+export function WaitingBids() {
+    const { requestId = '' } = useParams<{ requestId: string }>()
+    const { bids, isLoading, error, reload } = useRequestBids(requestId)
+
+    const [acceptingId, setAcceptingId] = useState<string | null>(null)
+    const [acceptError, setAcceptError] = useState('')
+
+    const hasAccepted = bids.some((bid) => bid.status === 'accepted')
+
+    const handleAccept = async (bidId: string) => {
+        setAcceptError('')
+        setAcceptingId(bidId)
+
+        try {
+            await acceptBid(bidId)
+        } catch (err) {
+            setAcceptError(err instanceof Error ? err.message : 'Could not accept this bid')
+        } finally {
+            setAcceptingId(null)
+            reload()
+        }
+    }
+
+    return (
+        <div className='mx-auto flex max-w-xl flex-col gap-4'>
+            <div>
+                <h2 className='text-lg font-semibold'>
+                    {hasAccepted ? 'Provider selected' : 'Waiting for bids'}
+                </h2>
+                <p className='text-sm text-gray-500'>
+                    {hasAccepted
+                        ? 'You accepted a bid for this request.'
+                        : 'Offers from providers appear here live. Cheapest first.'}
+                </p>
+            </div>
+
+            {acceptError && (
+                <p role='alert' className='rounded bg-red-50 px-3 py-2 text-sm text-red-700'>
+                    {acceptError}
+                </p>
+            )}
+
+            {isLoading ? (
+                <p className='text-sm text-gray-500'>Loading bids...</p>
+            ) : error ? (
+                <div className='flex flex-col items-start gap-2 rounded bg-red-50 px-3 py-2'>
+                    <p role='alert' className='text-sm text-red-700'>
+                        {error}
+                    </p>
+                    <Button type='button' onClick={reload}>
+                        Try again
+                    </Button>
+                </div>
+            ) : bids.length === 0 ? (
+                <p className='rounded bg-gray-50 px-3 py-2 text-sm text-gray-500'>
+                    No bids yet. Providers have been notified, offers will show up here.
+                </p>
+            ) : (
+                bids.map((bid) => (
+                    <BidCard
+                        key={bid._id}
+                        bid={bid}
+                        canAccept={!hasAccepted && acceptingId === null}
+                        isAccepting={acceptingId === bid._id}
+                        onAccept={handleAccept}
+                    />
+                ))
+            )}
+
+            <Link to={CLIENT_HOME_PATH} className='text-sm text-blue-600 underline'>
+                Back to home
+            </Link>
+        </div>
+    )
+}

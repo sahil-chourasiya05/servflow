@@ -1,4 +1,5 @@
 export type BidStatus = 'pending' | 'accepted' | 'rejected'
+import type { ServiceCategory } from '@/constants/categories'
 
 export interface PlaceBidInput {
     price: number
@@ -23,4 +24,15 @@ export interface MyBid {
     price: number
     etaMinutes: number
     status: BidStatus
+}
+
+export interface BidProvider {
+    _id: string
+    name: string
+    category: ServiceCategory
+    travelFee: number
+}
+
+export interface RequestBid extends Omit<Bid, 'provider'> {
+    provider: BidProvider
 }

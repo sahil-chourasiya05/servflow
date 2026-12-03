@@ -1,5 +1,6 @@
 import type { BidStatus } from '@/constants/bid.js'
 import { Document, Types } from 'mongoose'
+import type { OrderStatus } from '@/constants/order.js'
 
 export type UserRole = 'client' | 'provider'
 export type RequestMode = 'direct' | 'broadcast'
@@ -61,6 +62,21 @@ export interface IBid extends Document {
     etaMinutes: number
     note?: string
     status: BidStatus
+    createdAt: Date
+    updatedAt: Date
+}
+export interface IOrder extends Document {
+    _id: Types.ObjectId
+    request: Types.ObjectId
+    client: Types.ObjectId
+    provider: Types.ObjectId
+    bid: Types.ObjectId
+    price: number
+    etaMinutes: number
+    status: OrderStatus
+    startedAt?: Date
+    completedAt?: Date
+    cancelledAt?: Date
     createdAt: Date
     updatedAt: Date
 }

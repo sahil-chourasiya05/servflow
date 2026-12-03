@@ -2,11 +2,13 @@ import mongoose, { Types } from 'mongoose'
 import { Bid } from '@/models/Bid.js'
 import { ServiceRequest } from '@/models/ServiceRequest.js'
 import { ApiError } from '@/utils/ApiError.js'
-import type { IBid } from '@/types/index.js'
+import type { IBid, IOrder } from '@/types/index.js'
 import { emitBidAccepted, emitBidRejected } from '@/socket/bidSocket.js'
+import { Order } from '@/models/Order.js'
 
 interface AcceptBidResult {
     bid: IBid
+    order: IOrder
     rejectedProviderIds: string[]
 }
 
@@ -58,8 +60,24 @@ export const acceptBid = async (bidId: string, clientId: string): Promise<Accept
                 { session }
             )
 
+            const [order] = await Order.create(
+                [
+                    {
+                        request: request._id,
+                        client: request.client,
+                        provider: accepted.provider,
+                        bid: accepted._id,
+                        price: accepted.price,
+                        etaMinutes: accepted.etaMinutes,
+                    },
+                ],
+                { session }
+            )
+            if (!order) throw ApiError.internal('Could not create the order')
+
             result = {
                 bid: accepted,
+                order,
                 rejectedProviderIds: others.map((other) => other.provider.toString()),
             }
         })

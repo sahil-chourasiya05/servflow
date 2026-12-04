@@ -1,6 +1,7 @@
 import type { Server } from 'socket.io'
 import { SOCKET_EVENTS } from '@/socket/events.js'
 import { UserRole } from './models.types.js'
+import type { OrderStatus } from '@/constants/order.js'
 
 export interface NewRequestPayload {
     requestId: string
@@ -20,6 +21,7 @@ export interface ServerToClientEvents {
     [SOCKET_EVENTS.NEW_BID]: (payload: BidEventPayload) => void
     [SOCKET_EVENTS.BID_ACCEPTED]: (payload: BidEventPayload) => void
     [SOCKET_EVENTS.BID_REJECTED]: (payload: BidRejectedPayload) => void
+    [SOCKET_EVENTS.ORDER_UPDATED]: (payload: OrderUpdatedPayload) => void
 }
 
 export interface ClientToServerEvents { }
@@ -47,4 +49,10 @@ export interface BidEventPayload {
 
 export interface BidRejectedPayload {
     requestId: string
+}
+
+export interface OrderUpdatedPayload {
+    orderId: string
+    requestId: string
+    status: OrderStatus
 }

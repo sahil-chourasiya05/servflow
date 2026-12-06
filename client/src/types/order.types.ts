@@ -1,0 +1,31 @@
+import type { ServiceCategory } from '@/constants/categories'
+import type { GeoPoint } from '@/types/auth.types'
+
+export type OrderStatus = 'accepted' | 'in_progress' | 'completed' | 'cancelled'
+export type OrderAction = 'start' | 'complete' | 'cancel'
+
+export interface OrderParty {
+    _id: string
+    name: string
+    phone: string
+}
+
+export interface Order {
+    _id: string
+    request: {
+        _id: string
+        category: ServiceCategory
+        description: string
+        location: GeoPoint
+    }
+    client: OrderParty | string
+    provider: OrderParty | string
+    price: number
+    etaMinutes: number
+    status: OrderStatus
+    startedAt?: string
+    completedAt?: string
+    cancelledAt?: string
+    createdAt: string
+    updatedAt: string
+}

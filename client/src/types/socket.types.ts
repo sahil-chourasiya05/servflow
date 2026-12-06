@@ -1,5 +1,6 @@
 import { SOCKET_EVENTS } from '@/socket/events'
 import type { GeoPoint } from '@/types/auth.types'
+import type { OrderStatus } from '@/types/order.types'
 
 export interface NewRequestPayload {
     requestId: string
@@ -16,6 +17,7 @@ export interface ServerToClientEvents {
     [SOCKET_EVENTS.NEW_BID]: (payload: BidEventPayload) => void
     [SOCKET_EVENTS.BID_ACCEPTED]: (payload: BidEventPayload) => void
     [SOCKET_EVENTS.BID_REJECTED]: (payload: BidRejectedPayload) => void
+    [SOCKET_EVENTS.ORDER_UPDATED]: (payload: OrderUpdatedPayload) => void
 }
 
 export type ClientToServerEvents = Record<never, never>
@@ -27,4 +29,10 @@ export interface BidEventPayload {
 
 export interface BidRejectedPayload {
     requestId: string
+}
+
+export interface OrderUpdatedPayload {
+    orderId: string
+    requestId: string
+    status: OrderStatus
 }

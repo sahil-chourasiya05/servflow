@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useParams, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui'
 import { BidCard } from '@/components/waitingBids'
-import { CLIENT_HOME_PATH } from '@/constants/routes'
+import { CLIENT_HOME_PATH, CLIENT_ORDERS_PATH } from '@/constants/routes'
 import { useRequestBids } from '@/hooks'
 import { acceptBid } from '@/services/bidService'
+
 
 export function WaitingBids() {
     const { requestId = '' } = useParams<{ requestId: string }>()
@@ -12,6 +13,8 @@ export function WaitingBids() {
 
     const [acceptingId, setAcceptingId] = useState<string | null>(null)
     const [acceptError, setAcceptError] = useState('')
+
+    const navigate = useNavigate()
 
     const hasAccepted = bids.some((bid) => bid.status === 'accepted')
 
@@ -21,6 +24,7 @@ export function WaitingBids() {
 
         try {
             await acceptBid(bidId)
+            navigate(CLIENT_ORDERS_PATH)
         } catch (err) {
             setAcceptError(err instanceof Error ? err.message : 'Could not accept this bid')
         } finally {

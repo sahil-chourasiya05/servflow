@@ -1,0 +1,102 @@
+import { Button } from '@/components/ui'
+import { getCategoryLabel } from '@/constants/categories'
+import type { UserRole } from '@/types/auth.types'
+import type { Order, OrderAction, OrderStatus } from '@/types/order.types'
+import { OrderStatusBadge } from '../OrderStatusBadge/OrderStatusBadge'
+
+interface ActionButton {
+    action: OrderAction
+    label: string
+}
+
+const ACTIONS: Record<OrderStatus, Record<UserRole, ActionButton[]>> = {
+    accepted: {
+        client: [{ action: 'cancel', label: 'Cancel order' }],
+        provider: [
+            { action: 'start', label: 'Start job' },
+            { action: 'cancel', label: 'Cancel' },
+        ],
+    },
+    in_progress: {
+        client: [],
+        provider: [{ action: 'complete', label: 'Mark completed' }],
+    },
+    completed: { client: [], provider: [] },
+    cancelled: { client: [], provider: [] },
+}
+
+interface OrderCardProps {
+    order: Order
+    role: UserRole
+    pendingAction: OrderAction | null
+    onAction: (orderId: string, action: OrderAction) => void
+}
+
+export function OrderCard({ order, role, pendingAction, onAction }: OrderCardProps) {
+    const other = role === 'client' ? order.provider : order.client
+    const otherParty = typeof other === 'string' ? null : other
+
+    const handleClick = (action: OrderAction) => {
+        if (action === 'cancel' && !window.confirm('Cancel this order?')) return
+        onAction(order._id, action)
+    }
+
+    return (
+        <div className='rounded bg-white p-4 shadow'>
+            <div className='flex items-start justify-between gap-3'>
+                <div>
+                    <p className='font-medium'>{getCategoryLabel(order.request.category)}</p>
+                    <p className='text-xs text-gray-500'>
+                        {new Date(order.createdAt).toLocaleString()}
+                    </p>
+                </div>
+                <OrderStatusBadge status={order.status} />
+            </div>
+
+            <p className='mt-2 text-sm text-gray-700'>{order.request.description}</p>
+
+            {otherParty && (
+                <p className='mt-3 text-sm'>
+                    <span className='text-gray-500'>{role === 'client' ? 'Provider: ' : 'Client: '}</span>
+                    {otherParty.name} ·{' '}
+                    <a href={`tel:${otherParty.phone}`} className='text-blue-600 underline'>
+                        {otherParty.phone}
+                    </a>
+                </p>
+            )}
+
+            <div className='mt-2 flex items-baseline gap-4'>
+                <span className='text-lg font-semibold'>₹{order.price}</span>
+                <span className='text-sm text-gray-600'>arrival in {order.etaMinutes} min</span>
+            </div>
+
+            {ACTIONS[order.status][role].length > 0 && (
+                <div className='mt-4 flex gap-2'>
+                    {ACTIONS[order.status][role].map(({ action, label }) =>
+                        action === 'cancel' ? (
+                            <button
+                                key={action}
+                                type='button'
+                                disabled={pendingAction !== null}
+                                onClick={() => handleClick(action)}
+                                className='rounded border border-gray-300 px-4 py-2 text-sm hover:bg-gray-50 disabled:opacity-60'
+                            >
+                                {pendingAction === action ? 'Please wait...' : label}
+                            </button>
+                        ) : (
+                            <Button
+                                key={action}
+                                type='button'
+                                disabled={pendingAction !== null}
+                                isLoading={pendingAction === action}
+                                onClick={() => handleClick(action)}
+                            >
+                                {label}
+                            </Button>
+                        )
+                    )}
+                </div>
+            )}
+        </div>
+    )
+}

@@ -80,3 +80,13 @@ export interface IOrder extends Document {
     createdAt: Date
     updatedAt: Date
 }
+export interface IReview extends Document {
+    _id: Types.ObjectId
+    order: Types.ObjectId
+    client: Types.ObjectId
+    provider: Types.ObjectId
+    rating: number
+    comment?: string
+    createdAt: Date
+    updatedAt: Date
+}

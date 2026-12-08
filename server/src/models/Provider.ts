@@ -39,6 +39,16 @@ const providerSchema = new Schema<IProvider>({
             }
         }
     },
+    ratingSum: {
+        type: Number,
+        default: 0,
+        min: 0
+    },
+    ratingCount: {
+        type: Number,
+        default: 0,
+        min: 0
+    },
 })
 
 providerSchema.index({

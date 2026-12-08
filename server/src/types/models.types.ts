@@ -37,6 +37,8 @@ export interface IProvider extends IUser {
         type: 'Point'
         coordinates: [number, number]
     }
+    ratingSum: number
+    ratingCount: number
 }
 export interface IServiceRequest extends Document {
     _id: Types.ObjectId

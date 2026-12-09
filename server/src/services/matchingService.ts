@@ -1,5 +1,6 @@
 import { Provider } from '@/models/Provider.js'
 import { calculateDistanceKm } from '@/utils/distance.js'
+import { getRatingAverage } from '@/utils/rating.js'
 
 const MAX_RESULTS = 50
 
@@ -16,6 +17,8 @@ export interface NearbyProvider {
     category: string
     travelFee: number
     distanceKm: number
+    ratingAverage: number | null
+    ratingCount: number
 }
 
 export const findNearbyProviders = async ({
@@ -37,7 +40,7 @@ export const findNearbyProviders = async ({
             },
         },
     })
-        .select('name category travelFee location')
+        .select('name category travelFee location ratingSum ratingCount')
         .limit(MAX_RESULTS)
 
     return providers.map((provider) => ({
@@ -55,5 +58,7 @@ export const findNearbyProviders = async ({
                     }
                 ) * 10
             ) / 10,
+        ratingAverage: getRatingAverage(provider.ratingSum, provider.ratingCount),
+        ratingCount: provider.ratingCount ?? 0,
     }))
 }

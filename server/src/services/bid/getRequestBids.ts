@@ -2,6 +2,16 @@ import { Types } from 'mongoose'
 import { Bid } from '@/models/Bid.js'
 import { ServiceRequest } from '@/models/ServiceRequest.js'
 import { ApiError } from '@/utils/ApiError.js'
+import { getRatingAverage } from '@/utils/rating.js'
+
+interface PopulatedProvider {
+    _id: Types.ObjectId
+    name: string
+    category: string
+    travelFee: number
+    ratingSum?: number
+    ratingCount?: number
+}
 
 export const getRequestBids = async (requestId: string, clientId: string) => {
     if (!Types.ObjectId.isValid(requestId)) {
@@ -11,7 +21,23 @@ export const getRequestBids = async (requestId: string, clientId: string) => {
     const request = await ServiceRequest.findOne({ _id: requestId, client: clientId })
     if (!request) throw ApiError.notFound('Request not found')
 
-    return Bid.find({ request: requestId })
-        .populate('provider', 'name role category travelFee')
+    const bids = await Bid.find({ request: requestId })
+        .populate<{ provider: PopulatedProvider }>(
+            'provider',
+            'name category travelFee ratingSum ratingCount'
+        )
         .sort({ price: 1 })
+        .lean()
+
+    return bids.map(({ provider, ...bid }) => ({
+        ...bid,
+        provider: {
+            _id: provider._id,
+            name: provider.name,
+            category: provider.category,
+            travelFee: provider.travelFee,
+            ratingAverage: getRatingAverage(provider.ratingSum, provider.ratingCount),
+            ratingCount: provider.ratingCount ?? 0,
+        },
+    }))
 }

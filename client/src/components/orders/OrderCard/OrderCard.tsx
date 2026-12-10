@@ -3,6 +3,8 @@ import { getCategoryLabel } from '@/constants/categories'
 import type { UserRole } from '@/types/auth.types'
 import type { Order, OrderAction, OrderStatus } from '@/types/order.types'
 import { OrderStatusBadge } from '../OrderStatusBadge/OrderStatusBadge'
+import { MAX_RATING } from '@/constants/review'
+import { ReviewForm } from '../ReviewForm/ReviewForm'
 
 interface ActionButton {
     action: OrderAction
@@ -30,9 +32,10 @@ interface OrderCardProps {
     role: UserRole
     pendingAction: OrderAction | null
     onAction: (orderId: string, action: OrderAction) => void
+    onReviewed: () => void
 }
 
-export function OrderCard({ order, role, pendingAction, onAction }: OrderCardProps) {
+export function OrderCard({ order, role, pendingAction, onAction, onReviewed }: OrderCardProps) {
     const other = role === 'client' ? order.provider : order.client
     const otherParty = typeof other === 'string' ? null : other
 
@@ -64,11 +67,32 @@ export function OrderCard({ order, role, pendingAction, onAction }: OrderCardPro
                     </a>
                 </p>
             )}
-
+            
             <div className='mt-2 flex items-baseline gap-4'>
                 <span className='text-lg font-semibold'>₹{order.price}</span>
                 <span className='text-sm text-gray-600'>arrival in {order.etaMinutes} min</span>
             </div>
+
+            {order.status === 'completed' && (
+                <div className='mt-4 border-t pt-3'>
+                    {order.review ? (
+                        <div className='text-sm'>
+                            <p className='text-amber-600'>
+                                {'★'.repeat(order.review.rating)}
+                                {'☆'.repeat(MAX_RATING - order.review.rating)}
+                                <span className='ml-2 text-gray-500'>
+                                    {role === 'client' ? 'Your rating' : 'Client rating'}
+                                </span>
+                            </p>
+                            {order.review.comment && <p className='mt-1 text-gray-700'>{order.review.comment}</p>}
+                        </div>
+                    ) : role === 'client' ? (
+                        <ReviewForm orderId={order._id} onSubmitted={onReviewed} />
+                    ) : (
+                        <p className='text-sm text-gray-500'>Waiting for the client to rate this job.</p>
+                    )}
+                </div>
+            )}
 
             {ACTIONS[order.status][role].length > 0 && (
                 <div className='mt-4 flex gap-2'>

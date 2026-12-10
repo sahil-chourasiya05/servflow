@@ -60,6 +60,7 @@ export function OrderList({ role }: { role: UserRole }) {
                         role={role}
                         pendingAction={pending?.orderId === order._id ? pending.action : null}
                         onAction={handleAction}
+                        onReviewed={reload}
                     />
                 ))
             )}

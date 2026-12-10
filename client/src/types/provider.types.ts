@@ -13,4 +13,6 @@ export interface NearbyProvider {
     category: ServiceCategory
     travelFee: number
     distanceKm: number
+    ratingAverage: number | null
+    ratingCount: number
 }

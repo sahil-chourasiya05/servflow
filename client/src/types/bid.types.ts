@@ -31,6 +31,8 @@ export interface BidProvider {
     name: string
     category: ServiceCategory
     travelFee: number
+    ratingAverage: number | null
+    ratingCount: number
 }
 
 export interface RequestBid extends Omit<Bid, 'provider'> {

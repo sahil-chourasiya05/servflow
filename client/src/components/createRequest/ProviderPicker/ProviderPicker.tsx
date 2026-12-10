@@ -1,5 +1,6 @@
 import { Button } from '@/components/ui'
 import type { NearbyProvider } from '@/types/provider.types'
+import { RatingStars } from '@/components/common'
 
 interface ProviderPickerProps {
     providers: NearbyProvider[]
@@ -77,8 +78,11 @@ export function ProviderPicker({
                                     onChange={() => onToggle(provider.id)}
                                 />
                                 <span className='flex-1 text-sm font-medium'>{provider.name}</span>
-                                <span className='text-xs text-gray-500'>
-                                    {provider.distanceKm} km away · ₹{provider.travelFee}
+                                <span className='flex flex-col items-end gap-0.5'>
+                                    <span className='text-xs text-gray-500'>
+                                        {provider.distanceKm} km away · ₹{provider.travelFee}
+                                    </span>
+                                    <RatingStars average={provider.ratingAverage} count={provider.ratingCount} />
                                 </span>
                             </label>
                         </li>

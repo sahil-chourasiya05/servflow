@@ -92,3 +92,11 @@ export interface IReview extends Document {
     createdAt: Date
     updatedAt: Date
 }
+export interface IMessage extends Document {
+    _id: Types.ObjectId
+    order: Types.ObjectId
+    sender: Types.ObjectId
+    text: string
+    createdAt: Date
+    updatedAt: Date
+}

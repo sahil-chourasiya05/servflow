@@ -4,4 +4,5 @@ export const SOCKET_EVENTS = {
     BID_ACCEPTED: 'bid:accepted',
     BID_REJECTED: 'bid:rejected',
     ORDER_UPDATED: 'order:updated',
+    MESSAGE_NEW: 'message:new',
 } as const

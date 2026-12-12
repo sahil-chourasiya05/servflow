@@ -4,6 +4,7 @@ import { Order } from '@/models/Order.js'
 import { MAX_MESSAGE_LENGTH } from '@/constants/chat.js'
 import { ApiError } from '@/utils/ApiError.js'
 import { toMessageDto } from './toMessageDto.js'
+import { emitNewMessage } from '@/socket/chatSocket.js'
 
 interface SendMessageInput {
     orderId: string
@@ -35,5 +36,9 @@ export const sendMessage = async ({ orderId, userId, text }: SendMessageInput) =
 
     const message = await Message.create({ order: order._id, sender: userId, text })
 
-    return toMessageDto(message)
+    const dto = toMessageDto(message)
+
+    emitNewMessage(order.client.toString(), order.provider.toString(), dto)
+
+    return dto
 }

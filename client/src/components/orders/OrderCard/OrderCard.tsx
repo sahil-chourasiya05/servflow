@@ -5,6 +5,8 @@ import type { Order, OrderAction, OrderStatus } from '@/types/order.types'
 import { OrderStatusBadge } from '../OrderStatusBadge/OrderStatusBadge'
 import { MAX_RATING } from '@/constants/review'
 import { ReviewForm } from '../ReviewForm/ReviewForm'
+import { useState } from 'react'
+import { ChatBox } from '../ChatBox/ChatBox'
 
 interface ActionButton {
     action: OrderAction
@@ -38,6 +40,7 @@ interface OrderCardProps {
 export function OrderCard({ order, role, pendingAction, onAction, onReviewed }: OrderCardProps) {
     const other = role === 'client' ? order.provider : order.client
     const otherParty = typeof other === 'string' ? null : other
+    const [isChatOpen, setIsChatOpen] = useState(false)
 
     const handleClick = (action: OrderAction) => {
         if (action === 'cancel' && !window.confirm('Cancel this order?')) return
@@ -67,7 +70,7 @@ export function OrderCard({ order, role, pendingAction, onAction, onReviewed }: 
                     </a>
                 </p>
             )}
-            
+
             <div className='mt-2 flex items-baseline gap-4'>
                 <span className='text-lg font-semibold'>₹{order.price}</span>
                 <span className='text-sm text-gray-600'>arrival in {order.etaMinutes} min</span>
@@ -121,6 +124,22 @@ export function OrderCard({ order, role, pendingAction, onAction, onReviewed }: 
                     )}
                 </div>
             )}
+            <div className='mt-3'>
+                <button
+                    type='button'
+                    onClick={() => setIsChatOpen((open) => !open)}
+                    className='text-sm text-blue-600 underline'
+                >
+                    {isChatOpen ? 'Hide chat' : 'Chat'}
+                </button>
+
+                {isChatOpen && (
+                    <ChatBox
+                        orderId={order._id}
+                        canSend={order.status === 'accepted' || order.status === 'in_progress'}
+                    />
+                )}
+            </div>
         </div>
     )
 }

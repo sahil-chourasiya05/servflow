@@ -22,6 +22,7 @@ export interface ServerToClientEvents {
     [SOCKET_EVENTS.BID_ACCEPTED]: (payload: BidEventPayload) => void
     [SOCKET_EVENTS.BID_REJECTED]: (payload: BidRejectedPayload) => void
     [SOCKET_EVENTS.ORDER_UPDATED]: (payload: OrderUpdatedPayload) => void
+    [SOCKET_EVENTS.MESSAGE_NEW]: (payload: NewMessagePayload) => void
 }
 
 export interface ClientToServerEvents { }
@@ -55,4 +56,12 @@ export interface OrderUpdatedPayload {
     orderId: string
     requestId: string
     status: OrderStatus
+}
+
+export interface NewMessagePayload {
+    id: string
+    orderId: string
+    senderId: string
+    text: string
+    createdAt: Date
 }

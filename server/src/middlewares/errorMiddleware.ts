@@ -1,6 +1,8 @@
 import { Request, Response, NextFunction } from 'express'
 import { Error as MongooseError } from 'mongoose'
 import { ApiError } from '@/utils/ApiError.js'
+import multer from 'multer'
+import { MAX_UPLOAD_SIZE_BYTES } from '@/constants/upload.js'
 
 export const notFoundHandler = (req: Request, res: Response, next: NextFunction) => {
     next(ApiError.notFound(`Route not found: ${req.method} ${req.originalUrl}`))
@@ -36,6 +38,16 @@ export const errorMiddleware = (
         return res.status(400).json({
             success: false,
             message: `Invalid ${err.path}`,
+        })
+    }
+
+    if (err instanceof multer.MulterError) {
+        return res.status(400).json({
+            success: false,
+            message:
+                err.code === 'LIMIT_FILE_SIZE'
+                    ? `Image must be smaller than ${MAX_UPLOAD_SIZE_BYTES / 1024 / 1024} MB`
+                    : 'Invalid upload',
         })
     }
 

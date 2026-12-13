@@ -8,7 +8,7 @@ export const getMyOrders = async (userId: string, role: UserRole) => {
     const orders = await Order.find(isClient ? { client: userId } : { provider: userId })
         .sort({ createdAt: -1 })
         .limit(50)
-        .populate('request', 'category description location')
+        .populate('request', 'category description photoUrl location')
         .populate(
             isClient
                 ? { path: 'provider', select: 'name phone role category' }

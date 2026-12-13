@@ -8,7 +8,7 @@ import requestRoutes from '@/routes/requestRoutes.js'
 import providerRoutes from '@/routes/providerRoutes.js'
 import bidRoutes from '@/routes/bidRoutes.js'
 import orderRoutes from './routes/orderRoutes.js'
-
+import uploadRoutes from './routes/uploadRoutes.js'
 
 const app: Application = express()
 
@@ -26,7 +26,7 @@ app.use('/api/requests', requestRoutes)
 app.use('/api/providers', providerRoutes)
 app.use('/api/bids', bidRoutes)
 app.use('/api/orders', orderRoutes)
-
+app.use('/api/uploads', uploadRoutes)
 app.use(notFoundHandler)
 app.use(errorMiddleware)
 

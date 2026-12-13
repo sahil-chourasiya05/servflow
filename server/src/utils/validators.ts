@@ -1,5 +1,6 @@
 import { isServiceCategory, type ServiceCategory } from '@/constants/categories.js'
 import { ApiError } from '@/utils/ApiError.js'
+import { env } from '@/config/env.js'
 
 export function assertValidCategory(category: unknown): asserts category is ServiceCategory {
     if (!isServiceCategory(category)) {
@@ -33,5 +34,15 @@ export const assertValidRadius = (radiusKm: unknown): void => {
         radiusKm > 50
     ) {
         throw ApiError.badRequest('Radius must be between 1 and 50 km')
+    }
+}
+
+export const assertValidPhotoUrl = (photoUrl: unknown): void => {
+    if (photoUrl === undefined || photoUrl === null || photoUrl === '') return
+
+    const allowedPrefix = `https://res.cloudinary.com/${env.CLOUDINARY.cloudName}/`
+
+    if (typeof photoUrl !== 'string' || photoUrl.length > 500 || !photoUrl.startsWith(allowedPrefix)) {
+        throw ApiError.badRequest('Invalid photo')
     }
 }

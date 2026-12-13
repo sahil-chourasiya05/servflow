@@ -4,7 +4,7 @@ import { ApiResponse } from '@/utils/ApiResponse.js'
 import { createServiceRequest, getIncomingRequests } from '@/services/requestService.js'
 
 export const createRequest = asyncHandler(async (req: Request, res: Response) => {
-    const { category, description, mode, targetProviders, longitude, latitude, radiusKm } =
+    const { category, description, mode, targetProviders, longitude, latitude, radiusKm, photoUrl } =
         req.body
 
     const request = await createServiceRequest({
@@ -16,6 +16,7 @@ export const createRequest = asyncHandler(async (req: Request, res: Response) =>
         longitude,
         latitude,
         radiusKm,
+        photoUrl,
     })
 
     res.status(201).json(new ApiResponse(201, 'Service request created successfully', request))

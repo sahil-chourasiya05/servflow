@@ -8,6 +8,7 @@ import {
     assertValidCategory,
     assertValidCoordinates,
     assertValidRadius,
+    assertValidPhotoUrl
 } from '@/utils/validators.js'
 import { Bid } from '@/models/Bid.js'
 
@@ -22,6 +23,7 @@ interface CreateRequestInput {
     longitude: number
     latitude: number
     radiusKm?: number
+    photoUrl?: string
 }
 
 const resolveDirectProviders = async (
@@ -78,6 +80,7 @@ export const createServiceRequest = async (input: CreateRequestInput) => {
         longitude,
         latitude,
         radiusKm = 5,
+        photoUrl,
     } = input
 
     if (mode !== 'direct' && mode !== 'broadcast') {
@@ -90,6 +93,7 @@ export const createServiceRequest = async (input: CreateRequestInput) => {
             `Description must be at least ${MIN_DESCRIPTION_LENGTH} characters`
         )
     }
+    assertValidPhotoUrl(photoUrl)
 
     const finalTargetProviders =
         mode === 'direct'
@@ -106,6 +110,7 @@ export const createServiceRequest = async (input: CreateRequestInput) => {
             type: 'Point',
             coordinates: [longitude, latitude],
         },
+        photoUrl: photoUrl || undefined,
     })
 
     emitNewRequest(request)

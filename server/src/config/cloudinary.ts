@@ -8,13 +8,20 @@ cloudinary.config({
     api_secret: env.CLOUDINARY.apiSecret
 })
 
-const uploadOnCloudinary = async (filePath: string): Promise<string | null> => {
+const uploadOnCloudinary = async (filePath: string, folder = 'servflow'): Promise<string | null> => {
     if (!filePath) {
         return null
     }
 
     try {
-        const result = await cloudinary.uploader.upload(filePath)
+        const result = await cloudinary.uploader.upload(filePath, {
+            folder,
+            resource_type: 'image',
+            transformation: [
+                { width: 1600, height: 1600, crop: 'limit' },
+                { quality: 'auto', fetch_format: 'auto' },
+            ],
+        })
         return result.secure_url
     } catch (error) {
         console.error('Cloudinary upload failed:', error)

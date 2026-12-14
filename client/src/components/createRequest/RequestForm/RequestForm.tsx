@@ -8,6 +8,7 @@ import { createRequest } from '@/services/requestService'
 import type { CreateRequestInput, RequestMode, ServiceRequest } from '@/types/request.types'
 import { ModeSelector } from '../ModeSelector/ModeSelector'
 import { ProviderPicker } from '../ProviderPicker/ProviderPicker'
+import { PhotoUpload } from '../PhotoUpload/PhotoUpload'
 
 const RADIUS_OPTIONS = RADIUS_OPTIONS_KM.map((km) => ({ value: String(km), label: `${km} km` }))
 
@@ -33,6 +34,8 @@ export function RequestForm({ category, onCreated }: RequestFormProps) {
     const [errors, setErrors] = useState<FormErrors>({})
     const [submitError, setSubmitError] = useState('')
     const [isSubmitting, setIsSubmitting] = useState(false)
+    const [photoUrl, setPhotoUrl] = useState<string | null>(null)
+    const [isPhotoUploading, setIsPhotoUploading] = useState(false)
 
     const nearby = useNearbyProviders(
         mode === 'direct' && location
@@ -71,6 +74,7 @@ export function RequestForm({ category, onCreated }: RequestFormProps) {
 
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault()
+        if (isPhotoUploading) return
         setSubmitError('')
 
         const nextErrors = validate()
@@ -80,6 +84,7 @@ export function RequestForm({ category, onCreated }: RequestFormProps) {
         const base = {
             category,
             description: description.trim(),
+            photoUrl: photoUrl ?? undefined,
             longitude: location.coordinates[0],
             latitude: location.coordinates[1],
         }
@@ -165,7 +170,13 @@ export function RequestForm({ category, onCreated }: RequestFormProps) {
                 error={errors.description}
             />
 
-            <Button type='submit' isLoading={isSubmitting}>
+            <PhotoUpload
+                value={photoUrl}
+                onChange={setPhotoUrl}
+                onUploadingChange={setIsPhotoUploading}
+            />
+
+            <Button type='submit' isLoading={isSubmitting} disabled={isPhotoUploading}>
                 {submitLabel}
             </Button>
         </form>

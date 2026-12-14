@@ -10,6 +10,7 @@ interface CreateRequestBase {
     description: string
     longitude: number
     latitude: number
+    photoUrl?: string
 }
 
 export interface CreateBroadcastRequestInput extends CreateRequestBase {

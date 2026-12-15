@@ -7,6 +7,7 @@ import { MAX_RATING } from '@/constants/review'
 import { ReviewForm } from '../ReviewForm/ReviewForm'
 import { useState } from 'react'
 import { ChatBox } from '../ChatBox/ChatBox'
+import { PhotoThumbnail } from '@/components/common'
 
 interface ActionButton {
     action: OrderAction
@@ -60,6 +61,9 @@ export function OrderCard({ order, role, pendingAction, onAction, onReviewed }: 
             </div>
 
             <p className='mt-2 text-sm text-gray-700'>{order.request.description}</p>
+            {order.request.photoUrl && (
+                <PhotoThumbnail src={order.request.photoUrl} alt='Problem photo' />
+            )}
 
             {otherParty && (
                 <p className='mt-3 text-sm'>

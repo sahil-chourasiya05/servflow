@@ -3,6 +3,7 @@ import { Button } from '@/components/ui'
 import { getCategoryLabel } from '@/constants/categories'
 import type { IncomingRequest } from '@/types/request.types'
 import { PlaceBidForm } from '../PlaceBidForm/PlaceBidForm'
+import { PhotoThumbnail } from '@/components/common'
 
 interface RequestCardProps {
     request: IncomingRequest
@@ -22,6 +23,7 @@ export function RequestCard({ request, onBidPlaced }: RequestCardProps) {
                 </span>
             </div>
             <p className='mt-2 text-sm text-gray-700'>{request.description}</p>
+            {request.photoUrl && <PhotoThumbnail src={request.photoUrl} alt='Problem photo' />}
             <span className='mt-3 inline-block rounded bg-blue-50 px-2 py-1 text-xs text-blue-700'>
                 {request.mode === 'direct' ? 'Sent to you directly' : 'Nearby request'}
             </span>

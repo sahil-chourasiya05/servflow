@@ -18,6 +18,7 @@ export interface Order {
         category: ServiceCategory
         description: string
         location: GeoPoint
+        photoUrl?: string
     }
     client: OrderParty | string
     provider: OrderParty | string

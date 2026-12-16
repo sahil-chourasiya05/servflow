@@ -22,6 +22,9 @@ const providerSchema = new Schema<IProvider>({
         type: Boolean,
         default: false,
     },
+    lastSeenAt: {
+        type: Date
+    },
     location: {
         type: {
             type: String,

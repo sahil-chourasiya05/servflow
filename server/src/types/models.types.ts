@@ -33,6 +33,7 @@ export interface IProvider extends IUser {
     category: string
     travelFee: number
     isOnline: boolean
+    lastSeenAt?: Date
     location: {
         type: 'Point'
         coordinates: [number, number]

@@ -19,6 +19,7 @@ export interface NearbyProvider {
     distanceKm: number
     ratingAverage: number | null
     ratingCount: number
+    lastSeenAt: Date | null
 }
 
 export const findNearbyProviders = async ({
@@ -40,7 +41,7 @@ export const findNearbyProviders = async ({
             },
         },
     })
-        .select('name category travelFee location ratingSum ratingCount')
+        .select('name category travelFee location ratingSum ratingCount lastSeenAt')
         .limit(MAX_RESULTS)
 
     return providers.map((provider) => ({
@@ -60,5 +61,6 @@ export const findNearbyProviders = async ({
             ) / 10,
         ratingAverage: getRatingAverage(provider.ratingSum, provider.ratingCount),
         ratingCount: provider.ratingCount ?? 0,
+        lastSeenAt: provider.lastSeenAt ?? null,
     }))
 }

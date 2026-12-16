@@ -1,6 +1,7 @@
 import { Button } from '@/components/ui'
 import type { NearbyProvider } from '@/types/provider.types'
 import { RatingStars } from '@/components/common'
+import { formatLastSeen } from '@/utils/time'
 
 interface ProviderPickerProps {
     providers: NearbyProvider[]
@@ -83,6 +84,7 @@ export function ProviderPicker({
                                         {provider.distanceKm} km away · ₹{provider.travelFee}
                                     </span>
                                     <RatingStars average={provider.ratingAverage} count={provider.ratingCount} />
+                                    <span className='text-xs text-gray-500'>{formatLastSeen(provider.lastSeenAt)}</span>
                                 </span>
                             </label>
                         </li>

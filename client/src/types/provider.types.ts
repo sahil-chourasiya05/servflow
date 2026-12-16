@@ -15,4 +15,5 @@ export interface NearbyProvider {
     distanceKm: number
     ratingAverage: number | null
     ratingCount: number
+    lastSeenAt: string | null
 }

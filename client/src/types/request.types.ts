@@ -35,6 +35,7 @@ export interface ServiceRequest {
     targetProviders: string[]
     location: GeoPoint
     status: RequestStatus
+    expiresAt: string
     createdAt: string
     updatedAt: string
 }

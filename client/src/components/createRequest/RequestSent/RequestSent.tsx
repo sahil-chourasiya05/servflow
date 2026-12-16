@@ -14,6 +14,15 @@ export function RequestSent({ request }: { request: ServiceRequest }) {
                 Your {getCategoryLabel(request.category).toLowerCase()} request was sent to {count}{' '}
                 {audience} {count === 1 ? 'provider' : 'providers'}.
             </p>
+            <p className='mt-1 text-xs text-gray-500'>
+                Open until{' '}
+                {new Date(request.expiresAt).toLocaleString([], {
+                    day: 'numeric',
+                    month: 'short',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                })}
+            </p>
             <div className='mt-4 flex justify-center gap-3'>
                 <Link
                     to={getRequestBidsPath(request._id)}

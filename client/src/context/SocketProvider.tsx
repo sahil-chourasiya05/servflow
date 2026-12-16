@@ -4,14 +4,17 @@ import { useAuth } from '@/hooks/useAuth'
 import { socket } from '@/socket/socket'
 
 export function SocketProvider({ children }: { children: ReactNode }) {
-    const { user } = useAuth()
+    const { user, refreshUser } = useAuth()
     const userId = user?._id
     const [isConnected, setIsConnected] = useState(false)
 
     useEffect(() => {
         if (!userId) return
 
-        const onConnect = () => setIsConnected(true)
+        const onConnect = () => {
+            setIsConnected(true)
+            void refreshUser()
+        }
         const onDisconnect = () => setIsConnected(false)
         const onError = (err: Error) => console.error('Socket error:', err.message)
 
@@ -26,7 +29,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
             socket.off('connect_error', onError)
             socket.disconnect()
         }
-    }, [userId])
+    }, [userId, refreshUser])
 
     const value = useMemo<SocketContextValue>(() => ({ socket, isConnected }), [isConnected])
 

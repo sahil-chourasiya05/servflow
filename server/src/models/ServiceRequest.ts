@@ -58,11 +58,15 @@ const serviceRequestSchema = new Schema<IServiceRequest>(
             enum: ['open', 'closed', 'expired'],
             default: 'open',
         },
+        expiresAt: {
+            type: Date,
+            required: true
+        },
     },
     { timestamps: true }
 )
 
 serviceRequestSchema.index({ location: '2dsphere' })
-serviceRequestSchema.index({ category: 1, status: 1, createdAt: -1 })
+serviceRequestSchema.index({ category: 1, status: 1, createdAt: -1, expiresAt: 1 })
 
 export const ServiceRequest = model<IServiceRequest>('ServiceRequest', serviceRequestSchema)

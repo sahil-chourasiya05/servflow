@@ -54,6 +54,7 @@ export interface IServiceRequest extends Document {
         coordinates: [number, number]
     }
     status: RequestStatus
+    expiresAt: Date
     createdAt: Date
     updatedAt: Date
 }

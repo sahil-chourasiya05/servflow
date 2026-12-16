@@ -24,6 +24,10 @@ export const placeBid = async ({ requestId, providerId, price, etaMinutes, note 
         throw ApiError.badRequest('This request is no longer open')
     }
 
+    if (request.expiresAt <= new Date()) {
+        throw ApiError.badRequest('This request has expired')
+    }
+
     const isTarget = request.targetProviders?.some((id) => id.toString() === providerId)
     if (!isTarget) throw ApiError.forbidden('This request was not sent to you')
 

@@ -11,6 +11,7 @@ import {
     assertValidPhotoUrl
 } from '@/utils/validators.js'
 import { Bid } from '@/models/Bid.js'
+import { REQUEST_EXPIRY_MS } from '@/constants/request.js'
 
 const MIN_DESCRIPTION_LENGTH = 10
 
@@ -106,6 +107,7 @@ export const createServiceRequest = async (input: CreateRequestInput) => {
         description: description.trim(),
         mode,
         targetProviders: finalTargetProviders,
+        expiresAt: new Date(Date.now() + REQUEST_EXPIRY_MS),
         location: {
             type: 'Point',
             coordinates: [longitude, latitude],
@@ -119,7 +121,7 @@ export const createServiceRequest = async (input: CreateRequestInput) => {
 }
 
 export const getIncomingRequests = async (providerId: string) => {
-    const requests = await ServiceRequest.find({ targetProviders: providerId, status: 'open' })
+    const requests = await ServiceRequest.find({ targetProviders: providerId, status: 'open', expiresAt: { $gt: new Date() } })
         .select('category description photoUrl mode location createdAt')
         .sort({ createdAt: -1 })
         .limit(50)
@@ -144,11 +146,11 @@ export const getIncomingRequests = async (providerId: string) => {
             createdAt: request.createdAt,
             myBid: bid
                 ? {
-                      id: bid._id.toString(),
-                      price: bid.price,
-                      etaMinutes: bid.etaMinutes,
-                      status: bid.status,
-                  }
+                    id: bid._id.toString(),
+                    price: bid.price,
+                    etaMinutes: bid.etaMinutes,
+                    status: bid.status,
+                }
                 : null,
         }
     })

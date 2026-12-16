@@ -24,6 +24,7 @@ export const acceptBid = async (bidId: string, clientId: string): Promise<Accept
     if (!request) throw ApiError.notFound('Bid not found')
 
     if (request.status !== 'open') throw ApiError.badRequest('This request is already closed')
+    if (request.expiresAt <= new Date()) throw ApiError.badRequest('This request has expired')
     if (bid.status !== 'pending') throw ApiError.badRequest('This bid is no longer available')
 
     const session = await mongoose.startSession()
@@ -33,7 +34,7 @@ export const acceptBid = async (bidId: string, clientId: string): Promise<Accept
 
         await session.withTransaction(async () => {
             const closed = await ServiceRequest.findOneAndUpdate(
-                { _id: request._id, status: 'open' },
+                { _id: request._id, status: 'open', expiresAt: { $gt: new Date() } },
                 { status: 'closed' },
                 { session }
             )

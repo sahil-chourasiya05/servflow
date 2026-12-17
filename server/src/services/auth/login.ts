@@ -35,6 +35,12 @@ export const loginUser = async (input: LoginInput): Promise<LoginResult> => {
         throw ApiError.unauthorized('Invalid email or password')
     }
 
+    if (!user.emailVerified) {
+        throw new ApiError(403, 'Please verify your email before logging in', {
+            code: 'EMAIL_NOT_VERIFIED',
+        })
+    }
+
     const token = signToken({
         id: user._id.toString(),
         role: user.role,

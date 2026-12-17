@@ -4,6 +4,7 @@ import { User } from '@/models/User.js'
 import { signToken } from '@/utils/jwt.js'
 import { ApiError } from '@/utils/ApiError.js'
 import { UserRole } from '@/types/index.js'
+import { issueOtp } from '@/services/otp/issueOtp.js'
 
 interface RegisterClientInput {
     name: string
@@ -35,13 +36,7 @@ interface RegisterProviderInput {
 }
 
 interface RegisterResult {
-    user: {
-        id: string
-        name: string
-        email: string
-        role: UserRole
-    }
-    token: string
+    email: string
 }
 
 type RegisterInput = RegisterClientInput | RegisterProviderInput
@@ -84,31 +79,19 @@ export const registerUser = async (input: RegisterInput): Promise<RegisterResult
         throw ApiError.conflict('Email is already registered')
     }
 
-    const newUser =
-        input.role === 'client'
-            ? await Client.create({
-                ...input,
-                name: normalizedName,
-                email: normalizedEmail
-            })
-            : await Provider.create({
-                ...input,
-                name: normalizedName,
-                email: normalizedEmail
-            })
+    input.role === 'client'
+        ? await Client.create({
+            ...input,
+            name: normalizedName,
+            email: normalizedEmail
+        })
+        : await Provider.create({
+            ...input,
+            name: normalizedName,
+            email: normalizedEmail
+        })
 
-    const token = signToken({
-        id: newUser._id.toString(),
-        role: newUser.role as UserRole,
-    })
+    await issueOtp(normalizedEmail, 'verify_email')
 
-    return {
-        user: {
-            id: newUser._id.toString(),
-            name: newUser.name,
-            email: newUser.email,
-            role: newUser.role,
-        },
-        token,
-    }
+    return { email: normalizedEmail }
 }

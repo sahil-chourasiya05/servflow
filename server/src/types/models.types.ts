@@ -15,6 +15,7 @@ export interface IUser extends Document {
     phone: string
     role: UserRole
     isActive: boolean
+    emailVerified: boolean
     createdAt: Date
     updatedAt: Date
     comparePassword(candidatePassword: string): Promise<boolean>

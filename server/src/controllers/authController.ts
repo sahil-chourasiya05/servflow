@@ -5,11 +5,17 @@ import { setAuthCookie, clearAuthCookie } from '@/utils/setAuthCookie.js'
 import { registerUser } from '@/services/auth/register.js'
 import { loginUser } from '@/services/auth/login.js'
 import { getCurrentUser } from '@/services/auth/getCurrentUser.js'
+import { verifyEmail } from '@/services/auth/verifyEmail.js'
+import { resendVerification } from '@/services/auth/resendVerification.js'
+import { forgotPassword } from '@/services/auth/forgotPassword.js'
+import { resetPassword } from '@/services/auth/resetPassword.js'
 
 export const register = asyncHandler(async (req: Request, res: Response) => {
     const result = await registerUser(req.body)
-    setAuthCookie(res, result.token)
-    res.status(201).json(new ApiResponse(201, 'Registered successfully', result.user))
+
+    res.status(201).json(
+        new ApiResponse(201, 'Account created. Check your email for the verification code', result)
+    )
 })
 
 export const login = asyncHandler(async (req: Request, res: Response) => {
@@ -26,4 +32,30 @@ export const getMe = asyncHandler(async (req: Request, res: Response) => {
 export const logout = asyncHandler(async (req: Request, res: Response) => {
     clearAuthCookie(res)
     res.status(200).json(new ApiResponse(200, 'Logged out successfully'))
+})
+
+export const confirmEmail = asyncHandler(async (req: Request, res: Response) => {
+    const result = await verifyEmail(req.body.email, req.body.otp)
+
+    setAuthCookie(res, result.token)
+
+    res.status(200).json(new ApiResponse(200, 'Email verified', result.user))
+})
+
+export const resendVerificationCode = asyncHandler(async (req: Request, res: Response) => {
+    await resendVerification(req.body.email)
+
+    res.status(200).json(new ApiResponse(200, 'If the account exists, a new code has been sent'))
+})
+
+export const requestPasswordReset = asyncHandler(async (req: Request, res: Response) => {
+    await forgotPassword(req.body.email)
+
+    res.status(200).json(new ApiResponse(200, 'If the account exists, a reset code has been sent'))
+})
+
+export const completePasswordReset = asyncHandler(async (req: Request, res: Response) => {
+    await resetPassword(req.body.email, req.body.otp, req.body.newPassword)
+
+    res.status(200).json(new ApiResponse(200, 'Password updated. You can log in now'))
 })

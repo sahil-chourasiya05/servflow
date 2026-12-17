@@ -1,8 +1,8 @@
 import dotenv from 'dotenv'
 import path from 'node:path'
 
-dotenv.config({ 
-    path: path.resolve(process.cwd(), '.env') 
+dotenv.config({
+    path: path.resolve(process.cwd(), '.env')
 })
 
 const getEnv = (key: string, defaultValue?: string): string => {
@@ -24,5 +24,12 @@ export const env = {
         cloudName: getEnv('CLOUDINARY_CLOUD_NAME'),
         apiKey: getEnv('CLOUDINARY_API_KEY'),
         apiSecret: getEnv('CLOUDINARY_API_SECRET'),
+    },
+    SMTP: {
+        host: getEnv('SMTP_HOST'),
+        port: Number(getEnv('SMTP_PORT', '465')),
+        user: getEnv('SMTP_USER'),
+        pass: getEnv('SMTP_PASS'),
+        from: getEnv('MAIL_FROM'),
     },
 }

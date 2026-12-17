@@ -1,6 +1,7 @@
 import { Order } from '@/models/Order.js'
 import type { UserRole } from '@/types/index.js'
 import { Review } from '@/models/Review.js'
+import { getUnreadCounts } from '@/services/chat/getUnreadCounts.js'
 
 export const getMyOrders = async (userId: string, role: UserRole) => {
     const isClient = role === 'client'
@@ -27,8 +28,11 @@ export const getMyOrders = async (userId: string, role: UserRole) => {
         ])
     )
 
+    const unreadCounts = await getUnreadCounts(userId, role)
+
     return orders.map((order) => ({
         ...order,
         review: reviewByOrder.get(order._id.toString()) ?? null,
+        unreadCount: unreadCounts.get(order._id.toString()) ?? 0,
     }))
 }

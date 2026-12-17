@@ -36,6 +36,8 @@ const orderSchema = new Schema<IOrder>(
             enum: ORDER_STATUSES,
             default: 'accepted'
         },
+        clientLastReadAt: { type: Date },
+        providerLastReadAt: { type: Date },
         startedAt: { type: Date },
         completedAt: { type: Date },
         cancelledAt: { type: Date },

@@ -78,6 +78,8 @@ export interface IOrder extends Document {
     price: number
     etaMinutes: number
     status: OrderStatus
+    clientLastReadAt?: Date
+    providerLastReadAt?: Date
     startedAt?: Date
     completedAt?: Date
     cancelledAt?: Date

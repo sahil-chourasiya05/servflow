@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import { Link } from 'react-router-dom'
-import { PROVIDER_HOME_PATH, PROVIDER_ORDERS_PATH } from '@/constants/routes'
+import { PROVIDER_BIDS_PATH, PROVIDER_HOME_PATH, PROVIDER_ORDERS_PATH } from '@/constants/routes'
 
 export function ProviderLayout() {
     const { user, logout } = useAuth()
@@ -12,6 +12,7 @@ export function ProviderLayout() {
                 <span className='font-bold'>ServFlow</span>
                 <nav className='flex items-center gap-4 text-sm'>
                     <Link to={PROVIDER_HOME_PATH}>Home</Link>
+                    <Link to={PROVIDER_BIDS_PATH}>My bids</Link>
                     <Link to={PROVIDER_ORDERS_PATH}>My jobs</Link>
                 </nav>
                 <div className='flex items-center gap-4'>

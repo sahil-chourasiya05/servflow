@@ -3,7 +3,7 @@ import { PrivateRoute, ClientRoute, ProviderRoute, PublicRoute } from '@/routes'
 import { AuthLayout, ProviderLayout, ClientLayout } from '@/layouts'
 import { Login, Signup } from '@/pages/auth'
 import { ClientHome, CreateRequest, WaitingBids, ClientOrders, MyRequests } from '@/pages/client'
-import { ProviderHome, ProviderOrders } from '@/pages/provider'
+import { MyBids, ProviderHome, ProviderOrders } from '@/pages/provider'
 import { NotFound } from '@/pages/notfound/NotFound'
 
 export function AppRoutes() {
@@ -33,6 +33,7 @@ export function AppRoutes() {
                     <Route path='/provider' element={<ProviderLayout />}>
                         <Route index element={<ProviderHome />} />
                         <Route path='orders' element={<ProviderOrders />} />
+                        <Route path='bids' element={<MyBids />} />
                     </Route>
                 </Route>
             </Route>

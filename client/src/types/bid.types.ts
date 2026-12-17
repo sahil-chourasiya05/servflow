@@ -1,4 +1,5 @@
 export type BidStatus = 'pending' | 'accepted' | 'rejected'
+export type BidOutcome = 'waiting' | 'won' | 'lost' | 'cancelled' | 'expired'
 import type { ServiceCategory } from '@/constants/categories'
 
 export interface PlaceBidInput {
@@ -37,4 +38,20 @@ export interface BidProvider {
 
 export interface RequestBid extends Omit<Bid, 'provider'> {
     provider: BidProvider
+}
+
+export interface MyBid {
+    _id: string
+    price: number
+    etaMinutes: number
+    note?: string
+    status: BidStatus
+    outcome: BidOutcome
+    createdAt: string
+    request: {
+        _id: string
+        category: ServiceCategory
+        description: string
+        photoUrl?: string
+    }
 }

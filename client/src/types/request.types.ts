@@ -3,7 +3,7 @@ import type { ServiceCategory } from '@/constants/categories'
 import type { MyBid } from '@/types/bid.types'
 
 export type RequestMode = 'direct' | 'broadcast'
-export type RequestStatus = 'open' | 'closed' | 'expired'
+export type RequestStatus = 'open' | 'closed' | 'expired' | 'cancelled'
 
 interface CreateRequestBase {
     category: ServiceCategory
@@ -49,4 +49,17 @@ export interface IncomingRequest {
     location: GeoPoint
     createdAt: string
     myBid: MyBid | null
+}
+
+export interface MyRequest {
+    _id: string
+    category: ServiceCategory
+    description: string
+    photoUrl?: string
+    mode: RequestMode
+    status: RequestStatus
+    expiresAt: string
+    createdAt: string
+    bidCount: number
+    orderId: string | null
 }

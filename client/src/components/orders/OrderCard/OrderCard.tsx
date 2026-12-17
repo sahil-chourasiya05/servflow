@@ -137,6 +137,12 @@ export function OrderCard({ order, role, pendingAction, onAction, onReviewed }: 
                     {isChatOpen ? 'Hide chat' : 'Chat'}
                 </button>
 
+                {!isChatOpen && order.unreadCount > 0 && (
+                    <span className='ml-2 rounded-full bg-red-600 px-1.5 py-0.5 text-xs text-white'>
+                        {order.unreadCount}
+                    </span>
+                )}
+
                 {isChatOpen && (
                     <ChatBox
                         orderId={order._id}

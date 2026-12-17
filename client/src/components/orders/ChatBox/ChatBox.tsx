@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Button } from '@/components/ui'
 import { MAX_MESSAGE_LENGTH } from '@/constants/chat'
-import { useAuth, useOrderChat } from '@/hooks'
+import { useAuth, useOrderChat, useChatUnread } from '@/hooks'
+import { markOrderRead } from '@/services/chatService'
 
 interface ChatBoxProps {
     orderId: string
@@ -16,6 +17,22 @@ export function ChatBox({ orderId, canSend }: ChatBoxProps) {
     const [sendError, setSendError] = useState('')
     const [isSending, setIsSending] = useState(false)
     const listRef = useRef<HTMLDivElement>(null)
+
+    const { setActiveChat, refreshUnread } = useChatUnread()
+    const lastMessageId = messages[messages.length - 1]?.id
+
+    useEffect(() => {
+        setActiveChat(orderId)
+        return () => setActiveChat(null)
+    }, [orderId, setActiveChat])
+
+    useEffect(() => {
+        if (!lastMessageId) return
+
+        markOrderRead(orderId)
+            .then(refreshUnread)
+            .catch(() => undefined)
+    }, [orderId, lastMessageId, refreshUnread])
 
     useEffect(() => {
         const list = listRef.current

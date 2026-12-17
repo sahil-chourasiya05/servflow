@@ -7,6 +7,7 @@ import { SocketProvider } from '@/context/SocketProvider'
 import { BrowserRouter } from 'react-router-dom'
 import { ToastProvider } from './context/ToastProvider'
 import { LiveToasts } from './components/common'
+import { NotificationsProvider } from './context/NotificationsProvider'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -14,8 +15,10 @@ createRoot(document.getElementById('root')!).render(
       <AuthProvider>
         <SocketProvider>
           <ToastProvider>
-            <LiveToasts />
-            <App />
+            <NotificationsProvider>
+              <LiveToasts />
+              <App />
+            </NotificationsProvider>
           </ToastProvider>
         </SocketProvider>
       </AuthProvider>

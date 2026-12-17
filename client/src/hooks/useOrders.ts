@@ -3,6 +3,7 @@ import { useSocket } from '@/hooks/useSocket'
 import { SOCKET_EVENTS } from '@/socket/events'
 import { getMyOrders } from '@/services/orderService'
 import type { Order } from '@/types/order.types'
+import { useChatUnread } from '@/hooks/useChatUnread'
 
 interface FetchResult {
     orders: Order[]
@@ -13,6 +14,7 @@ export function useOrders() {
     const { socket } = useSocket()
     const [reloadToken, setReloadToken] = useState(0)
     const [result, setResult] = useState<FetchResult | null>(null)
+    const { unreadCount } = useChatUnread()
 
     const reload = useCallback(() => setReloadToken((token) => token + 1), [])
 
@@ -45,7 +47,7 @@ export function useOrders() {
         return () => {
             cancelled = true
         }
-    }, [reloadToken])
+    }, [reloadToken, unreadCount])
 
     return {
         orders: result?.orders ?? [],

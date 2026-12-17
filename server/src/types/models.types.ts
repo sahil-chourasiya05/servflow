@@ -4,7 +4,7 @@ import type { OrderStatus } from '@/constants/order.js'
 
 export type UserRole = 'client' | 'provider'
 export type RequestMode = 'direct' | 'broadcast'
-export type RequestStatus = 'open' | 'closed' | 'expired'
+export type RequestStatus = 'open' | 'closed' | 'expired' | 'cancelled'
 
 export interface IUser extends Document {
     _id: Types.ObjectId

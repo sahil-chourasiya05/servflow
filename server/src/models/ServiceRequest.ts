@@ -55,7 +55,7 @@ const serviceRequestSchema = new Schema<IServiceRequest>(
         },
         status: {
             type: String,
-            enum: ['open', 'closed', 'expired'],
+            enum: ['open', 'closed', 'expired', 'cancelled'],
             default: 'open',
         },
         expiresAt: {

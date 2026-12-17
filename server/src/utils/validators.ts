@@ -46,3 +46,11 @@ export const assertValidPhotoUrl = (photoUrl: unknown): void => {
         throw ApiError.badRequest('Invalid photo')
     }
 }
+
+export const normalizeEmail = (email: unknown): string => {
+    if (typeof email !== 'string' || !/^\S+@\S+\.\S+$/.test(email.trim())) {
+        throw ApiError.badRequest('Enter a valid email address')
+    }
+
+    return email.trim().toLowerCase()
+}

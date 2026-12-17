@@ -5,6 +5,7 @@ import type { OrderStatus } from '@/constants/order.js'
 export type UserRole = 'client' | 'provider'
 export type RequestMode = 'direct' | 'broadcast'
 export type RequestStatus = 'open' | 'closed' | 'expired' | 'cancelled'
+import type { OtpPurpose } from '@/constants/otp.js'
 
 export interface IUser extends Document {
     _id: Types.ObjectId
@@ -103,4 +104,13 @@ export interface IMessage extends Document {
     text: string
     createdAt: Date
     updatedAt: Date
+}
+export interface IOtp extends Document {
+    _id: Types.ObjectId
+    email: string
+    purpose: OtpPurpose
+    codeHash: string
+    attempts: number
+    sentAt: Date
+    expiresAt: Date
 }

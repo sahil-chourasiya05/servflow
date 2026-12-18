@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { PrivateRoute, ClientRoute, ProviderRoute, PublicRoute } from '@/routes'
 import { AuthLayout, ProviderLayout, ClientLayout } from '@/layouts'
-import { Login, Signup } from '@/pages/auth'
+import { ForgotPassword, Login, ResetPassword, Signup, VerifyEmail } from '@/pages/auth'
 import { ClientHome, CreateRequest, WaitingBids, ClientOrders, MyRequests } from '@/pages/client'
 import { MyBids, ProviderHome, ProviderOrders } from '@/pages/provider'
 import { NotFound } from '@/pages/notfound/NotFound'
@@ -15,6 +15,9 @@ export function AppRoutes() {
                 <Route element={<AuthLayout />}>
                     <Route path='/login' element={<Login />} />
                     <Route path='/signup' element={<Signup />} />
+                    <Route path='/verify-email' element={<VerifyEmail />} />
+                    <Route path='/forgot-password' element={<ForgotPassword />} />
+                    <Route path='/reset-password' element={<ResetPassword />} />
                 </Route>
             </Route>
 

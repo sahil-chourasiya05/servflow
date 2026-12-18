@@ -1,3 +1,5 @@
 export { Login } from './login/Login'
 export { Signup } from './signup/Signup'
 export { VerifyEmail } from './verifyemail/VerifyEmail'
+export { ForgotPassword } from './forgotpassword/ForgotPassword'
+export { ResetPassword } from './resetpassword/ResetPassword'

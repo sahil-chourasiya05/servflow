@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Button, Input } from '@/components/ui'
 import { useAuth } from '@/hooks/useAuth'
 import { isValidEmail } from '@/utils/validators'
+import { ApiRequestError } from '@/services/api'
+import { FORGOT_PASSWORD_PATH, VERIFY_EMAIL_PATH } from '@/constants/routes'
 
 interface FieldErrors {
     email?: string
@@ -11,6 +13,7 @@ interface FieldErrors {
 
 export function LoginForm() {
     const { login } = useAuth()
+    const navigate = useNavigate()
 
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
@@ -37,6 +40,10 @@ export function LoginForm() {
         try {
             await login({ email: email.trim(), password })
         } catch (err) {
+            if (err instanceof ApiRequestError && err.code === 'EMAIL_NOT_VERIFIED') {
+                navigate(VERIFY_EMAIL_PATH, { state: { email: email.trim() } })
+                return
+            }
             setSubmitError(err instanceof Error ? err.message : 'Login failed')
             setIsSubmitting(false)
         }
@@ -71,6 +78,10 @@ export function LoginForm() {
                 onChange={(e) => setPassword(e.target.value)}
                 error={fieldErrors.password}
             />
+            
+            <Link to={FORGOT_PASSWORD_PATH} className='self-end text-sm text-blue-600 underline'>
+                Forgot password?
+            </Link>
 
             <Button type='submit' isLoading={isSubmitting}>
                 Log in

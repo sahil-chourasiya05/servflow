@@ -1,5 +1,5 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Button, Input, Select } from '@/components/ui'
 import { LocationField } from '@/components/common/locationfield/LocationField'
 import { RoleSelector } from '@/components/auth/roleselector/RoleSelector'
@@ -7,6 +7,7 @@ import { SERVICE_CATEGORIES } from '@/constants/categories'
 import { useAuth, useGeolocation } from '@/hooks'
 import type { RegisterInput, UserRole } from '@/types/auth.types'
 import { MIN_PASSWORD_LENGTH, isValidEmail, isValidPhone } from '@/utils/validators'
+import { VERIFY_EMAIL_PATH } from '@/constants/routes'
 
 interface FormState {
     name: string
@@ -35,6 +36,7 @@ const INITIAL_FORM: FormState = {
 export function SignupForm() {
     const { register } = useAuth()
     const geo = useGeolocation()
+    const navigate = useNavigate()
 
     const [role, setRole] = useState<UserRole>('client')
     const [form, setForm] = useState<FormState>(INITIAL_FORM)
@@ -110,6 +112,7 @@ export function SignupForm() {
         setIsSubmitting(true)
         try {
             await register(input)
+            navigate(VERIFY_EMAIL_PATH, { state: { email: input.email, justSent: true } })
         } catch (err) {
             setSubmitError(err instanceof Error ? err.message : 'Signup failed')
             setIsSubmitting(false)

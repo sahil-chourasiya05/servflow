@@ -8,6 +8,7 @@ export interface AuthContextValue {
     register: (input: RegisterInput) => Promise<void>
     logout: () => Promise<void>
     refreshUser: () => Promise<void>
+    verifyEmail: (email: string, otp: string) => Promise<void>
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null)

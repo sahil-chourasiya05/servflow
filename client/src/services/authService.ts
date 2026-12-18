@@ -17,3 +17,19 @@ export const getMe = async (): Promise<User> => {
 export const logout = async (): Promise<void> => {
     await api.post<ApiResponse<null>>('/auth/logout')
 }
+
+export const verifyEmail = async (email: string, otp: string): Promise<void> => {
+    await api.post('/auth/verify-email', { email, otp })
+}
+
+export const resendVerification = async (email: string): Promise<void> => {
+    await api.post('/auth/resend-verification', { email })
+}
+
+export const forgotPassword = async (email: string): Promise<void> => {
+    await api.post('/auth/forgot-password', { email })
+}
+
+export const resetPassword = async (email: string, otp: string, newPassword: string): Promise<void> => {
+    await api.post('/auth/reset-password', { email, otp, newPassword })
+}

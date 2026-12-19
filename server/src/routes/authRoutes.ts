@@ -9,6 +9,7 @@ import {
     requestPasswordReset,
     resendVerificationCode,
     updateMyProfile,
+    changeMyPassword,
 } from '@/controllers/authController.js'
 import { authMiddleware } from '@/middlewares/authMiddleware.js'
 
@@ -23,5 +24,6 @@ router.post('/resend-verification', resendVerificationCode)
 router.post('/forgot-password', requestPasswordReset)
 router.post('/reset-password', completePasswordReset)
 router.patch('/me', authMiddleware, updateMyProfile)
+router.patch('/password', authMiddleware, changeMyPassword)
 
 export default router

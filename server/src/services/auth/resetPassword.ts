@@ -2,8 +2,7 @@ import { User } from '@/models/User.js'
 import { verifyOtp } from '@/services/otp/verifyOtp.js'
 import { ApiError } from '@/utils/ApiError.js'
 import { normalizeEmail } from '@/utils/validators.js'
-
-const MIN_PASSWORD_LENGTH = 8
+import { MIN_PASSWORD_LENGTH } from '@/constants/auth.js'
 
 export const resetPassword = async (emailInput: unknown, code: unknown, newPassword: unknown) => {
     const email = normalizeEmail(emailInput)

@@ -10,6 +10,7 @@ import { resendVerification } from '@/services/auth/resendVerification.js'
 import { forgotPassword } from '@/services/auth/forgotPassword.js'
 import { resetPassword } from '@/services/auth/resetPassword.js'
 import { updateProfile } from '@/services/auth/updateProfile.js'
+import { changePassword } from '@/services/auth/changePassword.js'
 
 export const register = asyncHandler(async (req: Request, res: Response) => {
     const result = await registerUser(req.body)
@@ -65,4 +66,10 @@ export const updateMyProfile = asyncHandler(async (req: Request, res: Response) 
     const user = await updateProfile(req.user!.id, req.user!.role, req.body)
 
     res.status(200).json(new ApiResponse(200, 'Profile updated', user))
+})
+
+export const changeMyPassword = asyncHandler(async (req: Request, res: Response) => {
+    await changePassword(req.user!.id, req.body.currentPassword, req.body.newPassword)
+
+    res.status(200).json(new ApiResponse(200, 'Password updated'))
 })

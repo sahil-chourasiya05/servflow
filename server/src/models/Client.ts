@@ -10,6 +10,11 @@ const clientSchema = new Schema<IClient>({
                 required: true,
                 trim: true
             },
+            address: {
+                type: String,
+                trim: true,
+                maxlength: 150
+            },
             location: {
                 type: {
                     type: String,

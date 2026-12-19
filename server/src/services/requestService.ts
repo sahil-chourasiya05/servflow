@@ -12,6 +12,7 @@ import {
 } from '@/utils/validators.js'
 import { Bid } from '@/models/Bid.js'
 import { REQUEST_EXPIRY_MS } from '@/constants/request.js'
+import { reverseGeocode } from '@/services/geocoding/reverseGeocode.js'
 
 const MIN_DESCRIPTION_LENGTH = 10
 
@@ -101,6 +102,8 @@ export const createServiceRequest = async (input: CreateRequestInput) => {
             ? await resolveDirectProviders(targetProviders, category)
             : await resolveBroadcastProviders({ category, longitude, latitude, radiusKm })
 
+    const address = await reverseGeocode(longitude, latitude)
+
     const request = await ServiceRequest.create({
         client: clientId,
         category,
@@ -108,6 +111,7 @@ export const createServiceRequest = async (input: CreateRequestInput) => {
         mode,
         targetProviders: finalTargetProviders,
         expiresAt: new Date(Date.now() + REQUEST_EXPIRY_MS),
+        address: address ?? undefined,
         location: {
             type: 'Point',
             coordinates: [longitude, latitude],

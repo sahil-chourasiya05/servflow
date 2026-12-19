@@ -24,6 +24,7 @@ export interface IClient extends IUser {
     role: 'client'
     savedAddresses?: {
         label: string
+        address?: string
         location: {
             type: 'Point'
             coordinates: [number, number]
@@ -36,6 +37,7 @@ export interface IProvider extends IUser {
     travelFee: number
     isOnline: boolean
     lastSeenAt?: Date
+    address?: string
     location: {
         type: 'Point'
         coordinates: [number, number]
@@ -51,6 +53,7 @@ export interface IServiceRequest extends Document {
     photoUrl?: string
     mode: RequestMode
     targetProviders?: Types.ObjectId[]
+    address?: string
     location: {
         type: 'Point'
         coordinates: [number, number]

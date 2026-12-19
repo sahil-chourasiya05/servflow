@@ -5,6 +5,7 @@ import { signToken } from '@/utils/jwt.js'
 import { ApiError } from '@/utils/ApiError.js'
 import { UserRole } from '@/types/index.js'
 import { issueOtp } from '@/services/otp/issueOtp.js'
+import { resolveAddresses } from '@/services/geocoding/resolveAddresses.js'
 
 interface RegisterClientInput {
     name: string
@@ -82,11 +83,13 @@ export const registerUser = async (input: RegisterInput): Promise<RegisterResult
     input.role === 'client'
         ? await Client.create({
             ...input,
+            ...(await resolveAddresses(input)),
             name: normalizedName,
             email: normalizedEmail
         })
         : await Provider.create({
             ...input,
+            ...(await resolveAddresses(input)),
             name: normalizedName,
             email: normalizedEmail
         })

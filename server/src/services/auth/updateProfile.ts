@@ -4,6 +4,7 @@ import { MAX_ADDRESS_LABEL_LENGTH, MAX_SAVED_ADDRESSES } from '@/constants/profi
 import type { UserRole } from '@/types/index.js'
 import { ApiError } from '@/utils/ApiError.js'
 import { assertValidCategory, assertValidGeoPoint } from '@/utils/validators.js'
+import { reverseGeocode } from '@/services/geocoding/reverseGeocode.js'
 
 type Updates = Record<string, unknown>
 
@@ -22,7 +23,9 @@ const pickSharedFields = (input: Updates): Updates => {
     return updates
 }
 
-const pickProviderFields = (input: Updates): Updates => {
+const coordinatesKey = (coordinates: number[]) => `${coordinates[0]},${coordinates[1]}`
+
+const pickProviderFields = async (input: Updates): Promise<Updates> => {
     const updates: Updates = {}
 
     if (input.category !== undefined) {
@@ -30,12 +33,23 @@ const pickProviderFields = (input: Updates): Updates => {
         updates.category = input.category
     }
     if (input.travelFee !== undefined) updates.travelFee = input.travelFee
-    if (input.location !== undefined) updates.location = toGeoPoint(input.location)
+    if (input.location !== undefined) {
+        const location = toGeoPoint(input.location)
+
+        const [lng, lat] = location.coordinates
+        
+        if (lng === undefined || lat === undefined) {
+            throw ApiError.badRequest('Invalid location coordinates')
+        }
+
+        updates.location = location
+        updates.address = (await reverseGeocode(lng, lat)) ?? ''
+    }
 
     return updates
 }
 
-const pickClientFields = (input: Updates): Updates => {
+const pickClientFields = async (input: Updates, userId: string): Promise<Updates> => {
     if (input.savedAddresses === undefined) return {}
 
     const addresses = input.savedAddresses
@@ -43,18 +57,41 @@ const pickClientFields = (input: Updates): Updates => {
         throw ApiError.badRequest(`You can save up to ${MAX_SAVED_ADDRESSES} addresses`)
     }
 
-    return {
-        savedAddresses: addresses.map((address) => {
-            const { label, location } = (address ?? {}) as { label?: unknown; location?: unknown }
-            const trimmed = typeof label === 'string' ? label.trim() : ''
+    const current = await Client.findById(userId).select('savedAddresses').lean()
+    const known = new Map(
+        (current?.savedAddresses ?? []).map((saved) => [
+            coordinatesKey(saved.location.coordinates),
+            saved.address ?? '',
+        ])
+    )
+    const resolved = []
 
-            if (trimmed.length === 0 || trimmed.length > MAX_ADDRESS_LABEL_LENGTH) {
-                throw ApiError.badRequest(`Address label must be 1 to ${MAX_ADDRESS_LABEL_LENGTH} characters`)
-            }
+    for (const address of addresses) {
+        const { label, location } = (address ?? {}) as { label?: unknown; location?: unknown }
+        const trimmed = typeof label === 'string' ? label.trim() : ''
 
-            return { label: trimmed, location: toGeoPoint(location) }
-        }),
+        if (trimmed.length === 0 || trimmed.length > MAX_ADDRESS_LABEL_LENGTH) {
+            throw ApiError.badRequest(`Address label must be 1 to ${MAX_ADDRESS_LABEL_LENGTH} characters`)
+        }
+
+        const point = toGeoPoint(location)
+        const [lng, lat] = point.coordinates
+
+        if (lng === undefined || lat === undefined) {
+            throw ApiError.badRequest('Invalid location coordinates')
+        }
+
+        resolved.push({
+            label: trimmed,
+            location: point,
+            address:
+                known.get(coordinatesKey(point.coordinates)) ||
+                (await reverseGeocode(lng, lat)) ||
+                '',
+        })
     }
+
+    return { savedAddresses: resolved }
 }
 
 export const updateProfile = async (userId: string, role: UserRole, body: unknown) => {
@@ -67,7 +104,7 @@ export const updateProfile = async (userId: string, role: UserRole, body: unknow
 
     const updates = {
         ...pickSharedFields(input),
-        ...(role === 'provider' ? pickProviderFields(input) : pickClientFields(input)),
+        ...(role === 'provider' ? await pickProviderFields(input) : await pickClientFields(input, userId)),
     }
     if (Object.keys(updates).length === 0) throw ApiError.badRequest('Nothing to update')
 

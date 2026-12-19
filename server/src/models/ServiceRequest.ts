@@ -58,6 +58,11 @@ const serviceRequestSchema = new Schema<IServiceRequest>(
             enum: ['open', 'closed', 'expired', 'cancelled'],
             default: 'open',
         },
+        address: {
+            type: String,
+            trim: true,
+            maxlength: 150
+        },
         expiresAt: {
             type: Date,
             required: true

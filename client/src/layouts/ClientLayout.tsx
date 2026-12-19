@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import { Link } from 'react-router-dom'
-import { CLIENT_HOME_PATH, CLIENT_ORDERS_PATH, CLIENT_REQUESTS_PATH } from '@/constants/routes'
+import { CLIENT_HOME_PATH, CLIENT_ORDERS_PATH, CLIENT_PROFILE_PATH, CLIENT_REQUESTS_PATH } from '@/constants/routes'
 import { useChatUnread } from '@/hooks'
 
 export function ClientLayout() {
@@ -22,6 +22,7 @@ export function ClientLayout() {
                             </span>
                         )}
                     </Link>
+                    <Link to={CLIENT_PROFILE_PATH}>Profile</Link>
                 </nav>
                 <div className='flex items-center gap-4'>
                     <span className='text-sm text-gray-600'>{user?.name}</span>

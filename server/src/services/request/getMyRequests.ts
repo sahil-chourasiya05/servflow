@@ -5,7 +5,7 @@ import { ServiceRequest } from '@/models/ServiceRequest.js'
 
 export const getMyRequests = async (clientId: string) => {
     const requests = await ServiceRequest.find({ client: clientId })
-        .select('category description photoUrl mode status expiresAt createdAt')
+        .select('category address description photoUrl mode status expiresAt createdAt')
         .sort({ createdAt: -1 })
         .limit(50)
         .lean()

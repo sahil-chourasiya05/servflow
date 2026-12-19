@@ -11,6 +11,7 @@ export const emitNewRequest = (request: IServiceRequest): void => {
         description: request.description,
         photoUrl: request.photoUrl,
         mode: request.mode,
+        address: request.address,
         location: request.location,
         createdAt: request.createdAt,
     }

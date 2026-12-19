@@ -15,6 +15,7 @@ export interface NearbyProvider {
     id: string
     name: string
     category: string
+    address: string | null
     travelFee: number
     distanceKm: number
     ratingAverage: number | null
@@ -41,13 +42,14 @@ export const findNearbyProviders = async ({
             },
         },
     })
-        .select('name category travelFee location ratingSum ratingCount lastSeenAt')
+        .select('name category travelFee address location ratingSum ratingCount lastSeenAt')
         .limit(MAX_RESULTS)
 
     return providers.map((provider) => ({
         id: provider._id.toString(),
         name: provider.name,
         category: provider.category,
+        address: provider.address || null,
         travelFee: provider.travelFee,
         distanceKm:
             Math.round(

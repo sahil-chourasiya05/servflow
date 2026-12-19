@@ -8,6 +8,7 @@ interface PopulatedProvider {
     _id: Types.ObjectId
     name: string
     category: string
+    address?: string
     travelFee: number
     ratingSum?: number
     ratingCount?: number
@@ -24,7 +25,7 @@ export const getRequestBids = async (requestId: string, clientId: string) => {
     const bids = await Bid.find({ request: requestId })
         .populate<{ provider: PopulatedProvider }>(
             'provider',
-            'name category travelFee ratingSum ratingCount'
+            'name category address travelFee ratingSum ratingCount'
         )
         .sort({ price: 1 })
         .lean()
@@ -35,6 +36,7 @@ export const getRequestBids = async (requestId: string, clientId: string) => {
             _id: provider._id,
             name: provider.name,
             category: provider.category,
+            address: provider.address || null,
             travelFee: provider.travelFee,
             ratingAverage: getRatingAverage(provider.ratingSum, provider.ratingCount),
             ratingCount: provider.ratingCount ?? 0,

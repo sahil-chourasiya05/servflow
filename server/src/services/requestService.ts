@@ -126,7 +126,7 @@ export const createServiceRequest = async (input: CreateRequestInput) => {
 
 export const getIncomingRequests = async (providerId: string) => {
     const requests = await ServiceRequest.find({ targetProviders: providerId, status: 'open', expiresAt: { $gt: new Date() } })
-        .select('category description photoUrl mode location createdAt')
+        .select('category address description photoUrl mode location createdAt')
         .sort({ createdAt: -1 })
         .limit(50)
 
@@ -143,6 +143,7 @@ export const getIncomingRequests = async (providerId: string) => {
         return {
             requestId: request._id.toString(),
             category: request.category,
+            address: request.address || null,
             description: request.description,
             photoUrl: request.photoUrl,
             mode: request.mode,

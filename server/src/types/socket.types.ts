@@ -9,6 +9,7 @@ export interface NewRequestPayload {
     description: string
     photoUrl?: string
     mode: 'direct' | 'broadcast'
+    address?: string
     location: {
         type: 'Point'
         coordinates: [number, number]

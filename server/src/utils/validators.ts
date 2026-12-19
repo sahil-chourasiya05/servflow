@@ -70,3 +70,6 @@ export const assertValidGeoPoint = (point: unknown): void => {
 
     assertValidCoordinates(candidate.coordinates[0], candidate.coordinates[1])
 }
+
+export const parseQueryNumber = (value: unknown): number =>
+    typeof value === 'string' && value.trim() !== '' ? Number(value) : NaN

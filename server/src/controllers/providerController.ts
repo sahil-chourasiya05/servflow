@@ -9,11 +9,9 @@ import {
     assertValidCoordinates,
     assertValidRadius,
 } from '@/utils/validators.js'
+import { parseQueryNumber as parseNumber } from '@/utils/validators.js'
 
 const DEFAULT_RADIUS_KM = 5
-
-const parseNumber = (value: unknown): number =>
-    typeof value === 'string' && value.trim() !== '' ? Number(value) : NaN
 
 export const updateOnlineStatus = asyncHandler(async (req: Request, res: Response) => {
     const { isOnline } = req.body

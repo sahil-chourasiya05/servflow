@@ -1,0 +1,2 @@
+export const MAX_SAVED_ADDRESSES = 5
+export const MAX_ADDRESS_LABEL_LENGTH = 30

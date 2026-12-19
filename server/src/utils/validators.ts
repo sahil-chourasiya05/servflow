@@ -54,3 +54,19 @@ export const normalizeEmail = (email: unknown): string => {
 
     return email.trim().toLowerCase()
 }
+
+export const assertValidGeoPoint = (point: unknown): void => {
+    const candidate = point as { type?: unknown; coordinates?: unknown } | null
+
+    if (
+        typeof candidate !== 'object' ||
+        candidate === null ||
+        candidate.type !== 'Point' ||
+        !Array.isArray(candidate.coordinates) ||
+        candidate.coordinates.length !== 2
+    ) {
+        throw ApiError.badRequest('Invalid location')
+    }
+
+    assertValidCoordinates(candidate.coordinates[0], candidate.coordinates[1])
+}

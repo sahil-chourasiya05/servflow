@@ -4,7 +4,7 @@ import { Button, Input, Select } from '@/components/ui'
 import { LocationField } from '@/components/common/locationfield/LocationField'
 import { RoleSelector } from '@/components/auth/roleselector/RoleSelector'
 import { SERVICE_CATEGORIES } from '@/constants/categories'
-import { useAuth, useGeolocation } from '@/hooks'
+import { useAddress, useAuth, useGeolocation } from '@/hooks'
 import type { RegisterInput, UserRole } from '@/types/auth.types'
 import { MIN_PASSWORD_LENGTH, isValidEmail, isValidPhone } from '@/utils/validators'
 import { VERIFY_EMAIL_PATH } from '@/constants/routes'
@@ -36,6 +36,7 @@ const INITIAL_FORM: FormState = {
 export function SignupForm() {
     const { register } = useAuth()
     const geo = useGeolocation()
+    const { address, isLoading: isAddressLoading } = useAddress(geo.location)
     const navigate = useNavigate()
 
     const [role, setRole] = useState<UserRole>('client')
@@ -138,7 +139,7 @@ export function SignupForm() {
             <Input label='Confirm password' name='confirmPassword' type='password' autoComplete='new-password' value={form.confirmPassword} onChange={update('confirmPassword')} error={errors.confirmPassword} />
 
             {role === 'client' ? (
-                <Input label='Address label' name='addressLabel' value={form.addressLabel} onChange={update('addressLabel')} error={errors.addressLabel} />
+                <Input label='Address label' name='addressLabel' placeholder='e.g., Home, Work, or Street name' value={form.addressLabel} onChange={update('addressLabel')} error={errors.addressLabel} />
             ) : (
                 <>
                     <Select label='Service category' name='category' options={SERVICE_CATEGORIES} value={form.category} onChange={update('category')} error={errors.category} />
@@ -151,6 +152,8 @@ export function SignupForm() {
                 location={geo.location}
                 isLoading={geo.isLoading}
                 error={geo.location ? undefined : geo.error || errors.location}
+                address={address}
+                isAddressLoading={isAddressLoading}
                 onDetect={geo.detect}
             />
 

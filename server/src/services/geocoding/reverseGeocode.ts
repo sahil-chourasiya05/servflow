@@ -13,7 +13,12 @@ const cache = new Map<string, string>()
 let queue: Promise<unknown> = Promise.resolve()
 let lastCallAt = 0
 
+const MAX_PENDING = 15
+let pending = 0
+
 const schedule = <T>(task: () => Promise<T>): Promise<T> => {
+    if (pending >= MAX_PENDING) return Promise.reject(new Error('Geocoder queue is full'))
+    pending += 1
     const run = queue.then(async () => {
         const wait = lastCallAt + GEOCODE_MIN_GAP_MS - Date.now()
         if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait))
@@ -22,7 +27,9 @@ const schedule = <T>(task: () => Promise<T>): Promise<T> => {
         return task()
     })
 
-    queue = run.catch(() => undefined)
+    queue = run.catch(() => undefined).finally(() => {
+        pending -= 1
+    })
     return run
 }
 

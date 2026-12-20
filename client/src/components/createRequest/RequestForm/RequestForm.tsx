@@ -3,7 +3,7 @@ import { Button, Select, Textarea } from '@/components/ui'
 import { LocationField } from '@/components/common'
 import { getCategoryLabel, type ServiceCategory } from '@/constants/categories'
 import { DEFAULT_RADIUS_KM, MIN_DESCRIPTION_LENGTH, RADIUS_OPTIONS_KM } from '@/constants/request'
-import { useGeolocation, useNearbyProviders } from '@/hooks'
+import { useAddress, useGeolocation, useNearbyProviders } from '@/hooks'
 import { createRequest } from '@/services/requestService'
 import type { CreateRequestInput, RequestMode, ServiceRequest } from '@/types/request.types'
 import { ModeSelector } from '../ModeSelector/ModeSelector'
@@ -26,6 +26,7 @@ interface RequestFormProps {
 export function RequestForm({ category, onCreated }: RequestFormProps) {
     const geo = useGeolocation()
     const { location } = geo
+    const { address, isLoading: isAddressLoading } = useAddress(geo.location)
 
     const [mode, setMode] = useState<RequestMode>('broadcast')
     const [radiusKm, setRadiusKm] = useState<number>(DEFAULT_RADIUS_KM)
@@ -135,6 +136,8 @@ export function RequestForm({ category, onCreated }: RequestFormProps) {
                 location={location}
                 isLoading={geo.isLoading}
                 error={location ? undefined : geo.error || errors.location}
+                address={address}
+                isAddressLoading={isAddressLoading}
                 onDetect={geo.detect}
             />
 

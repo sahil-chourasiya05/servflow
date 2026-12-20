@@ -61,6 +61,7 @@ export function OrderCard({ order, role, pendingAction, onAction, onReviewed }: 
             </div>
 
             <p className='mt-2 text-sm text-gray-700'>{order.request.description}</p>
+            {order.request.address && <p className='mt-1 text-xs text-gray-500'>Service location: {order.request.address}</p>}
             {order.request.photoUrl && (
                 <PhotoThumbnail src={order.request.photoUrl} alt='Problem photo' />
             )}

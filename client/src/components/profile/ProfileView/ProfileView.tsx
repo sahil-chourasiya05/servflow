@@ -10,7 +10,9 @@ export function ProfileView() {
         <div className='mx-auto flex max-w-xl flex-col gap-6'>
             <h2 className='text-lg font-semibold'>My profile</h2>
             <ProfileDetailsForm />
-            {user?.role === 'client' && <SavedAddresses />}
+            {user?.role === 'client' && (<SavedAddresses
+                key={user.savedAddresses.map((saved) => `${saved.label}:${saved.address ?? ''}`).join('|')}
+            />)}
             <ChangePasswordForm />
         </div>
     )

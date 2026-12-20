@@ -17,6 +17,7 @@ export interface Order {
         _id: string
         category: ServiceCategory
         description: string
+        address?: string
         location: GeoPoint
         photoUrl?: string
     }
@@ -25,7 +26,6 @@ export interface Order {
     price: number
     etaMinutes: number
     status: OrderStatus
-    address?: string
     startedAt?: string
     completedAt?: string
     cancelledAt?: string

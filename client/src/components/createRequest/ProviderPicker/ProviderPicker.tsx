@@ -69,16 +69,21 @@ export function ProviderPicker({
                     return (
                         <li key={provider.id}>
                             <label
-                                className={`flex cursor-pointer items-center gap-3 rounded border px-3 py-2 ${
-                                    selected ? 'border-blue-600 bg-blue-50' : 'border-gray-300 hover:bg-gray-50'
-                                }`}
+                                className={`flex cursor-pointer items-center gap-3 rounded border px-3 py-2 ${selected ? 'border-blue-600 bg-blue-50' : 'border-gray-300 hover:bg-gray-50'
+                                    }`}
                             >
                                 <input
                                     type='checkbox'
                                     checked={selected}
                                     onChange={() => onToggle(provider.id)}
                                 />
-                                <span className='flex-1 text-sm font-medium'>{provider.name}</span>
+                                <span className='flex-1'>
+                                    <span className='block text-sm font-medium'>
+                                        {provider.name}
+                                    </span>
+                                    {provider.address && <span className='block text-xs text-gray-500'>{provider.address}
+                                    </span>}
+                                </span>
                                 <span className='flex flex-col items-end gap-0.5'>
                                     <span className='text-xs text-gray-500'>
                                         {provider.distanceKm} km away · ₹{provider.travelFee}

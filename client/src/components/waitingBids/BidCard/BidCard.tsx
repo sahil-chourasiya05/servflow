@@ -27,6 +27,7 @@ export function BidCard({ bid, canAccept, isAccepting, onAccept }: BidCardProps)
                     <p className='text-xs text-gray-500'>
                         {getCategoryLabel(provider.category)} · travel fee ₹{provider.travelFee}
                     </p>
+                    {provider.address && <p className='text-xs text-gray-500'>{provider.address}</p>}
                     <RatingStars average={provider.ratingAverage} count={provider.ratingCount} />
                 </div>
                 <span className={`rounded px-2 py-1 text-xs capitalize ${STATUS_STYLES[bid.status]}`}>

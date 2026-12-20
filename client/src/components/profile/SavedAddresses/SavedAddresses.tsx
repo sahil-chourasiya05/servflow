@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { LocationField } from '@/components/common'
 import { Button, Input } from '@/components/ui'
 import { MAX_ADDRESS_LABEL_LENGTH, MAX_SAVED_ADDRESSES } from '@/constants/profile'
-import { useAuth, useGeolocation, useToast } from '@/hooks'
+import { useAddress, useAuth, useGeolocation, useToast } from '@/hooks'
 import { updateProfile } from '@/services/profileService'
 import type { GeoPoint } from '@/types/auth.types'
 import type { SavedAddressInput } from '@/types/profile.types'
@@ -11,10 +11,11 @@ export function SavedAddresses() {
     const { user, refreshUser } = useAuth()
     const { showToast } = useToast()
     const geo = useGeolocation()
+    const detected = useAddress(geo.location)
 
     const [addresses, setAddresses] = useState<SavedAddressInput[]>(() =>
         user?.role === 'client'
-            ? user.savedAddresses.map(({ label, location }) => ({ label, location }))
+            ? user.savedAddresses.map(({ label, location, address }) => ({ label, location, address }))
             : []
     )
     const [label, setLabel] = useState('')
@@ -33,7 +34,7 @@ export function SavedAddresses() {
             setError('Detect the location of this address first')
         } else {
             setError('')
-            setAddresses((current) => [...current, { label: trimmed, location: geo.location as GeoPoint }])
+            setAddresses((current) => [...current, { label: trimmed, location: geo.location as GeoPoint, address: detected.address ?? undefined }])
             setUsedLocation(geo.location)
             setLabel('')
         }
@@ -48,7 +49,7 @@ export function SavedAddresses() {
         setIsSaving(true)
 
         try {
-            await updateProfile({ savedAddresses: addresses })
+            await updateProfile({ savedAddresses: addresses.map(({ label, location }) => ({ label, location })) })
             await refreshUser()
             showToast('Addresses saved', 'success')
         } catch (err) {
@@ -73,7 +74,8 @@ export function SavedAddresses() {
                             <span>
                                 <span className='font-medium'>{address.label}</span>
                                 <span className='ml-2 text-xs text-gray-500'>
-                                    ({address.location.coordinates[1].toFixed(4)}, {address.location.coordinates[0].toFixed(4)})
+                                    {address.address ||
+                                        `(${address.location.coordinates[1].toFixed(4)}, ${address.location.coordinates[0].toFixed(4)})`}
                                 </span>
                             </span>
                             <button type='button' onClick={() => handleRemove(index)} className='text-red-600 underline'>
@@ -91,6 +93,8 @@ export function SavedAddresses() {
                     location={geo.location}
                     isLoading={geo.isLoading}
                     error={geo.error}
+                    address={detected.address}
+                    isAddressLoading={detected.isLoading}
                     onDetect={geo.detect}
                 />
                 <div>

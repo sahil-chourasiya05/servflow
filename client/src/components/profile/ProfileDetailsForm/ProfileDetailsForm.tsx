@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react'
 import { LocationField } from '@/components/common'
 import { Button, Input, Select } from '@/components/ui'
 import { SERVICE_CATEGORIES, type ServiceCategory } from '@/constants/categories'
-import { useAuth, useGeolocation, useToast } from '@/hooks'
+import { useAddress, useAuth, useGeolocation, useToast } from '@/hooks'
 import { updateProfile } from '@/services/profileService'
 import type { UpdateProfileInput } from '@/types/profile.types'
 import { isValidPhone } from '@/utils/validators'
@@ -18,6 +18,7 @@ export function ProfileDetailsForm() {
     const { user, refreshUser } = useAuth()
     const { showToast } = useToast()
     const geo = useGeolocation()
+    const detected = useAddress(geo.location)
     const provider = user?.role === 'provider' ? user : null
 
     const initialCategory =
@@ -122,6 +123,8 @@ export function ProfileDetailsForm() {
                         location={geo.location ?? provider.location}
                         isLoading={geo.isLoading}
                         error={geo.error}
+                        address={geo.location ? detected.address : provider.address}
+                        isAddressLoading={geo.location ? detected.isLoading : false}
                         onDetect={geo.detect}
                     />
                 </>

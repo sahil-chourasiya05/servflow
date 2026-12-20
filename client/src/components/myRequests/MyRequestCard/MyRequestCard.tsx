@@ -46,6 +46,7 @@ export function MyRequestCard({ request, isCancelling, onCancel }: MyRequestCard
             </div>
 
             <p className='mt-2 text-sm text-gray-700'>{request.description}</p>
+            {request.address && <p className='mt-1 text-xs text-gray-500'>Location: {request.address}</p>}
             {request.photoUrl && <PhotoThumbnail src={request.photoUrl} alt='Problem photo' />}
 
             <p className='mt-3 text-sm text-gray-600'>

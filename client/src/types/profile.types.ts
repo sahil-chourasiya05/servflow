@@ -3,6 +3,7 @@ import type { GeoPoint } from '@/types/auth.types'
 
 export interface SavedAddressInput {
     label: string
+    address?: string
     location: GeoPoint
 }
 

@@ -20,6 +20,7 @@ export interface ClientUser extends BaseUser {
     savedAddresses: {
         _id?: string
         label: string
+        address?: string
         location: GeoPoint
     }[]
 }
@@ -27,6 +28,7 @@ export interface ClientUser extends BaseUser {
 export interface ProviderUser extends BaseUser {
     role: 'provider'
     category: string
+    address?: string
     travelFee: number
     isOnline: boolean
     location: GeoPoint

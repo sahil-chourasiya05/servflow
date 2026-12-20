@@ -8,6 +8,7 @@ export interface NewRequestPayload {
     category: string
     description: string
     photoUrl?: string
+    address?: string
     mode: 'direct' | 'broadcast'
     location: GeoPoint
     createdAt: string

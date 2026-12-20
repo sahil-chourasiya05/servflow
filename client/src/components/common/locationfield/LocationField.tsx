@@ -6,9 +6,19 @@ interface LocationFieldProps {
     isLoading: boolean
     error?: string
     onDetect: () => void
+    address?: string | null
+    isAddressLoading?: boolean
 }
 
-export function LocationField({ label, location, isLoading, error, onDetect }: LocationFieldProps) {
+export function LocationField({
+    label,
+    location,
+    isLoading,
+    error,
+    onDetect,
+    address,
+    isAddressLoading = false,
+}: LocationFieldProps) {
     return (
         <div className='flex flex-col gap-1'>
             <span className='text-sm font-medium text-gray-700'>{label}</span>
@@ -23,7 +33,10 @@ export function LocationField({ label, location, isLoading, error, onDetect }: L
                 </button>
                 {location && (
                     <span className='text-xs text-green-700'>
-                        Detected ({location.coordinates[1].toFixed(4)}, {location.coordinates[0].toFixed(4)})
+                        {isAddressLoading
+                            ? 'Finding address...'
+                            : address ||
+                            `Detected (${location.coordinates[1].toFixed(4)}, ${location.coordinates[0].toFixed(4)})`}
                     </span>
                 )}
             </div>

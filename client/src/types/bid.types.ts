@@ -31,6 +31,7 @@ export interface BidProvider {
     _id: string
     name: string
     category: ServiceCategory
+    address: string | null
     travelFee: number
     ratingAverage: number | null
     ratingCount: number

@@ -25,6 +25,7 @@ export interface Order {
     price: number
     etaMinutes: number
     status: OrderStatus
+    address?: string
     startedAt?: string
     completedAt?: string
     cancelledAt?: string

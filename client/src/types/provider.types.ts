@@ -11,6 +11,7 @@ export interface NearbyProvider {
     id: string
     name: string
     category: ServiceCategory
+    address: string | null
     travelFee: number
     distanceKm: number
     ratingAverage: number | null

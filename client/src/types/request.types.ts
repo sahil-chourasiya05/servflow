@@ -31,6 +31,7 @@ export interface ServiceRequest {
     category: ServiceCategory
     description: string
     photoUrl?: string
+    address?: string
     mode: RequestMode
     targetProviders: string[]
     location: GeoPoint
@@ -45,6 +46,7 @@ export interface IncomingRequest {
     category: ServiceCategory
     description: string
     photoUrl?: string
+    address: string | null
     mode: RequestMode
     location: GeoPoint
     createdAt: string
@@ -56,6 +58,7 @@ export interface MyRequest {
     category: ServiceCategory
     description: string
     photoUrl?: string
+    address?: string
     mode: RequestMode
     status: RequestStatus
     expiresAt: string

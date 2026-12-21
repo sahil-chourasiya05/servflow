@@ -1,4 +1,4 @@
-import { CategoryGroups } from '@/components/clientHome'
+import { CategoryGroups, CategorySearch } from '@/components/clientHome'
 
 export function Home() {
     return (
@@ -8,7 +8,9 @@ export function Home() {
                 <p className='mt-1 text-sm text-gray-600'>Choose a service to find providers near you.</p>
             </div>
 
-            <CategoryGroups />
+            <CategorySearch>
+                <CategoryGroups />
+            </CategorySearch>
         </div>
     )
 }

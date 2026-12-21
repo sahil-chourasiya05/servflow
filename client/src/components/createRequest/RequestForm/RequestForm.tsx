@@ -117,7 +117,7 @@ export function RequestForm({ category, onCreated }: RequestFormProps) {
             className='flex flex-col gap-5 rounded-xl bg-white p-6 shadow'
         >
             <div>
-                <h2 className='text-lg font-semibold'>Request a {getCategoryLabel(category)}</h2>
+                <h2 className='text-lg font-semibold'>{getCategoryLabel(category)} request</h2>
                 <p className='text-sm text-gray-500'>
                     Tell us what you need and who should get your request.
                 </p>

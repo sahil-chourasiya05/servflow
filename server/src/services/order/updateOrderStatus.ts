@@ -3,6 +3,7 @@ import { Order } from '@/models/Order.js'
 import { emitOrderUpdated } from '@/socket/orderSocket.js'
 import { ApiError } from '@/utils/ApiError.js'
 import type { OrderStatus } from '@/constants/order.js'
+import { assertStartOtp } from './startOtp.js'
 
 export type OrderAction = 'start' | 'complete' | 'cancel'
 
@@ -24,11 +25,16 @@ interface UpdateOrderStatusInput {
     orderId: string
     userId: string
     action: OrderAction
+    otp?: unknown
 }
 
-export const updateOrderStatus = async ({ orderId, userId, action }: UpdateOrderStatusInput) => {
+export const updateOrderStatus = async ({ orderId, userId, action, otp }: UpdateOrderStatusInput) => {
     if (!Types.ObjectId.isValid(orderId)) {
         throw ApiError.badRequest('Invalid order id')
+    }
+
+    if (action === 'start' && otp) {
+        await assertStartOtp(orderId, userId, otp)
     }
 
     const { from, to, providerOnly, timestamp } = TRANSITIONS[action]

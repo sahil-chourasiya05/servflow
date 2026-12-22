@@ -17,6 +17,7 @@ const changeStatus = (action: OrderAction) =>
             orderId: req.params.orderId as string,
             userId: req.user!.id,
             action,
+            otp: req.body?.otp,
         })
 
         res.status(200).json(new ApiResponse(200, SUCCESS_MESSAGES[action], order))

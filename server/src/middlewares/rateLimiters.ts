@@ -1,4 +1,5 @@
 import rateLimit from 'express-rate-limit'
+import { START_OTP_MAX_ATTEMPTS, START_OTP_WINDOW_MS } from '@/constants/order.js'
 
 export const geocodeLimiter = rateLimit({
     windowMs: 60 * 1000,
@@ -6,4 +7,14 @@ export const geocodeLimiter = rateLimit({
     standardHeaders: 'draft-7',
     legacyHeaders: false,
     message: { success: false, message: 'Too many requests. Please try again in a minute.' },
+})
+
+export const startOtpLimiter = rateLimit({
+    windowMs: START_OTP_WINDOW_MS,
+    limit: START_OTP_MAX_ATTEMPTS,
+    skipSuccessfulRequests: true,
+    keyGenerator: (req) => `${req.user!.id}:${req.params.orderId}`,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    message: { success: false, message: 'Too many incorrect attempts. Try again in 15 minutes.' },
 })

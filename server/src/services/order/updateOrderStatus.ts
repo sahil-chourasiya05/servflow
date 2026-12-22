@@ -33,7 +33,7 @@ export const updateOrderStatus = async ({ orderId, userId, action, otp }: Update
         throw ApiError.badRequest('Invalid order id')
     }
 
-    if (action === 'start' && otp) {
+    if (action === 'start') {
         await assertStartOtp(orderId, userId, otp)
     }
 

@@ -33,4 +33,5 @@ export interface Order {
     updatedAt: string
     review: OrderReview | null
     unreadCount: number
+    startOtp: string | null
 }

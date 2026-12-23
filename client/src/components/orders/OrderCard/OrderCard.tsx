@@ -8,6 +8,7 @@ import { ReviewForm } from '../ReviewForm/ReviewForm'
 import { useState } from 'react'
 import { ChatBox } from '../ChatBox/ChatBox'
 import { PhotoThumbnail } from '@/components/common'
+import { StartOtpDisplay } from '../StartOtpDisplay/StartOtpDisplay'
 
 interface ActionButton {
     action: OrderAction
@@ -80,6 +81,8 @@ export function OrderCard({ order, role, pendingAction, onAction, onReviewed }: 
                 <span className='text-lg font-semibold'>₹{order.price}</span>
                 <span className='text-sm text-gray-600'>arrival in {order.etaMinutes} min</span>
             </div>
+
+            {role === 'client' && order.startOtp && <StartOtpDisplay code={order.startOtp} />}
 
             {order.status === 'completed' && (
                 <div className='mt-4 border-t pt-3'>

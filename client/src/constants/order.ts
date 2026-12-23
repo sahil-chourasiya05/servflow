@@ -6,3 +6,5 @@ export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
     completed: 'Completed',
     cancelled: 'Cancelled',
 }
+
+export const START_OTP_LENGTH = 6

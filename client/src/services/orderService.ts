@@ -7,6 +7,10 @@ export const getMyOrders = async (): Promise<Order[]> => {
     return res.data.data
 }
 
-export const updateOrderStatus = async (orderId: string, action: OrderAction): Promise<void> => {
-    await api.patch(`/orders/${orderId}/${action}`)
+export const updateOrderStatus = async (
+    orderId: string,
+    action: OrderAction,
+    otp?: string
+): Promise<void> => {
+    await api.patch(`/orders/${orderId}/${action}`, otp ? { otp } : undefined)
 }

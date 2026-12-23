@@ -9,6 +9,7 @@ import { useState } from 'react'
 import { ChatBox } from '../ChatBox/ChatBox'
 import { PhotoThumbnail } from '@/components/common'
 import { StartOtpDisplay } from '../StartOtpDisplay/StartOtpDisplay'
+import { StartOtpForm } from '../StartOtpForm/StartOtpForm'
 
 interface ActionButton {
     action: OrderAction
@@ -36,15 +37,20 @@ interface OrderCardProps {
     role: UserRole
     pendingAction: OrderAction | null
     onAction: (orderId: string, action: OrderAction) => void
-    onReviewed: () => void
+    onUpdated: () => void
 }
 
-export function OrderCard({ order, role, pendingAction, onAction, onReviewed }: OrderCardProps) {
+export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: OrderCardProps) {
     const other = role === 'client' ? order.provider : order.client
     const otherParty = typeof other === 'string' ? null : other
     const [isChatOpen, setIsChatOpen] = useState(false)
+    const [isOtpOpen, setIsOtpOpen] = useState(false)
 
     const handleClick = (action: OrderAction) => {
+        if (action === 'start') {
+            setIsOtpOpen(true)
+            return
+        }
         if (action === 'cancel' && !window.confirm('Cancel this order?')) return
         onAction(order._id, action)
     }
@@ -98,11 +104,19 @@ export function OrderCard({ order, role, pendingAction, onAction, onReviewed }: 
                             {order.review.comment && <p className='mt-1 text-gray-700'>{order.review.comment}</p>}
                         </div>
                     ) : role === 'client' ? (
-                        <ReviewForm orderId={order._id} onSubmitted={onReviewed} />
+                        <ReviewForm orderId={order._id} onSubmitted={onUpdated} />
                     ) : (
                         <p className='text-sm text-gray-500'>Waiting for the client to rate this job.</p>
                     )}
                 </div>
+            )}
+
+            {role === 'provider' && order.status === 'accepted' && isOtpOpen && (
+                <StartOtpForm
+                    orderId={order._id}
+                    onStarted={onUpdated}
+                    onClose={() => setIsOtpOpen(false)}
+                />
             )}
 
             {ACTIONS[order.status][role].length > 0 && (
@@ -122,7 +136,7 @@ export function OrderCard({ order, role, pendingAction, onAction, onReviewed }: 
                             <Button
                                 key={action}
                                 type='button'
-                                disabled={pendingAction !== null}
+                                disabled={pendingAction !== null || (action === 'start' && isOtpOpen)}
                                 isLoading={pendingAction === action}
                                 onClick={() => handleClick(action)}
                             >

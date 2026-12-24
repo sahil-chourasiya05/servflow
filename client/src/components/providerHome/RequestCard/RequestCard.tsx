@@ -4,7 +4,7 @@ import { getCategoryLabel } from '@/constants/categories'
 import type { IncomingRequest } from '@/types/request.types'
 import { PlaceBidForm } from '../PlaceBidForm/PlaceBidForm'
 import { PhotoThumbnail } from '@/components/common'
-import { formatSchedule } from '@/utils/schedule'
+import { formatSchedule, formatVisit } from '@/utils/schedule'
 
 interface RequestCardProps {
     request: IncomingRequest
@@ -34,11 +34,12 @@ export function RequestCard({ request, onBidPlaced }: RequestCardProps) {
             <div className='mt-4'>
                 {myBid ? (
                     <p className='rounded bg-green-50 px-3 py-2 text-sm text-green-700'>
-                        Your bid: ₹{myBid.price} · {myBid.etaMinutes} min (waiting for the client)
+                        Your bid: ₹{myBid.price} · {formatVisit(myBid.scheduledAt)} min (waiting for the client)
                     </p>
                 ) : isBidding ? (
                     <PlaceBidForm
                         requestId={request.requestId}
+                        schedule={request.schedule}
                         onPlaced={() => {
                             setIsBidding(false)
                             onBidPlaced()

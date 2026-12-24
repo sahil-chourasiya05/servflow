@@ -2,6 +2,7 @@ import { Button } from '@/components/ui'
 import { getCategoryLabel } from '@/constants/categories'
 import type { BidStatus, RequestBid } from '@/types/bid.types'
 import { RatingStars } from '@/components/common'
+import { formatVisit } from '@/utils/schedule'
 
 const STATUS_STYLES: Record<BidStatus, string> = {
     pending: 'bg-gray-100 text-gray-600',
@@ -37,7 +38,7 @@ export function BidCard({ bid, canAccept, isAccepting, onAccept }: BidCardProps)
 
             <div className='mt-3 flex items-baseline gap-4'>
                 <span className='text-xl font-semibold'>₹{bid.price}</span>
-                <span className='text-sm text-gray-600'>arrives in {bid.etaMinutes} min</span>
+                <span className='text-sm text-gray-600'>visit: {formatVisit(bid.scheduledAt)}</span>
             </div>
 
             {bid.note && <p className='mt-2 text-sm text-gray-700'>{bid.note}</p>}

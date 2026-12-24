@@ -3,22 +3,23 @@ import { Button, Input, Textarea } from '@/components/ui'
 import {
     MAX_BID_NOTE_LENGTH,
     MAX_BID_PRICE,
-    MAX_ETA_MINUTES,
     MIN_BID_PRICE,
-    MIN_ETA_MINUTES,
 } from '@/constants/bid'
 import { placeBid } from '@/services/bidService'
 import type { Bid } from '@/types/bid.types'
+import type { Schedule } from '@/types/request.types'
+import { formatSchedule, toDateTimeInput } from '@/utils/schedule'
 
 interface PlaceBidFormProps {
     requestId: string
     onPlaced: (bid: Bid) => void
     onCancel: () => void
+    schedule: Schedule
 }
 
 interface FormErrors {
     price?: string
-    etaMinutes?: string
+    visitTime?: string
     note?: string
 }
 
@@ -27,9 +28,11 @@ const isWholeNumberBetween = (value: string, min: number, max: number) => {
     return value !== '' && Number.isInteger(number) && number >= min && number <= max
 }
 
-export function PlaceBidForm({ requestId, onPlaced, onCancel }: PlaceBidFormProps) {
+export function PlaceBidForm({ requestId, onPlaced, onCancel, schedule }: PlaceBidFormProps) {
     const [price, setPrice] = useState('')
-    const [etaMinutes, setEtaMinutes] = useState('')
+    const [visitTime, setVisitTime] = useState(
+        schedule.kind === 'exact' ? toDateTimeInput(new Date(schedule.end)) : ''
+    )
     const [note, setNote] = useState('')
     const [errors, setErrors] = useState<FormErrors>({})
     const [submitError, setSubmitError] = useState('')
@@ -41,9 +44,7 @@ export function PlaceBidForm({ requestId, onPlaced, onCancel }: PlaceBidFormProp
         if (!isWholeNumberBetween(price, MIN_BID_PRICE, MAX_BID_PRICE)) {
             next.price = `Enter a whole amount from ₹${MIN_BID_PRICE} to ₹${MAX_BID_PRICE}`
         }
-        if (!isWholeNumberBetween(etaMinutes, MIN_ETA_MINUTES, MAX_ETA_MINUTES)) {
-            next.etaMinutes = `Enter whole minutes from ${MIN_ETA_MINUTES} to ${MAX_ETA_MINUTES}`
-        }
+        if (!visitTime) next.visitTime = 'Select when you can visit'
         if (note.length > MAX_BID_NOTE_LENGTH) {
             next.note = `Note cannot exceed ${MAX_BID_NOTE_LENGTH} characters`
         }
@@ -63,7 +64,7 @@ export function PlaceBidForm({ requestId, onPlaced, onCancel }: PlaceBidFormProp
         try {
             const bid = await placeBid(requestId, {
                 price: Number(price),
-                etaMinutes: Number(etaMinutes),
+                scheduledAt: new Date(visitTime).toISOString(),
                 note: note.trim() || undefined,
             })
             onPlaced(bid)
@@ -89,13 +90,14 @@ export function PlaceBidForm({ requestId, onPlaced, onCancel }: PlaceBidFormProp
                 onChange={(e) => setPrice(e.target.value)}
                 error={errors.price}
             />
+            <p className='text-xs text-gray-500'>Client needs: {formatSchedule(schedule)}</p>
             <Input
-                label='Arrival time (minutes)'
-                name='etaMinutes'
-                type='number'
-                value={etaMinutes}
-                onChange={(e) => setEtaMinutes(e.target.value)}
-                error={errors.etaMinutes}
+                label='When can you visit?'
+                name='visitTime'
+                type='datetime-local'
+                value={visitTime}
+                onChange={(e) => setVisitTime(e.target.value)}
+                error={errors.visitTime}
             />
             <Textarea
                 label='Note (optional)'

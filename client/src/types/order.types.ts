@@ -24,7 +24,7 @@ export interface Order {
     client: OrderParty | string
     provider: OrderParty | string
     price: number
-    etaMinutes: number
+    scheduledAt: string
     status: OrderStatus
     startedAt?: string
     completedAt?: string

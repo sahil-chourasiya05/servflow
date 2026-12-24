@@ -10,6 +10,7 @@ import { ChatBox } from '../ChatBox/ChatBox'
 import { PhotoThumbnail } from '@/components/common'
 import { StartOtpDisplay } from '../StartOtpDisplay/StartOtpDisplay'
 import { StartOtpForm } from '../StartOtpForm/StartOtpForm'
+import { formatVisit } from '@/utils/schedule'
 
 interface ActionButton {
     action: OrderAction
@@ -85,7 +86,7 @@ export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: O
 
             <div className='mt-2 flex items-baseline gap-4'>
                 <span className='text-lg font-semibold'>₹{order.price}</span>
-                <span className='text-sm text-gray-600'>arrival in {order.etaMinutes} min</span>
+                <span className='text-sm text-gray-600'>visit: {formatVisit(order.scheduledAt)}</span>
             </div>
 
             {role === 'client' && order.startOtp && <StartOtpDisplay code={order.startOtp} />}

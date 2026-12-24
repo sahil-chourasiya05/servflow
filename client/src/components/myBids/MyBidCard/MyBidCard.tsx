@@ -3,6 +3,7 @@ import { PhotoThumbnail } from '@/components/common'
 import { getCategoryLabel } from '@/constants/categories'
 import { PROVIDER_ORDERS_PATH } from '@/constants/routes'
 import type { BidOutcome, MyBid } from '@/types/bid.types'
+import { formatVisit } from '@/utils/schedule'
 
 const OUTCOMES: Record<BidOutcome, { label: string; style: string }> = {
     waiting: { label: 'Waiting for client', style: 'bg-blue-50 text-blue-700' },
@@ -32,7 +33,7 @@ export function MyBidCard({ bid }: { bid: MyBid }) {
 
             <div className='mt-3 flex items-baseline gap-4'>
                 <span className='text-lg font-semibold'>₹{bid.price}</span>
-                <span className='text-sm text-gray-600'>arrival in {bid.etaMinutes} min</span>
+                <span className='text-sm text-gray-600'>visit: {formatVisit(bid.scheduledAt)}</span>
             </div>
             {bid.note && <p className='mt-1 text-sm text-gray-600'>{bid.note}</p>}
 

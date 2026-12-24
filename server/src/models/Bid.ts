@@ -4,9 +4,7 @@ import {
     BID_STATUSES,
     MAX_BID_NOTE_LENGTH,
     MAX_BID_PRICE,
-    MAX_ETA_MINUTES,
     MIN_BID_PRICE,
-    MIN_ETA_MINUTES,
 } from '@/constants/bid.js'
 
 const bidSchema = new Schema<IBid>(
@@ -31,15 +29,9 @@ const bidSchema = new Schema<IBid>(
                 message: 'Price must be a whole number',
             },
         },
-        etaMinutes: {
-            type: Number,
-            required: [true, 'Arrival time is required'],
-            min: [MIN_ETA_MINUTES, `Arrival time must be at least ${MIN_ETA_MINUTES} minute`],
-            max: [MAX_ETA_MINUTES, `Arrival time cannot exceed ${MAX_ETA_MINUTES} minutes`],
-            validate: {
-                validator: Number.isInteger,
-                message: 'Arrival time must be a whole number of minutes',
-            },
+        scheduledAt: {
+            type: Date,
+            required: [true, 'Visit time is required'],
         },
         note: {
             type: String,

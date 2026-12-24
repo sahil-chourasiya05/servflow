@@ -2,6 +2,7 @@ import { Types } from 'mongoose'
 import { Bid } from '@/models/Bid.js'
 import type { BidStatus } from '@/constants/bid.js'
 import type { RequestStatus } from '@/types/index.js'
+import type { Schedule } from '@/utils/schedule.js'
 
 export type BidOutcome = 'waiting' | 'won' | 'lost' | 'cancelled' | 'expired'
 
@@ -11,6 +12,7 @@ interface PopulatedRequest {
     description: string
     photoUrl?: string
     status: RequestStatus
+    schedule: Schedule
     expiresAt: Date
 }
 
@@ -27,7 +29,7 @@ export const getMyBids = async (providerId: string) => {
         .limit(50)
         .populate<{ request: PopulatedRequest }>(
             'request',
-            'category description photoUrl status expiresAt'
+            'category description photoUrl status expiresAt schedule'
         )
         .lean()
 

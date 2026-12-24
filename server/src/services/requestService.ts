@@ -136,7 +136,7 @@ export const getIncomingRequests = async (providerId: string) => {
     const bids = await Bid.find({
         provider: providerId,
         request: { $in: requests.map((request) => request._id) },
-    }).select('request price etaMinutes status')
+    }).select('request price scheduledAt status')
 
     const bidByRequest = new Map(bids.map((bid) => [bid.request.toString(), bid]))
 
@@ -157,7 +157,7 @@ export const getIncomingRequests = async (providerId: string) => {
                 ? {
                     id: bid._id.toString(),
                     price: bid.price,
-                    etaMinutes: bid.etaMinutes,
+                    scheduledAt: bid.scheduledAt,
                     status: bid.status,
                 }
                 : null,

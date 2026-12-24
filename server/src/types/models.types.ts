@@ -70,7 +70,7 @@ export interface IBid extends Document {
     request: Types.ObjectId
     provider: Types.ObjectId
     price: number
-    etaMinutes: number
+    scheduledAt: Date
     note?: string
     status: BidStatus
     createdAt: Date
@@ -83,7 +83,7 @@ export interface IOrder extends Document {
     provider: Types.ObjectId
     bid: Types.ObjectId
     price: number
-    etaMinutes: number
+    scheduledAt: Date
     status: OrderStatus
     clientLastReadAt?: Date
     providerLastReadAt?: Date

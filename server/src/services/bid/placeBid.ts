@@ -3,16 +3,17 @@ import { Bid } from '@/models/Bid.js'
 import { ServiceRequest } from '@/models/ServiceRequest.js'
 import { ApiError } from '@/utils/ApiError.js'
 import { emitNewBid } from '@/socket/bidSocket.js'
+import { parseBidTime } from '@/utils/schedule.js'
 
 interface PlaceBidInput {
     requestId: string
     providerId: string
     price: number
-    etaMinutes: number
+    scheduledAt: unknown
     note?: string
 }
 
-export const placeBid = async ({ requestId, providerId, price, etaMinutes, note }: PlaceBidInput) => {
+export const placeBid = async ({ requestId, providerId, price, note, ...input }: PlaceBidInput) => {
     if (!Types.ObjectId.isValid(requestId)) {
         throw ApiError.badRequest('Invalid request id')
     }
@@ -35,7 +36,9 @@ export const placeBid = async ({ requestId, providerId, price, etaMinutes, note 
         throw ApiError.conflict('You have already placed a bid on this request')
     }
 
-    const bid = await Bid.create({ request: requestId, provider: providerId, price, etaMinutes, note })
+    const scheduledAt = parseBidTime(input.scheduledAt, request.schedule)
+
+    const bid = await Bid.create({ request: requestId, provider: providerId, price, scheduledAt, note })
 
     emitNewBid(request.client.toString(), requestId, bid._id.toString())
 

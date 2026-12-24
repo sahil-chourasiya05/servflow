@@ -7,13 +7,13 @@ import { acceptBid } from '@/services/bid/acceptBid.js'
 import { getMyBids } from '@/services/bid/getMyBids.js'
 
 export const createBid = asyncHandler(async (req: Request, res: Response) => {
-    const { price, etaMinutes, note } = req.body
+    const { price, scheduledAt, note } = req.body
 
     const bid = await placeBid({
         requestId: req.params.requestId as string,
         providerId: req.user!.id,
         price,
-        etaMinutes,
+        scheduledAt,
         note,
     })
 

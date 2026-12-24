@@ -26,6 +26,7 @@ export const acceptBid = async (bidId: string, clientId: string): Promise<Accept
     if (request.status !== 'open') throw ApiError.badRequest('This request is already closed')
     if (request.expiresAt <= new Date()) throw ApiError.badRequest('This request has expired')
     if (bid.status !== 'pending') throw ApiError.badRequest('This bid is no longer available')
+    if (bid.scheduledAt <= new Date()) throw ApiError.badRequest('The time in this bid has passed')
 
     const session = await mongoose.startSession()
 
@@ -69,7 +70,7 @@ export const acceptBid = async (bidId: string, clientId: string): Promise<Accept
                         provider: accepted.provider,
                         bid: accepted._id,
                         price: accepted.price,
-                        etaMinutes: accepted.etaMinutes,
+                        scheduledAt: accepted.scheduledAt,
                     },
                 ],
                 { session }

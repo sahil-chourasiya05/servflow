@@ -26,10 +26,9 @@ const orderSchema = new Schema<IOrder>(
             required: true,
             min: 0
         },
-        etaMinutes: {
-            type: Number,
-            required: true,
-            min: 0
+        scheduledAt: {
+            type: Date,
+            required: [true, 'Visit time is required'],
         },
         status: {
             type: String,

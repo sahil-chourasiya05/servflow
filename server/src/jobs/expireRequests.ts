@@ -15,7 +15,3 @@ export const startExpireRequestsJob = (): void => {
         expireOpenRequests().catch((error) => console.error('Request expiry job failed:', error))
     }, EXPIRY_JOB_INTERVAL_MS).unref()
 }
-
-export const startJobs = (): void => {
-    startExpireRequestsJob()
-}

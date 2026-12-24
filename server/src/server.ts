@@ -4,6 +4,7 @@ import connectDB from './config/db.js'
 import { env } from './config/env.js'
 import { initSocket } from './config/socket.js'
 import { startJobs } from './jobs/providerPresence.js'
+import { startExpireRequestsJob } from './jobs/expireRequests.js'
 
 const { PORT } = env
 
@@ -14,6 +15,7 @@ const startServer = async (): Promise<void> => {
         const httpServer = http.createServer(app)
         initSocket(httpServer)
         startJobs()
+        startExpireRequestsJob()
 
         httpServer.listen(PORT, () => {
             console.log(`Server running on port ${PORT}`)

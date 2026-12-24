@@ -45,6 +45,7 @@ export interface IProvider extends IUser {
     }
     ratingSum: number
     ratingCount: number
+    bookingVersion?: number
 }
 export interface IServiceRequest extends Document {
     _id: Types.ObjectId

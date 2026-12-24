@@ -3,6 +3,7 @@ import { Bid } from '@/models/Bid.js'
 import { ServiceRequest } from '@/models/ServiceRequest.js'
 import { ApiError } from '@/utils/ApiError.js'
 import { emitNewBid } from '@/socket/bidSocket.js'
+import { assertSlotFree } from '@/services/order/assertSlotFree.js'
 import { parseBidTime } from '@/utils/schedule.js'
 
 interface PlaceBidInput {
@@ -37,6 +38,7 @@ export const placeBid = async ({ requestId, providerId, price, note, ...input }:
     }
 
     const scheduledAt = parseBidTime(input.scheduledAt, request.schedule)
+    await assertSlotFree(providerId, scheduledAt)
 
     const bid = await Bid.create({ request: requestId, provider: providerId, price, scheduledAt, note })
 

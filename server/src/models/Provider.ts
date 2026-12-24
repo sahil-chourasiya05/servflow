@@ -47,6 +47,11 @@ const providerSchema = new Schema<IProvider>({
             }
         }
     },
+    bookingVersion: {
+        type: Number,
+        default: 0,
+        select: false
+    },
     ratingSum: {
         type: Number,
         default: 0,

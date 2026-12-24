@@ -47,5 +47,6 @@ const orderSchema = new Schema<IOrder>(
 orderSchema.index({ request: 1 }, { unique: true })
 orderSchema.index({ client: 1, createdAt: -1 })
 orderSchema.index({ provider: 1, createdAt: -1 })
+orderSchema.index({ provider: 1, status: 1, scheduledAt: 1 })
 
 export const Order = model<IOrder>('Order', orderSchema)

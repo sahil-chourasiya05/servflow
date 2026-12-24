@@ -5,6 +5,8 @@ import { ApiError } from '@/utils/ApiError.js'
 import type { IBid, IOrder } from '@/types/index.js'
 import { emitBidAccepted, emitBidRejected } from '@/socket/bidSocket.js'
 import { Order } from '@/models/Order.js'
+import { Provider } from '@/models/Provider.js'
+import { assertSlotFree } from '@/services/order/assertSlotFree.js'
 
 interface AcceptBidResult {
     bid: IBid
@@ -47,6 +49,9 @@ export const acceptBid = async (bidId: string, clientId: string): Promise<Accept
                 { new: true, session }
             )
             if (!accepted) throw ApiError.conflict('This bid is no longer available')
+
+            await Provider.updateOne({ _id: accepted.provider }, { $inc: { bookingVersion: 1 } }, { session })
+            await assertSlotFree(accepted.provider, accepted.scheduledAt, session)
 
             const others = await Bid.find({
                 request: request._id,

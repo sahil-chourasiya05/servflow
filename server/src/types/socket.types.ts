@@ -2,6 +2,7 @@ import type { Server } from 'socket.io'
 import { SOCKET_EVENTS } from '@/socket/events.js'
 import { UserRole } from './models.types.js'
 import type { OrderStatus } from '@/constants/order.js'
+import type { Schedule } from '@/utils/schedule.js'
 
 export interface NewRequestPayload {
     requestId: string
@@ -14,6 +15,7 @@ export interface NewRequestPayload {
         type: 'Point'
         coordinates: [number, number]
     }
+    schedule: Schedule
     createdAt: Date
 }
 

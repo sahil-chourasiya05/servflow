@@ -6,7 +6,7 @@ import { getMyRequests } from '@/services/request/getMyRequests.js'
 import { cancelRequest } from '@/services/request/cancelRequest.js'
 
 export const createRequest = asyncHandler(async (req: Request, res: Response) => {
-    const { category, description, mode, targetProviders, longitude, latitude, radiusKm, photoUrl } =
+    const { category, description, mode, targetProviders, longitude, latitude, radiusKm, photoUrl, schedule } =
         req.body
 
     const request = await createServiceRequest({
@@ -19,6 +19,7 @@ export const createRequest = asyncHandler(async (req: Request, res: Response) =>
         latitude,
         radiusKm,
         photoUrl,
+        schedule,
     })
 
     res.status(201).json(new ApiResponse(201, 'Service request created successfully', request))

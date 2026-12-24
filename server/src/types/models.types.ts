@@ -1,6 +1,7 @@
 import type { BidStatus } from '@/constants/bid.js'
 import { Document, Types } from 'mongoose'
 import type { OrderStatus } from '@/constants/order.js'
+import type { Schedule } from '@/utils/schedule.js'
 
 export type UserRole = 'client' | 'provider'
 export type RequestMode = 'direct' | 'broadcast'
@@ -59,6 +60,7 @@ export interface IServiceRequest extends Document {
         coordinates: [number, number]
     }
     status: RequestStatus
+    schedule: Schedule
     expiresAt: Date
     createdAt: Date
     updatedAt: Date

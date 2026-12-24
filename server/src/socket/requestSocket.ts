@@ -13,6 +13,7 @@ export const emitNewRequest = (request: IServiceRequest): void => {
         mode: request.mode,
         address: request.address,
         location: request.location,
+        schedule: request.schedule,
         createdAt: request.createdAt,
     }
 

@@ -1,6 +1,7 @@
 import { Schema, model } from 'mongoose'
 import { IServiceRequest } from '@/types/index.js'
 import { SERVICE_CATEGORIES } from '@/constants/categories.js'
+import { SCHEDULE_KINDS } from '@/constants/schedule.js'
 
 const serviceRequestSchema = new Schema<IServiceRequest>(
     {
@@ -62,6 +63,11 @@ const serviceRequestSchema = new Schema<IServiceRequest>(
             type: String,
             trim: true,
             maxlength: 150
+        },
+        schedule: {
+            kind: { type: String, enum: SCHEDULE_KINDS, required: true },
+            start: { type: Date, required: true },
+            end: { type: Date, required: true },
         },
         expiresAt: {
             type: Date,

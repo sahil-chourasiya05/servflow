@@ -11,7 +11,7 @@ import {
     assertValidPhotoUrl
 } from '@/utils/validators.js'
 import { Bid } from '@/models/Bid.js'
-import { REQUEST_EXPIRY_MS } from '@/constants/request.js'
+import { parseSchedule } from '@/utils/schedule.js'
 import { reverseGeocode } from '@/services/geocoding/reverseGeocode.js'
 
 const MIN_DESCRIPTION_LENGTH = 10
@@ -26,6 +26,7 @@ interface CreateRequestInput {
     latitude: number
     radiusKm?: number
     photoUrl?: string
+    schedule: unknown
 }
 
 const resolveDirectProviders = async (
@@ -96,6 +97,7 @@ export const createServiceRequest = async (input: CreateRequestInput) => {
         )
     }
     assertValidPhotoUrl(photoUrl)
+    const schedule = parseSchedule(input.schedule)
 
     const finalTargetProviders =
         mode === 'direct'
@@ -110,7 +112,8 @@ export const createServiceRequest = async (input: CreateRequestInput) => {
         description: description.trim(),
         mode,
         targetProviders: finalTargetProviders,
-        expiresAt: new Date(Date.now() + REQUEST_EXPIRY_MS),
+        schedule,
+        expiresAt: schedule.end,
         address: address ?? undefined,
         location: {
             type: 'Point',
@@ -126,7 +129,7 @@ export const createServiceRequest = async (input: CreateRequestInput) => {
 
 export const getIncomingRequests = async (providerId: string) => {
     const requests = await ServiceRequest.find({ targetProviders: providerId, status: 'open', expiresAt: { $gt: new Date() } })
-        .select('category address description photoUrl mode location createdAt')
+        .select('category address description photoUrl mode location schedule createdAt')
         .sort({ createdAt: -1 })
         .limit(50)
 
@@ -148,6 +151,7 @@ export const getIncomingRequests = async (providerId: string) => {
             photoUrl: request.photoUrl,
             mode: request.mode,
             location: request.location,
+            schedule: request.schedule,
             createdAt: request.createdAt,
             myBid: bid
                 ? {

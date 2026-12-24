@@ -9,6 +9,9 @@ import type { CreateRequestInput, RequestMode, ServiceRequest } from '@/types/re
 import { ModeSelector } from '../ModeSelector/ModeSelector'
 import { ProviderPicker } from '../ProviderPicker/ProviderPicker'
 import { PhotoUpload } from '../PhotoUpload/PhotoUpload'
+import { ScheduleField } from '../ScheduleField/ScheduleField'
+import { buildSchedule } from '@/utils/schedule'
+import type { ScheduleDraft } from '@/types/request.types'
 
 const RADIUS_OPTIONS = RADIUS_OPTIONS_KM.map((km) => ({ value: String(km), label: `${km} km` }))
 
@@ -16,6 +19,7 @@ interface FormErrors {
     description?: string
     location?: string
     providers?: string
+    schedule?: string
 }
 
 interface RequestFormProps {
@@ -37,6 +41,7 @@ export function RequestForm({ category, onCreated }: RequestFormProps) {
     const [isSubmitting, setIsSubmitting] = useState(false)
     const [photoUrl, setPhotoUrl] = useState<string | null>(null)
     const [isPhotoUploading, setIsPhotoUploading] = useState(false)
+    const [draft, setDraft] = useState<ScheduleDraft>({ option: 'within', hours: '4', dateTime: '', date: '' })
 
     const nearby = useNearbyProviders(
         mode === 'direct' && location
@@ -78,9 +83,11 @@ export function RequestForm({ category, onCreated }: RequestFormProps) {
         if (isPhotoUploading) return
         setSubmitError('')
 
+        const { schedule, error: scheduleError } = buildSchedule(draft)
         const nextErrors = validate()
+        if (scheduleError) nextErrors.schedule = scheduleError
         setErrors(nextErrors)
-        if (Object.keys(nextErrors).length > 0 || !location) return
+        if (Object.keys(nextErrors).length > 0 || !location || !schedule) return
 
         const base = {
             category,
@@ -88,6 +95,7 @@ export function RequestForm({ category, onCreated }: RequestFormProps) {
             photoUrl: photoUrl ?? undefined,
             longitude: location.coordinates[0],
             latitude: location.coordinates[1],
+            schedule,
         }
 
         const input: CreateRequestInput =
@@ -164,6 +172,8 @@ export function RequestForm({ category, onCreated }: RequestFormProps) {
                     {errors.providers && <p className='text-xs text-red-600'>{errors.providers}</p>}
                 </div>
             )}
+
+            <ScheduleField value={draft} error={errors.schedule} onChange={setDraft} />
 
             <Textarea
                 label='Describe the problem'

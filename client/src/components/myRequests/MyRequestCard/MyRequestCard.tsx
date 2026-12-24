@@ -3,6 +3,7 @@ import { PhotoThumbnail } from '@/components/common'
 import { getCategoryLabel } from '@/constants/categories'
 import { CLIENT_ORDERS_PATH, getRequestBidsPath } from '@/constants/routes'
 import type { MyRequest, RequestStatus } from '@/types/request.types'
+import { formatSchedule } from '@/utils/schedule'
 
 const STATUS_LABELS: Record<RequestStatus, string> = {
     open: 'Open',
@@ -46,6 +47,7 @@ export function MyRequestCard({ request, isCancelling, onCancel }: MyRequestCard
             </div>
 
             <p className='mt-2 text-sm text-gray-700'>{request.description}</p>
+            <p className='mt-1 text-sm font-medium text-gray-700'>Needed: {formatSchedule(request.schedule)}</p>
             {request.address && <p className='mt-1 text-xs text-gray-500'>Location: {request.address}</p>}
             {request.photoUrl && <PhotoThumbnail src={request.photoUrl} alt='Problem photo' />}
 

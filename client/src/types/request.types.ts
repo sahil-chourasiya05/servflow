@@ -5,12 +5,26 @@ import type { MyBid } from '@/types/bid.types'
 export type RequestMode = 'direct' | 'broadcast'
 export type RequestStatus = 'open' | 'closed' | 'expired' | 'cancelled'
 
+export interface Schedule {
+    kind: 'exact' | 'day' | 'flexible'
+    start: string
+    end: string
+}
+
+export interface ScheduleDraft {
+    option: 'within' | 'exact' | 'day' | 'until'
+    hours: string
+    dateTime: string
+    date: string
+}
+
 interface CreateRequestBase {
     category: ServiceCategory
     description: string
     longitude: number
     latitude: number
     photoUrl?: string
+    schedule: Schedule
 }
 
 export interface CreateBroadcastRequestInput extends CreateRequestBase {
@@ -39,6 +53,7 @@ export interface ServiceRequest {
     expiresAt: string
     createdAt: string
     updatedAt: string
+    schedule: Schedule
 }
 
 export interface IncomingRequest {
@@ -51,6 +66,7 @@ export interface IncomingRequest {
     location: GeoPoint
     createdAt: string
     myBid: MyBid | null
+    schedule: Schedule
 }
 
 export interface MyRequest {
@@ -65,4 +81,5 @@ export interface MyRequest {
     createdAt: string
     bidCount: number
     orderId: string | null
+    schedule: Schedule
 }

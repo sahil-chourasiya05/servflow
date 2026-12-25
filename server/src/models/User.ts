@@ -45,6 +45,10 @@ const userSchema = new Schema<IUser>(
             type: Boolean,
             default: false
         },
+        activitySeenAt: {
+            type: Date,
+            select: false
+        },
     },
     {
         timestamps: true,

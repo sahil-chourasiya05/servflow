@@ -1,6 +1,5 @@
 import { useState, type FormEvent } from 'react'
 import { Button, Select, Textarea } from '@/components/ui'
-import { LocationField } from '@/components/common'
 import { getCategoryLabel, type ServiceCategory } from '@/constants/categories'
 import { DEFAULT_RADIUS_KM, MIN_DESCRIPTION_LENGTH, RADIUS_OPTIONS_KM } from '@/constants/request'
 import { useAddress, useGeolocation, useNearbyProviders } from '@/hooks'
@@ -12,6 +11,8 @@ import { PhotoUpload } from '../PhotoUpload/PhotoUpload'
 import { ScheduleField } from '../ScheduleField/ScheduleField'
 import { buildSchedule } from '@/utils/schedule'
 import type { ScheduleDraft } from '@/types/request.types'
+import { useAuth } from '@/hooks/useAuth'
+import { RequestLocationField, type LocationSource } from '../RequestLocationField/RequestLocationField'
 
 const RADIUS_OPTIONS = RADIUS_OPTIONS_KM.map((km) => ({ value: String(km), label: `${km} km` }))
 
@@ -29,7 +30,15 @@ interface RequestFormProps {
 
 export function RequestForm({ category, onCreated }: RequestFormProps) {
     const geo = useGeolocation()
-    const { location } = geo
+    const { user } = useAuth()
+    const savedAddresses = user?.role === 'client' ? user.savedAddresses : []
+
+    const [source, setSource] = useState<LocationSource>('saved')
+    const [savedIndex, setSavedIndex] = useState(0)
+
+    const saved = savedAddresses[savedIndex]
+    const activeSource: LocationSource = saved ? source : 'current'
+    const location = activeSource === 'saved' ? saved?.location ?? null : geo.location
     const { address, isLoading: isAddressLoading } = useAddress(geo.location)
 
     const [mode, setMode] = useState<RequestMode>('broadcast')
@@ -139,14 +148,16 @@ export function RequestForm({ category, onCreated }: RequestFormProps) {
                 </p>
             )}
 
-            <LocationField
-                label='Your location'
-                location={location}
-                isLoading={geo.isLoading}
-                error={location ? undefined : geo.error || errors.location}
+            <RequestLocationField
+                savedAddresses={savedAddresses}
+                source={activeSource}
+                selectedIndex={savedIndex}
+                geo={geo}
                 address={address}
                 isAddressLoading={isAddressLoading}
-                onDetect={geo.detect}
+                error={errors.location}
+                onSourceChange={setSource}
+                onSelect={setSavedIndex}
             />
 
             <Select

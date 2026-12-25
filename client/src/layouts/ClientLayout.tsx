@@ -3,10 +3,14 @@ import { useAuth } from '@/hooks/useAuth'
 import { Link } from 'react-router-dom'
 import { CLIENT_HOME_PATH, CLIENT_ORDERS_PATH, CLIENT_PROFILE_PATH, CLIENT_REQUESTS_PATH } from '@/constants/routes'
 import { useChatUnread } from '@/hooks'
+import { ActivityDot } from '@/components/common/ActivityDot/ActivityDot'
+import { useActivityDot } from '@/hooks/useActivityDot'
+import { SOCKET_EVENTS } from '@/socket/events'
 
 export function ClientLayout() {
     const { user, logout } = useAuth()
     const { unreadCount } = useChatUnread()
+    const hasNewBids = useActivityDot(CLIENT_REQUESTS_PATH, SOCKET_EVENTS.NEW_BID)
 
     return (
         <div className='min-h-screen bg-gray-50'>
@@ -14,7 +18,7 @@ export function ClientLayout() {
                 <span className='font-bold'>ServFlow</span>
                 <nav className='flex items-center gap-4 text-sm'>
                     <Link to={CLIENT_HOME_PATH}>Home</Link>
-                    <Link to={CLIENT_REQUESTS_PATH}>My requests</Link>
+                    <Link to={CLIENT_REQUESTS_PATH}>My requests{hasNewBids && <ActivityDot />}</Link>
                     <Link to={CLIENT_ORDERS_PATH}>My orders
                         {unreadCount > 0 && (
                             <span className='ml-1 rounded-full bg-red-600 px-1.5 py-0.5 text-xs text-white'>

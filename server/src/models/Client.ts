@@ -3,6 +3,7 @@ import { User } from './User.js'
 import { IClient } from '@/types/index.js'
 
 const clientSchema = new Schema<IClient>({
+    subscriptionExpiresAt: { type: Date },
     savedAddresses: [
         {
             label: {

@@ -3,6 +3,7 @@ import { Bid } from '@/models/Bid.js'
 import { ServiceRequest } from '@/models/ServiceRequest.js'
 import { ApiError } from '@/utils/ApiError.js'
 import { getRatingAverage } from '@/utils/rating.js'
+import { getPlatformFee, isClientSubscribed } from '@/services/payment/fees.js'
 
 interface PopulatedProvider {
     _id: Types.ObjectId
@@ -30,6 +31,8 @@ export const getRequestBids = async (requestId: string, clientId: string) => {
         .sort({ price: 1 })
         .lean()
 
+    const isSubscribed = await isClientSubscribed(clientId)
+
     return bids.map(({ provider, ...bid }) => ({
         ...bid,
         provider: {
@@ -40,6 +43,8 @@ export const getRequestBids = async (requestId: string, clientId: string) => {
             travelFee: provider.travelFee,
             ratingAverage: getRatingAverage(provider.ratingSum, provider.ratingCount),
             ratingCount: provider.ratingCount ?? 0,
+            platformFee: getPlatformFee(bid.price, isSubscribed),
+            totalAmount: bid.price + getPlatformFee(bid.price, isSubscribed),
         },
     }))
 }

@@ -1,6 +1,7 @@
 import { Schema, model } from 'mongoose'
 import { IOrder } from '@/types/index.js'
 import { ORDER_STATUSES } from '@/constants/order.js'
+import { PAYMENT_STATUSES } from '@/constants/payment.js'
 
 const orderSchema = new Schema<IOrder>(
     {
@@ -35,6 +36,7 @@ const orderSchema = new Schema<IOrder>(
             enum: ORDER_STATUSES,
             default: 'accepted'
         },
+        paymentStatus: { type: String, enum: PAYMENT_STATUSES, default: 'pending' },
         clientLastReadAt: { type: Date },
         providerLastReadAt: { type: Date },
         startedAt: { type: Date },

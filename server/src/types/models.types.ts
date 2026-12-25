@@ -7,6 +7,7 @@ export type UserRole = 'client' | 'provider'
 export type RequestMode = 'direct' | 'broadcast'
 export type RequestStatus = 'open' | 'closed' | 'expired' | 'cancelled'
 import type { OtpPurpose } from '@/constants/otp.js'
+import type { PaymentStatus } from '@/constants/payment.js'
 
 export interface IUser extends Document {
     _id: Types.ObjectId
@@ -24,6 +25,7 @@ export interface IUser extends Document {
 }
 export interface IClient extends IUser {
     role: 'client'
+    subscriptionExpiresAt?: Date
     savedAddresses?: {
         label: string
         address?: string
@@ -87,6 +89,7 @@ export interface IOrder extends Document {
     price: number
     scheduledAt: Date
     status: OrderStatus
+    paymentStatus: PaymentStatus
     clientLastReadAt?: Date
     providerLastReadAt?: Date
     startedAt?: Date
@@ -121,4 +124,25 @@ export interface IOtp extends Document {
     attempts: number
     sentAt: Date
     expiresAt: Date
+}
+export interface IPayment extends Document {
+    _id: Types.ObjectId
+    bid: Types.ObjectId
+    request: Types.ObjectId
+    client: Types.ObjectId
+    provider: Types.ObjectId
+    order?: Types.ObjectId
+    serviceAmount: number
+    platformFee: number
+    totalAmount: number
+    subscriptionApplied: boolean
+    scheduledAt: Date
+    holdUntil: Date
+    razorpayOrderId: string
+    razorpayPaymentId?: string
+    status: PaymentStatus
+    refundId?: string
+    refundedAt?: Date
+    createdAt: Date
+    updatedAt: Date
 }

@@ -7,6 +7,7 @@ import { emitBidAccepted, emitBidRejected } from '@/socket/bidSocket.js'
 import { Order } from '@/models/Order.js'
 import { Provider } from '@/models/Provider.js'
 import { assertSlotFree } from '@/services/order/assertSlotFree.js'
+import { Payment } from '@/models/Payment.js'
 
 interface AcceptBidResult {
     bid: IBid
@@ -14,7 +15,7 @@ interface AcceptBidResult {
     rejectedProviderIds: string[]
 }
 
-export const acceptBid = async (bidId: string, clientId: string): Promise<AcceptBidResult> => {
+export const loadPayableBid = async (bidId: string, clientId: string) => {
     if (!Types.ObjectId.isValid(bidId)) {
         throw ApiError.badRequest('Invalid bid id')
     }
@@ -23,6 +24,27 @@ export const acceptBid = async (bidId: string, clientId: string): Promise<Accept
     if (!bid) throw ApiError.notFound('Bid not found')
 
     const request = await ServiceRequest.findOne({ _id: bid.request, client: clientId })
+    if (!request) throw ApiError.notFound('Bid not found')
+
+    if (request.status !== 'open') throw ApiError.badRequest('This request is already closed')
+    if (request.expiresAt <= new Date()) throw ApiError.badRequest('This request has expired')
+    if (bid.status !== 'pending') throw ApiError.badRequest('This bid is no longer available')
+    if (bid.scheduledAt <= new Date()) throw ApiError.badRequest('The time in this bid has passed')
+    return { bid, request }
+}
+
+export const acceptBid = async (
+    bidId: string,
+    clientId: string,
+    payment: { id: Types.ObjectId; razorpayPaymentId: string }
+): Promise<AcceptBidResult> => {
+    const { bid, request } = await loadPayableBid(bidId, clientId)
+    if (!Types.ObjectId.isValid(bidId)) {
+        throw ApiError.badRequest('Invalid bid id')
+    }
+
+    if (!bid) throw ApiError.notFound('Bid not found')
+
     if (!request) throw ApiError.notFound('Bid not found')
 
     if (request.status !== 'open') throw ApiError.badRequest('This request is already closed')
@@ -76,11 +98,20 @@ export const acceptBid = async (bidId: string, clientId: string): Promise<Accept
                         bid: accepted._id,
                         price: accepted.price,
                         scheduledAt: accepted.scheduledAt,
+                        paymentStatus: 'paid',
                     },
                 ],
                 { session }
             )
             if (!order) throw ApiError.internal('Could not create the order')
+
+            const paid = await Payment.updateOne(
+                { _id: payment.id, status: { $in: ['pending', 'failed'] } },
+                { status: 'paid', razorpayPaymentId: payment.razorpayPaymentId, order: order._id },
+                { session }
+            )
+
+            if (paid.modifiedCount === 0) throw ApiError.conflict('This payment was already processed')
 
             result = {
                 bid: accepted,

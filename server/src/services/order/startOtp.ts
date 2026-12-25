@@ -13,12 +13,14 @@ export const getStartOtp = (orderId: string): string => {
 }
 
 export const assertStartOtp = async (orderId: string, providerId: string, otp: unknown): Promise<void> => {
-    const order = await Order.findOne({ _id: orderId, provider: providerId }).select('status')
+    const order = await Order.findOne({ _id: orderId, provider: providerId }).select('status paymentStatus')
     if (!order) throw ApiError.notFound('Order not found')
 
     if (order.status !== 'accepted') {
         throw ApiError.badRequest(`Cannot start an order that is ${order.status.replace('_', ' ')}`)
     }
+
+    if (order.paymentStatus !== 'paid') throw ApiError.badRequest('Payment is not completed for this order')
 
     if (typeof otp !== 'string' || !new RegExp(`^\\d{${START_OTP_LENGTH}}$`).test(otp)) {
         throw ApiError.badRequest(`Enter the ${START_OTP_LENGTH}-digit OTP from the client`)

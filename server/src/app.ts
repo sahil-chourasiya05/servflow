@@ -11,6 +11,7 @@ import orderRoutes from './routes/orderRoutes.js'
 import uploadRoutes from './routes/uploadRoutes.js'
 import geocodeRoutes from './routes/geocodeRoutes.js'
 import activityRoutes from './routes/activityRoutes.js'
+import paymentRoutes from './routes/paymentRoutes.js'
 
 const app: Application = express()
 
@@ -31,6 +32,7 @@ app.use('/api/orders', orderRoutes)
 app.use('/api/uploads', uploadRoutes)
 app.use('/api/geocode', geocodeRoutes)
 app.use('/api/activity', activityRoutes)
+app.use('/api/payments', paymentRoutes)
 app.use(notFoundHandler)
 app.use(errorMiddleware)
 

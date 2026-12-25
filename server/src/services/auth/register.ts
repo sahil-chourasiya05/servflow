@@ -6,6 +6,7 @@ import { ApiError } from '@/utils/ApiError.js'
 import { UserRole } from '@/types/index.js'
 import { issueOtp } from '@/services/otp/issueOtp.js'
 import { resolveAddresses } from '@/services/geocoding/resolveAddresses.js'
+import { MAX_SAVED_ADDRESSES } from '@/constants/profile.js'
 
 interface RegisterClientInput {
     name: string
@@ -75,24 +76,33 @@ export const registerUser = async (input: RegisterInput): Promise<RegisterResult
         }
     }
 
+    if (input.role !== 'client' && input.role !== 'provider') {
+        throw ApiError.badRequest('Invalid role')
+    }
+    if (input.role === 'client' && input.savedAddresses.length > MAX_SAVED_ADDRESSES) {
+        throw ApiError.badRequest(`You can save up to ${MAX_SAVED_ADDRESSES} addresses`)
+    }
+
     const existingUser = await User.findOne({ email: normalizedEmail })
     if (existingUser) {
         throw ApiError.conflict('Email is already registered')
     }
 
     input.role === 'client'
-        ? await Client.create({
-            ...input,
-            ...(await resolveAddresses(input)),
-            name: normalizedName,
-            email: normalizedEmail
-        })
-        : await Provider.create({
-            ...input,
-            ...(await resolveAddresses(input)),
-            name: normalizedName,
-            email: normalizedEmail
-        })
+    const base = {
+        name: normalizedName,
+        email: normalizedEmail,
+        password: input.password,
+        phone: input.phone,
+    }
+    const addresses = await resolveAddresses(input)
+
+    if (input.role === 'client') {
+        await Client.create({ ...base, ...addresses })
+    } else {
+        const { category, travelFee, location } = input
+        await Provider.create({ ...base, category, travelFee, location, ...addresses })
+    }
 
     await issueOtp(normalizedEmail, 'verify_email')
 

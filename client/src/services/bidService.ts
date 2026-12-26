@@ -12,11 +12,6 @@ export const getRequestBids = async (requestId: string): Promise<RequestBid[]> =
     return res.data.data
 }
 
-export const acceptBid = async (bidId: string): Promise<Bid> => {
-    const res = await api.patch<ApiResponse<Bid>>(`/bids/${bidId}/accept`)
-    return res.data.data
-}
-
 export const getMyBids = async (): Promise<MyBid[]> => {
     const res = await api.get<ApiResponse<MyBid[]>>('/bids/mine')
     return res.data.data

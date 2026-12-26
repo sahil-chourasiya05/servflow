@@ -40,6 +40,8 @@ export interface BidProvider {
 
 export interface RequestBid extends Omit<Bid, 'provider'> {
     provider: BidProvider
+    platformFee: number
+    totalAmount: number
 }
 
 export interface MyBid {

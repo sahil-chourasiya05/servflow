@@ -90,6 +90,9 @@ export function PlaceBidForm({ requestId, onPlaced, onCancel, schedule }: PlaceB
                 onChange={(e) => setPrice(e.target.value)}
                 error={errors.price}
             />
+            <p className='text-xs text-amber-700'>
+                Include your travel fee in this price. No extra travel charge is paid.
+            </p>
             <p className='text-xs text-gray-500'>Client needs: {formatSchedule(schedule)}</p>
             <Input
                 label='When can you visit?'

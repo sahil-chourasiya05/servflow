@@ -39,19 +39,6 @@ export const acceptBid = async (
     payment: { id: Types.ObjectId; razorpayPaymentId: string }
 ): Promise<AcceptBidResult> => {
     const { bid, request } = await loadPayableBid(bidId, clientId)
-    if (!Types.ObjectId.isValid(bidId)) {
-        throw ApiError.badRequest('Invalid bid id')
-    }
-
-    if (!bid) throw ApiError.notFound('Bid not found')
-
-    if (!request) throw ApiError.notFound('Bid not found')
-
-    if (request.status !== 'open') throw ApiError.badRequest('This request is already closed')
-    if (request.expiresAt <= new Date()) throw ApiError.badRequest('This request has expired')
-    if (bid.status !== 'pending') throw ApiError.badRequest('This bid is no longer available')
-    if (bid.scheduledAt <= new Date()) throw ApiError.badRequest('The time in this bid has passed')
-
     const session = await mongoose.startSession()
 
     try {

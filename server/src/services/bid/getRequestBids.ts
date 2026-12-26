@@ -35,6 +35,8 @@ export const getRequestBids = async (requestId: string, clientId: string) => {
 
     return bids.map(({ provider, ...bid }) => ({
         ...bid,
+        platformFee: getPlatformFee(bid.price, isSubscribed),
+        totalAmount: bid.price + getPlatformFee(bid.price, isSubscribed),
         provider: {
             _id: provider._id,
             name: provider.name,
@@ -43,8 +45,6 @@ export const getRequestBids = async (requestId: string, clientId: string) => {
             travelFee: provider.travelFee,
             ratingAverage: getRatingAverage(provider.ratingSum, provider.ratingCount),
             ratingCount: provider.ratingCount ?? 0,
-            platformFee: getPlatformFee(bid.price, isSubscribed),
-            totalAmount: bid.price + getPlatformFee(bid.price, isSubscribed),
         },
     }))
 }

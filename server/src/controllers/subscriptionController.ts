@@ -14,9 +14,19 @@ export const getSubscription = asyncHandler(async (req: Request, res: Response) 
     const client = await Client.findById(req.user!.id).select('subscriptionExpiresAt')
     const expiresAt = client?.subscriptionExpiresAt ?? null
 
+    const isActive = Boolean(expiresAt && expiresAt > new Date())
+    const activePlans = isActive
+        ? await Subscription.distinct('plan', {
+            client: req.user!.id,
+            status: 'paid',
+            expiresAt: { $gt: new Date() },
+        })
+        : []
+
     res.status(200).json(
         new ApiResponse(200, 'Subscription fetched successfully', {
-            isActive: Boolean(expiresAt && expiresAt > new Date()),
+            isActive,
+            activePlans,
             expiresAt,
             plans: SUBSCRIPTION_PLAN_IDS.map((id) => ({ id, ...SUBSCRIPTION_PLANS[id] })),
         })

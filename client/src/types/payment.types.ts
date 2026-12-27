@@ -14,3 +14,5 @@ export interface CheckoutResult {
     razorpayPaymentId: string
     razorpaySignature: string
 }
+
+export type PaymentStatus = 'pending' | 'paid' | 'failed' | 'refunded'

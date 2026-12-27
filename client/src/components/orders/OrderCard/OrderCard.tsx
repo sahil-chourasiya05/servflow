@@ -11,6 +11,7 @@ import { PhotoThumbnail } from '@/components/common'
 import { StartOtpDisplay } from '../StartOtpDisplay/StartOtpDisplay'
 import { StartOtpForm } from '../StartOtpForm/StartOtpForm'
 import { formatVisit } from '@/utils/schedule'
+import { RefundStatus } from '../RefundStatus/RefundStatus'
 
 interface ActionButton {
     action: OrderAction
@@ -52,7 +53,15 @@ export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: O
             setIsOtpOpen(true)
             return
         }
-        if (action === 'cancel' && !window.confirm('Cancel this order?')) return
+        if (action === 'cancel') {
+            const refundNote =
+                order.paymentStatus !== 'paid'
+                    ? ''
+                    : role === 'client'
+                        ? ' Your full payment will be refunded.'
+                        : ' The client will be refunded.'
+            if (!window.confirm(`Cancel this order?${refundNote}`)) return
+        }
         onAction(order._id, action)
     }
 
@@ -90,6 +99,11 @@ export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: O
             </div>
 
             {role === 'client' && order.startOtp && <StartOtpDisplay code={order.startOtp} />}
+
+            {order.status === 'cancelled' &&
+                (order.paymentStatus === 'paid' || order.paymentStatus === 'refunded') && (
+                    <RefundStatus order={order} role={role} onUpdated={onUpdated} />
+                )}
 
             {order.status === 'completed' && (
                 <div className='mt-4 border-t pt-3'>

@@ -1,6 +1,7 @@
 import type { ServiceCategory } from '@/constants/categories'
 import type { GeoPoint } from '@/types/auth.types'
 import type { OrderReview } from '@/types/review.types'
+import type { PaymentStatus } from '@/types/payment.types'
 
 export type OrderStatus = 'accepted' | 'in_progress' | 'completed' | 'cancelled'
 export type OrderAction = 'start' | 'complete' | 'cancel'
@@ -34,4 +35,6 @@ export interface Order {
     review: OrderReview | null
     unreadCount: number
     startOtp: string | null
+    paymentStatus?: PaymentStatus
+    totalPaid: number | null
 }

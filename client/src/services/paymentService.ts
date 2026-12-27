@@ -15,3 +15,7 @@ export const verifyPayment = async (input: CheckoutResult): Promise<{ orderId: s
 export const releasePayment = async (razorpayOrderId: string): Promise<void> => {
     await api.post('/payments/release', { razorpayOrderId })
 }
+
+export const refundOrderPayment = async (orderId: string): Promise<void> => {
+    await api.post('/payments/refund', { orderId })
+}

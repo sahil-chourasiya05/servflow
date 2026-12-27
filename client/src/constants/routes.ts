@@ -14,3 +14,4 @@ export const RESET_PASSWORD_PATH = '/reset-password'
 export const CLIENT_PROFILE_PATH = '/client/profile'
 export const PROVIDER_PROFILE_PATH = '/provider/profile'
 export const getCreateRequestPath = (category: string) => `${CREATE_REQUEST_PATH}?category=${encodeURIComponent(category)}`
+export const CLIENT_SUBSCRIPTION_PATH = '/client/subscription'

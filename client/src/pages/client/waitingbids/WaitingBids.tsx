@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useParams, useNavigate } from 'react-router-dom'
 import { Button } from '@/components/ui'
 import { BidCard } from '@/components/waitingBids'
-import { CLIENT_HOME_PATH, CLIENT_ORDERS_PATH } from '@/constants/routes'
+import { CLIENT_HOME_PATH, CLIENT_ORDERS_PATH, CLIENT_SUBSCRIPTION_PATH } from '@/constants/routes'
 import { useAuth, useRequestBids } from '@/hooks'
 import { createPayment, releasePayment, verifyPayment } from '@/services/paymentService'
 import { openCheckout } from '@/utils/razorpay'
@@ -63,6 +63,12 @@ export function WaitingBids() {
                         : 'Offers from providers appear here live. Cheapest first.'}
                 </p>
             </div>
+
+            {!hasAccepted && bids.some((bid) => bid.platformFee > 0) && (
+                <Link to={CLIENT_SUBSCRIPTION_PATH} className='text-sm text-blue-600 underline'>
+                    Subscribe and pay ₹0 platform fee
+                </Link>
+            )}
 
             {acceptError && (
                 <p role='alert' className='rounded bg-red-50 px-3 py-2 text-sm text-red-700'>

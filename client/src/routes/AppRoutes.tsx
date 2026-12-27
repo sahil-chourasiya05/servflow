@@ -2,7 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { PrivateRoute, ClientRoute, ProviderRoute, PublicRoute } from '@/routes'
 import { AuthLayout, ProviderLayout, ClientLayout } from '@/layouts'
 import { ForgotPassword, Login, ResetPassword, Signup, VerifyEmail } from '@/pages/auth'
-import { ClientHome, CreateRequest, WaitingBids, ClientOrders, MyRequests, ClientProfile } from '@/pages/client'
+import { ClientHome, CreateRequest, WaitingBids, ClientOrders, MyRequests, ClientProfile, Subscription } from '@/pages/client'
 import { MyBids, ProviderHome, ProviderOrders, ProviderProfile } from '@/pages/provider'
 import { NotFound } from '@/pages/notfound/NotFound'
 
@@ -29,6 +29,7 @@ export function AppRoutes() {
                         <Route path='requests/:requestId' element={<WaitingBids />} />
                         <Route path='orders' element={<ClientOrders />} />
                         <Route path='requests' element={<MyRequests />} />
+                        <Route path='subscription' element={<Subscription />} />
                         <Route path='profile' element={<ClientProfile />} />
                     </Route>
                 </Route>

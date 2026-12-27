@@ -47,8 +47,9 @@ const loadCheckout = (): Promise<void> => {
 }
 
 export const openCheckout = async (
-    details: CheckoutDetails,
-    prefill: RazorpayOptions['prefill']
+    details: Pick<CheckoutDetails, 'keyId' | 'razorpayOrderId' | 'amount'>,
+    prefill: RazorpayOptions['prefill'],
+    description = 'Service booking'
 ): Promise<CheckoutResult | null> => {
     await loadCheckout()
 
@@ -64,7 +65,7 @@ export const openCheckout = async (
             amount: details.amount,
             currency: 'INR',
             name: 'ServFlow',
-            description: 'Service booking',
+            description,
             prefill,
             handler: (response) =>
                 resolve({

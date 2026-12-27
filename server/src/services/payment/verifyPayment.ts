@@ -1,5 +1,4 @@
-import { createHmac, timingSafeEqual } from 'node:crypto'
-import { env } from '@/config/env.js'
+import { assertPaymentSignature } from './signature.js'
 import { Payment } from '@/models/Payment.js'
 import { ApiError } from '@/utils/ApiError.js'
 import { settlePayment } from './settlePayment.js'
@@ -12,14 +11,7 @@ export const verifyPayment = async (clientId: string, orderId: unknown, paymentI
     const payment = await Payment.findOne({ razorpayOrderId: orderId, client: clientId })
     if (!payment) throw ApiError.notFound('Payment not found')
 
-    const expected = Buffer.from(
-        createHmac('sha256', env.RAZORPAY.keySecret).update(`${payment.razorpayOrderId}|${paymentId}`).digest('hex')
-    )
-    const actual = Buffer.from(signature)
-
-    if (expected.length !== actual.length || !timingSafeEqual(expected, actual)) {
-        throw ApiError.badRequest('Payment verification failed')
-    }
+    assertPaymentSignature(payment.razorpayOrderId, paymentId, signature)
 
     return settlePayment(payment, paymentId)
 }

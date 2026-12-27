@@ -8,6 +8,7 @@ export type RequestMode = 'direct' | 'broadcast'
 export type RequestStatus = 'open' | 'closed' | 'expired' | 'cancelled'
 import type { OtpPurpose } from '@/constants/otp.js'
 import type { PaymentStatus } from '@/constants/payment.js'
+import type { SubscriptionPlanId } from '@/constants/subscription.js'
 
 export interface IUser extends Document {
     _id: Types.ObjectId
@@ -145,4 +146,15 @@ export interface IPayment extends Document {
     refundedAt?: Date
     createdAt: Date
     updatedAt: Date
+}
+export interface ISubscription extends Document {
+    _id: Types.ObjectId
+    client: Types.ObjectId
+    plan: SubscriptionPlanId
+    amount: number
+    razorpayOrderId: string
+    razorpayPaymentId?: string
+    status: 'pending' | 'paid'
+    startsAt?: Date
+    expiresAt?: Date
 }

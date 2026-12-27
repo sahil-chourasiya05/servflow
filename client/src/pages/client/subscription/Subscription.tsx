@@ -9,6 +9,7 @@ import {
     type SubscriptionInfo,
 } from '@/services/subscriptionService'
 import { openCheckout } from '@/utils/razorpay'
+import { PurchasedBadge } from '@/components/common/PurchasedBadge/PurchasedBadge'
 
 export function Subscription() {
     const { user } = useAuth()
@@ -78,7 +79,10 @@ export function Subscription() {
             {info?.plans.map((plan) => (
                 <div key={plan.id} className='flex items-center justify-between rounded bg-white p-4 shadow'>
                     <div>
-                        <p className='font-medium'>{plan.label}</p>
+                        <p className='flex items-center gap-2 font-medium'>
+                            {plan.label}
+                            {info.activePlans.includes(plan.id) && <PurchasedBadge />}
+                        </p>
                         <p className='text-xl font-semibold'>₹{plan.price}</p>
                     </div>
                     <Button

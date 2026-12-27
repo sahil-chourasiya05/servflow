@@ -8,6 +8,7 @@ export interface SubscriptionInfo {
     isActive: boolean
     expiresAt: string | null
     plans: { id: PlanId; label: string; price: number }[]
+    activePlans: PlanId[]
 }
 
 type SubscriptionStart =

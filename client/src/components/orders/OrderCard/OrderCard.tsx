@@ -93,10 +93,30 @@ export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: O
                 </p>
             )}
 
-            <div className='mt-2 flex items-baseline gap-4'>
-                <span className='text-lg font-semibold'>₹{order.price}</span>
-                <span className='text-sm text-gray-600'>visit: {formatVisit(order.scheduledAt)}</span>
-            </div>
+            {role === 'client' && order.totalPaid !== null ? (
+                <>
+                    <p className='mt-2 text-sm text-gray-600'>visit: {formatVisit(order.scheduledAt)}</p>
+                    <dl className='mt-2 space-y-1 rounded bg-gray-50 px-3 py-2 text-sm'>
+                        <div className='flex justify-between'>
+                            <dt>Service Fee</dt>
+                            <dd>₹{order.price}</dd>
+                        </div>
+                        <div className='flex justify-between'>
+                            <dt>Platform fee</dt>
+                            <dd>+ ₹{order.totalPaid - order.price}</dd>
+                        </div>
+                        <div className='flex justify-between border-t border-gray-200 pt-1 text-base font-semibold'>
+                            <dt>Total</dt>
+                            <dd>₹{order.totalPaid}</dd>
+                        </div>
+                    </dl>
+                </>
+            ) : (
+                <div className='mt-2 flex items-baseline gap-4'>
+                    <span className='text-lg font-semibold'>₹{order.price}</span>
+                    <span className='text-sm text-gray-600'>visit: {formatVisit(order.scheduledAt)}</span>
+                </div>
+            )}
 
             {role === 'client' && order.startOtp && <StartOtpDisplay code={order.startOtp} />}
 

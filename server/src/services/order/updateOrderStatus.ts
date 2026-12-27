@@ -4,6 +4,7 @@ import { emitOrderUpdated } from '@/socket/orderSocket.js'
 import { ApiError } from '@/utils/ApiError.js'
 import type { OrderStatus } from '@/constants/order.js'
 import { assertStartOtp } from './startOtp.js'
+import { refundOrder } from '@/services/payment/refundOrder.js'
 
 export type OrderAction = 'start' | 'complete' | 'cancel'
 
@@ -56,6 +57,14 @@ export const updateOrderStatus = async ({ orderId, userId, action, otp }: Update
         throw ApiError.badRequest(
             `Cannot ${action} an order that is ${existing.status.replace('_', ' ')}`
         )
+    }
+
+    if (action === 'cancel') {
+        try {
+            if (await refundOrder(order._id.toString())) order.paymentStatus = 'refunded'
+        } catch (error) {
+            console.error('Order cancelled but refund is pending:', error)
+        }
     }
 
     const otherPartyId = order.client.toString() === userId ? order.provider : order.client

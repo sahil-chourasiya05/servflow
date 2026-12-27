@@ -3,12 +3,12 @@ import { Payment } from '@/models/Payment.js'
 import type { IPayment } from '@/types/index.js'
 import { ApiError } from '@/utils/ApiError.js'
 
-export const refundPayment = async (payment: IPayment, razorpayPaymentId: string): Promise<void> => {
+export const refundPayment = async (payment: IPayment, razorpayPaymentId: string): Promise<boolean> => {
     const claimed = await Payment.findOneAndUpdate(
         { _id: payment._id, status: payment.status },
         { status: 'refunded', razorpayPaymentId, refundedAt: new Date() }
     )
-    if (!claimed) return
+    if (!claimed) return false
 
     try {
         const refund = await razorpay.payments.refund(razorpayPaymentId, { amount: payment.totalAmount * 100 })
@@ -18,4 +18,6 @@ export const refundPayment = async (payment: IPayment, razorpayPaymentId: string
         await Payment.updateOne({ _id: payment._id }, { status: payment.status, $unset: { refundedAt: 1 } })
         throw new ApiError(502, 'Could not start the refund. Please try again.')
     }
+
+    return true
 }

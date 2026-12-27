@@ -4,6 +4,7 @@ import { initiatePayment } from '@/services/payment/initiatePayment.js'
 import { verifyPayment } from '@/services/payment/verifyPayment.js'
 import { ApiResponse } from '@/utils/ApiResponse.js'
 import { asyncHandler } from '@/utils/asyncHandler.js'
+import { retryOrderRefund } from '@/services/payment/refundOrder.js'
 
 export const createPayment = asyncHandler(async (req: Request, res: Response) => {
     const result = await initiatePayment(String(req.body?.bidId), req.user!.id)
@@ -25,4 +26,10 @@ export const releasePayment = asyncHandler(async (req: Request, res: Response) =
     )
 
     res.status(200).json(new ApiResponse(200, 'Payment cancelled'))
+})
+
+export const retryRefund = asyncHandler(async (req: Request, res: Response) => {
+    await retryOrderRefund(String(req.body?.orderId), req.user!.id)
+
+    res.status(200).json(new ApiResponse(200, 'Refund started'))
 })

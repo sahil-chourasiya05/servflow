@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import { useAuth } from '@/hooks/useAuth'
 import { Link } from 'react-router-dom'
-import { PROVIDER_BIDS_PATH, PROVIDER_HOME_PATH, PROVIDER_ORDERS_PATH, PROVIDER_PROFILE_PATH } from '@/constants/routes'
+import { PROVIDER_BIDS_PATH, PROVIDER_HOME_PATH, PROVIDER_ORDERS_PATH, PROVIDER_PROFILE_PATH, PROVIDER_EARNINGS_PATH } from '@/constants/routes'
 import { ActivityDot } from '@/components/common/ActivityDot/ActivityDot'
 import { useActivityDot } from '@/hooks/useActivityDot'
 import { SOCKET_EVENTS } from '@/socket/events'
@@ -18,6 +18,7 @@ export function ProviderLayout() {
                     <Link to={PROVIDER_HOME_PATH}>Home</Link>
                     <Link to={PROVIDER_BIDS_PATH}>My bids</Link>
                     <Link to={PROVIDER_ORDERS_PATH}>My jobs{hasNewJobs && <ActivityDot />}</Link>
+                    <Link to={PROVIDER_EARNINGS_PATH}>Earnings</Link>
                     <Link to={PROVIDER_PROFILE_PATH}>Profile</Link>
                 </nav>
                 <div className='flex items-center gap-4'>

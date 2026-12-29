@@ -30,7 +30,6 @@ export function AppRoutes() {
                         <Route path='orders' element={<ClientOrders />} />
                         <Route path='requests' element={<MyRequests />} />
                         <Route path='subscription' element={<Subscription />} />
-                        <Route path='earnings' element={<Earnings />} />
                         <Route path='profile' element={<ClientProfile />} />
                     </Route>
                 </Route>
@@ -40,6 +39,7 @@ export function AppRoutes() {
                         <Route index element={<ProviderHome />} />
                         <Route path='orders' element={<ProviderOrders />} />
                         <Route path='bids' element={<MyBids />} />
+                        <Route path='earnings' element={<Earnings />} />
                         <Route path='profile' element={<ProviderProfile />} />
                     </Route>
                 </Route>

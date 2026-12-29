@@ -2,6 +2,8 @@ import { Router } from 'express'
 import {
     cancelOrder,
     completeOrder,
+    confirmOrder,
+    disputeOrder,
     listMyOrders,
     startOrder,
 } from '@/controllers/orderController.js'
@@ -22,5 +24,7 @@ router.get('/:orderId/messages', authMiddleware, listOrderMessages)
 router.post('/:orderId/messages', authMiddleware, createOrderMessage)
 router.get('/unread-count', authMiddleware, getMyUnreadCount)
 router.post('/:orderId/messages/read', authMiddleware, markOrderRead)
+router.patch('/:orderId/confirm', authMiddleware, authorizeRoles('client'), confirmOrder)
+router.patch('/:orderId/dispute', authMiddleware, authorizeRoles('client'), disputeOrder)
 
 export default router

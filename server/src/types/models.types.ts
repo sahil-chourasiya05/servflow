@@ -96,6 +96,11 @@ export interface IOrder extends Document {
     startedAt?: Date
     completedAt?: Date
     cancelledAt?: Date
+    completionRequestedAt?: Date
+    reminderSentAt?: Date
+    reviewFlaggedAt?: Date
+    disputedAt?: Date
+    disputeReason?: string
     createdAt: Date
     updatedAt: Date
 }

@@ -5,6 +5,7 @@ import { MAX_MESSAGE_LENGTH } from '@/constants/chat.js'
 import { ApiError } from '@/utils/ApiError.js'
 import { toMessageDto } from './toMessageDto.js'
 import { emitNewMessage } from '@/socket/chatSocket.js'
+import { CHAT_OPEN_STATUSES } from '@/constants/order.js'
 
 interface SendMessageInput {
     orderId: string
@@ -30,7 +31,7 @@ export const sendMessage = async ({ orderId, userId, text }: SendMessageInput) =
     }).select('status client provider')
     if (!order) throw ApiError.notFound('Order not found')
 
-    if (order.status !== 'accepted' && order.status !== 'in_progress') {
+    if (!CHAT_OPEN_STATUSES.includes(order.status)) {
         throw ApiError.badRequest('Chat is closed for this order')
     }
 

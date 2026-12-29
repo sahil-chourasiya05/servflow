@@ -15,7 +15,11 @@ export function LiveToasts() {
         if (!role) return
 
         const onOrderUpdated = (payload: OrderUpdatedPayload) =>
-            showToast(`Order is now ${ORDER_STATUS_LABELS[payload.status].toLowerCase()}`)
+            showToast(
+                role === 'client' && payload.status === 'awaiting_client_confirmation'
+                    ? 'Please confirm the completed job in My orders'
+                    : `Order is now ${ORDER_STATUS_LABELS[payload.status].toLowerCase()}`
+            )
 
         const onNewRequest = (payload: NewRequestPayload) =>
             showToast(`New ${getCategoryLabel(payload.category).toLowerCase()} request nearby`)

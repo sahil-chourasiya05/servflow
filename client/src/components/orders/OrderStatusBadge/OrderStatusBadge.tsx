@@ -6,6 +6,8 @@ const STATUS_STYLES: Record<OrderStatus, string> = {
     in_progress: 'bg-amber-50 text-amber-700',
     completed: 'bg-green-50 text-green-700',
     cancelled: 'bg-gray-100 text-gray-500',
+    awaiting_client_confirmation: 'bg-purple-50 text-purple-700',
+    disputed: 'bg-red-50 text-red-700',
 }
 
 export function OrderStatusBadge({ status }: { status: OrderStatus }) {

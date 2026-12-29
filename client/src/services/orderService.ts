@@ -14,3 +14,7 @@ export const updateOrderStatus = async (
 ): Promise<void> => {
     await api.patch(`/orders/${orderId}/${action}`, otp ? { otp } : undefined)
 }
+
+export const disputeOrder = async (orderId: string, reason: string): Promise<void> => {
+    await api.patch(`/orders/${orderId}/dispute`, { reason })
+}

@@ -3,8 +3,15 @@ import type { GeoPoint } from '@/types/auth.types'
 import type { OrderReview } from '@/types/review.types'
 import type { PaymentStatus } from '@/types/payment.types'
 
-export type OrderStatus = 'accepted' | 'in_progress' | 'completed' | 'cancelled'
-export type OrderAction = 'start' | 'complete' | 'cancel'
+export type OrderStatus =
+    | 'accepted'
+    | 'in_progress'
+    | 'awaiting_client_confirmation'
+    | 'disputed'
+    | 'completed'
+    | 'cancelled'
+
+export type OrderAction = 'start' | 'complete' | 'confirm' | 'dispute' | 'cancel'
 
 export interface OrderParty {
     _id: string
@@ -37,4 +44,6 @@ export interface Order {
     startOtp: string | null
     paymentStatus?: PaymentStatus
     totalPaid: number | null
+    disputeReason?: string
+    reviewFlaggedAt?: string
 }

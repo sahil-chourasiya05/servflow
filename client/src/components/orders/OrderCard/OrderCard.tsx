@@ -12,6 +12,8 @@ import { StartOtpDisplay } from '../StartOtpDisplay/StartOtpDisplay'
 import { StartOtpForm } from '../StartOtpForm/StartOtpForm'
 import { formatVisit } from '@/utils/schedule'
 import { RefundStatus } from '../RefundStatus/RefundStatus'
+import { CompletionStatus } from '../CompletionStatus/CompletionStatus'
+import { DisputeForm } from '../DisputeForm/DisputeForm'
 
 interface ActionButton {
     action: OrderAction
@@ -30,6 +32,17 @@ const ACTIONS: Record<OrderStatus, Record<UserRole, ActionButton[]>> = {
         client: [],
         provider: [{ action: 'complete', label: 'Mark completed' }],
     },
+    awaiting_client_confirmation: {
+        client: [
+            { action: 'confirm', label: 'Confirm completion' },
+            { action: 'dispute', label: 'Report issue' },
+        ],
+        provider: [],
+    },
+    disputed: {
+        client: [{ action: 'confirm', label: 'Confirm completion' }],
+        provider: [],
+    },
     completed: { client: [], provider: [] },
     cancelled: { client: [], provider: [] },
 }
@@ -47,8 +60,14 @@ export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: O
     const otherParty = typeof other === 'string' ? null : other
     const [isChatOpen, setIsChatOpen] = useState(false)
     const [isOtpOpen, setIsOtpOpen] = useState(false)
+    const [isDisputeOpen, setIsDisputeOpen] = useState(false)
 
     const handleClick = (action: OrderAction) => {
+        if (action === 'dispute') {
+            setIsDisputeOpen(true)
+            return
+        }
+        if (action === 'confirm' && !window.confirm('Confirm that the job is completed?')) return
         if (action === 'start') {
             setIsOtpOpen(true)
             return
@@ -123,7 +142,20 @@ export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: O
             {order.status === 'cancelled' &&
                 (order.paymentStatus === 'paid' || order.paymentStatus === 'refunded') && (
                     <RefundStatus order={order} role={role} onUpdated={onUpdated} />
-                )}
+                )
+            }
+
+            {(order.status === 'awaiting_client_confirmation' || order.status === 'disputed') && (
+                <CompletionStatus order={order} role={role} />
+            )}
+
+            {role === 'client' && order.status === 'awaiting_client_confirmation' && isDisputeOpen && (
+                <DisputeForm
+                    orderId={order._id}
+                    onSubmitted={onUpdated}
+                    onClose={() => setIsDisputeOpen(false)}
+                />
+            )}
 
             {order.status === 'completed' && (
                 <div className='mt-4 border-t pt-3'>
@@ -157,7 +189,7 @@ export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: O
             {ACTIONS[order.status][role].length > 0 && (
                 <div className='mt-4 flex gap-2'>
                     {ACTIONS[order.status][role].map(({ action, label }) =>
-                        action === 'cancel' ? (
+                        action === 'cancel' || action === 'dispute' ? (
                             <button
                                 key={action}
                                 type='button'
@@ -199,7 +231,7 @@ export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: O
                 {isChatOpen && (
                     <ChatBox
                         orderId={order._id}
-                        canSend={order.status === 'accepted' || order.status === 'in_progress'}
+                        canSend={order.status !== 'completed' && order.status !== 'cancelled'}
                     />
                 )}
             </div>

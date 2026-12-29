@@ -13,6 +13,7 @@ import geocodeRoutes from './routes/geocodeRoutes.js'
 import activityRoutes from './routes/activityRoutes.js'
 import paymentRoutes from './routes/paymentRoutes.js'
 import subscriptionRoutes from './routes/subscriptionRoutes.js'
+import earningRoutes from './routes/earningRoutes.js'
 
 const app: Application = express()
 
@@ -35,6 +36,7 @@ app.use('/api/geocode', geocodeRoutes)
 app.use('/api/activity', activityRoutes)
 app.use('/api/payments', paymentRoutes)
 app.use('/api/subscriptions', subscriptionRoutes)
+app.use('/api/earnings', earningRoutes)
 app.use(notFoundHandler)
 app.use(errorMiddleware)
 

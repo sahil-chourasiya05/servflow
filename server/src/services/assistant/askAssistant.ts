@@ -4,7 +4,7 @@ import {
     MAX_ASSISTANT_HISTORY,
     MAX_ASSISTANT_MESSAGE_LENGTH,
 } from '@/constants/assistant.js'
-import { ASSISTANT_PROMPT, SERVFLOW_KNOWLEDGE } from '@/config/assistantPrompt.local.js'
+import { SYSTEM_PROMPT } from '@/config/assistantPrompt.js'
 import type { UserRole } from '@/types/index.js'
 import { ApiError } from '@/utils/ApiError.js'
 
@@ -42,7 +42,7 @@ export const askAssistant = async (role: UserRole, input: unknown): Promise<stri
         throw new ApiError(503, 'The assistant is not available right now')
     }
 
-    const system = `${ASSISTANT_PROMPT}\n\nThe user is a ${role}.\n\nKnowledge:\n${SERVFLOW_KNOWLEDGE}`
+    const system = `${SYSTEM_PROMPT}\n\nThe user is a ${role}.`
 
     try {
         const res = await fetch(env.AI.url, {
@@ -52,7 +52,7 @@ export const askAssistant = async (role: UserRole, input: unknown): Promise<stri
                 model: env.AI.model,
                 messages: [{ role: 'system', content: system }, ...history],
                 temperature: 0.3,
-                max_tokens: 600,
+                max_tokens: 1500,
             }),
             signal: AbortSignal.timeout(ASSISTANT_TIMEOUT_MS),
         })

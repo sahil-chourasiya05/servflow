@@ -1,0 +1,1 @@
+export const MAX_ASSISTANT_MESSAGE_LENGTH = 1000

@@ -5,6 +5,7 @@ import { PROVIDER_BIDS_PATH, PROVIDER_HOME_PATH, PROVIDER_ORDERS_PATH, PROVIDER_
 import { ActivityDot } from '@/components/common/ActivityDot/ActivityDot'
 import { useActivityDot } from '@/hooks/useActivityDot'
 import { SOCKET_EVENTS } from '@/socket/events'
+import { AssistantWidget } from '@/components/assistant/AssistantWidget/AssistantWidget'
 
 export function ProviderLayout() {
     const { user, logout } = useAuth()
@@ -34,6 +35,7 @@ export function ProviderLayout() {
             <main className='p-6'>
                 <Outlet />
             </main>
+            <AssistantWidget />
         </div>
     )
 }

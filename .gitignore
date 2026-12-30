@@ -146,3 +146,4 @@ test.tsx
 TestRenderer.tsx
 uploads/
 assistantPrompt.local.ts
+assistantQuickQuestions.ts

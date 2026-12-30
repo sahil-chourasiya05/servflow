@@ -12,6 +12,7 @@ import { useAwaitingConfirmation, useChatUnread } from '@/hooks'
 import { ActivityDot } from '@/components/common/ActivityDot/ActivityDot'
 import { useActivityDot } from '@/hooks/useActivityDot'
 import { SOCKET_EVENTS } from '@/socket/events'
+import { AssistantWidget } from '@/components/assistant/AssistantWidget/AssistantWidget'
 
 export function ClientLayout() {
     const { user, logout } = useAuth()
@@ -50,6 +51,7 @@ export function ClientLayout() {
             <main className='p-6'>
                 <Outlet />
             </main>
+            <AssistantWidget />
         </div>
     )
 }

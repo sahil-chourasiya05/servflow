@@ -145,3 +145,4 @@ test.ts
 test.tsx
 TestRenderer.tsx
 uploads/
+assistantPrompt.local.ts

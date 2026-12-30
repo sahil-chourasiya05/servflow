@@ -24,6 +24,11 @@ export const env = {
         keyId: getEnv('RAZORPAY_KEY_ID'),
         keySecret: getEnv('RAZORPAY_KEY_SECRET'),
     },
+    AI: {
+        url: process.env.AI_API_URL ?? '',
+        key: process.env.AI_API_KEY ?? '',
+        model: process.env.AI_MODEL ?? '',
+    },
     CLOUDINARY: {
         cloudName: getEnv('CLOUDINARY_CLOUD_NAME'),
         apiKey: getEnv('CLOUDINARY_API_KEY'),

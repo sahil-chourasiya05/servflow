@@ -14,6 +14,7 @@ import activityRoutes from './routes/activityRoutes.js'
 import paymentRoutes from './routes/paymentRoutes.js'
 import subscriptionRoutes from './routes/subscriptionRoutes.js'
 import earningRoutes from './routes/earningRoutes.js'
+import assistantRoutes from './routes/assistantRoutes.js'
 
 const app: Application = express()
 
@@ -37,6 +38,7 @@ app.use('/api/activity', activityRoutes)
 app.use('/api/payments', paymentRoutes)
 app.use('/api/subscriptions', subscriptionRoutes)
 app.use('/api/earnings', earningRoutes)
+app.use('/api/assistant', assistantRoutes)
 app.use(notFoundHandler)
 app.use(errorMiddleware)
 

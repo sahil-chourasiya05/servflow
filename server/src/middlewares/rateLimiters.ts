@@ -18,3 +18,12 @@ export const startOtpLimiter = rateLimit({
     legacyHeaders: false,
     message: { success: false, message: 'Too many incorrect attempts. Try again in 15 minutes.' },
 })
+
+export const assistantLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000,
+    limit: 20,
+    keyGenerator: (req) => req.user!.id,
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    message: { success: false, message: 'You have sent many messages. Please try again later.' },
+})

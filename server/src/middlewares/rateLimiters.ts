@@ -27,3 +27,17 @@ export const assistantLimiter = rateLimit({
     legacyHeaders: false,
     message: { success: false, message: 'You have sent many messages. Please try again later.' },
 })
+
+const createAuthLimiter = (limit: number, skipSuccessfulRequests: boolean) =>
+    rateLimit({
+        windowMs: 15 * 60 * 1000,
+        limit,
+        skipSuccessfulRequests,
+        standardHeaders: 'draft-7',
+        legacyHeaders: false,
+        message: { success: false, message: 'Too many attempts. Try again in 15 minutes.' },
+    })
+
+export const loginLimiter = createAuthLimiter(10, true)
+export const otpLimiter = createAuthLimiter(10, true)
+export const mailLimiter = createAuthLimiter(5, false)

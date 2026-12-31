@@ -115,7 +115,7 @@ export function AssistantWidget() {
             <button
                 type='button'
                 onClick={() => setIsOpen((open) => !open)}
-                className='rounded-full bg-gray-900 px-4 py-3 text-sm font-medium text-white shadow-lg'
+                className='rounded-full bg-primary px-4 py-3 text-sm font-medium text-white shadow-lg'
             >
                 {isOpen ? 'Close' : 'Help'}
             </button>

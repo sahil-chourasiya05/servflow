@@ -11,10 +11,10 @@ export function ServiceCard({ value, label }: ServiceCardProps) {
     return (
         <Link
             to={getCreateRequestPath(value)}
-            className='flex flex-col gap-1 rounded-lg bg-white p-4 shadow transition hover:shadow-md focus:outline-none focus:ring-2 focus:ring-blue-500'
+            className='flex flex-col gap-1 rounded-xl border border-line bg-surface p-5 transition hover:border-primary focus:outline-none focus:ring-2 focus:ring-primary'
         >
-            <span className='font-medium'>{label}</span>
-            <span className='text-xs text-gray-500'>Find a {label.toLowerCase()} near you</span>
+            <span className='font-semibold'>{label}</span>
+            <span className='text-xs text-muted'>View providers near you</span>
         </Link>
     )
 }

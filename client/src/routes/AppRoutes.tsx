@@ -1,15 +1,16 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 import { PrivateRoute, ClientRoute, ProviderRoute, PublicRoute } from '@/routes'
 import { AuthLayout, ProviderLayout, ClientLayout } from '@/layouts'
 import { ForgotPassword, Login, ResetPassword, Signup, VerifyEmail } from '@/pages/auth'
 import { ClientHome, CreateRequest, WaitingBids, ClientOrders, MyRequests, ClientProfile, Subscription } from '@/pages/client'
 import { MyBids, ProviderHome, ProviderOrders, ProviderProfile, Earnings } from '@/pages/provider'
 import { NotFound } from '@/pages/notfound/NotFound'
+import { Landing } from '@/pages/landing/Landing'
 
 export function AppRoutes() {
     return (
         <Routes>
-            <Route path='/' element={<Navigate to='/login' replace />} />
+            <Route path='/' element={<Landing />} />
 
             <Route element={<PublicRoute />}>
                 <Route element={<AuthLayout />}>

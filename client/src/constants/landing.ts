@@ -7,10 +7,10 @@ export const SECTION_TITLE = 'font-display text-3xl font-bold'
 export const CARD = 'rounded-2xl border border-line bg-surface p-6'
 
 export const NAV_LINKS = [
-    { href: '#services', label: 'Services' },
-    { href: '#how', label: 'How it works' },
-    { href: '#providers', label: 'For providers' },
-    { href: '#faq', label: 'FAQ' },
+    { id: 'services', label: 'Services' },
+    { id: 'how', label: 'How it works' },
+    { id: 'providers', label: 'For providers' },
+    { id: 'faq', label: 'FAQ' },
 ]
 
 export const POPULAR_SERVICES = [

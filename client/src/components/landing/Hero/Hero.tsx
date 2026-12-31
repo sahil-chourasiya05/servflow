@@ -1,7 +1,6 @@
-import { Link } from 'react-router-dom'
 import { LandingImage } from '../LandingImage/LandingImage'
 import { PRIMARY_BUTTON, SECONDARY_BUTTON } from '@/constants/landing'
-import { SIGNUP_PATH } from '@/constants/routes'
+import { CtaLink } from '../CtaLink/CtaLink'
 
 export function Hero() {
     return (
@@ -14,8 +13,8 @@ export function Hero() {
                     Post what you need, compare bids from nearby providers, and pay only when you choose one.
                 </p>
                 <div data-hero className='flex flex-wrap gap-3'>
-                    <Link to={SIGNUP_PATH} className={PRIMARY_BUTTON}>Book a service</Link>
-                    <Link to={SIGNUP_PATH} className={SECONDARY_BUTTON}>Join as a provider</Link>
+                    <CtaLink role='client' className={PRIMARY_BUTTON}>Book a service</CtaLink>
+                    <CtaLink role='provider' className={SECONDARY_BUTTON}>Join as a provider</CtaLink>
                 </div>
             </div>
 

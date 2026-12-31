@@ -1,7 +1,6 @@
-import { Link } from 'react-router-dom'
 import { LandingImage } from '../LandingImage/LandingImage'
 import { PRIMARY_BUTTON, PROVIDER_POINTS, SECTION, SECTION_TITLE } from '@/constants/landing'
-import { SIGNUP_PATH } from '@/constants/routes'
+import { CtaLink } from '../CtaLink/CtaLink'
 
 export function ForProviders() {
     return (
@@ -13,7 +12,7 @@ export function ForProviders() {
                     <ul className='list-disc space-y-2 pl-5'>
                         {PROVIDER_POINTS.map((point) => <li key={point}>{point}</li>)}
                     </ul>
-                    <Link to={SIGNUP_PATH} className={PRIMARY_BUTTON}>Join as a provider</Link>
+                    <CtaLink role='provider' className={PRIMARY_BUTTON}>Join as a provider</CtaLink>
                 </div>
                 <LandingImage src='/images/provider.jpeg' alt='Service provider with tools' />
             </div>

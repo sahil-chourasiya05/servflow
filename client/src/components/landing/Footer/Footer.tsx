@@ -1,4 +1,5 @@
 import { NAV_LINKS } from '@/constants/landing'
+import { scrollToSection } from '@/utils/scrollToSection'
 
 export function Footer() {
     return (
@@ -9,8 +10,10 @@ export function Footer() {
                     <p className='text-sm text-muted'>Local services marketplace.</p>
                 </div>
                 <nav className='flex flex-wrap gap-6 text-sm text-muted'>
-                    {NAV_LINKS.map(({ href, label }) => (
-                        <a key={href} href={href} className='hover:text-fg'>{label}</a>
+                    {NAV_LINKS.map(({ id, label }) => (
+                        <button key={id} type='button' onClick={() => scrollToSection(id)} className='cursor-pointer hover:text-fg'>
+                            {label}
+                        </button>
                     ))}
                 </nav>
                 <p className='w-full text-sm text-muted'>© {new Date().getFullYear()} ServFlow</p>

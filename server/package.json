@@ -8,7 +8,8 @@
     "build": "tsc && tsc-alias",
     "start": "node dist/server.js",
     "db:indexes": "tsx src/scripts/createIndexes.ts",
-    "db:indexes:prod": "node dist/scripts/createIndexes.js"
+    "db:indexes:prod": "node dist/scripts/createIndexes.js",
+    "test": "tsx --test \"tests/*.test.ts\""
   },
   "keywords": [],
   "author": "",

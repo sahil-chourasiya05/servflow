@@ -1,1 +1,97 @@
-@import 'tailwindcss'
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --brand: #1d4ed8;
+    --primary: var(--brand);
+    --on-primary: #ffffff;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --soft: #f1f5f9;
+    --fg: #0f172a;
+    --muted: #526079;
+    --line: #e2e8f0;
+    color-scheme: light;
+}
+
+.dark {
+    --primary: color-mix(in srgb, var(--brand) 45%, white);
+    --on-primary: #0b1120;
+    --bg: #0b1120;
+    --surface: #111a2e;
+    --soft: #16213a;
+    --fg: #e8edf6;
+    --muted: #9aa8bf;
+    --line: #22304a;
+    color-scheme: dark;
+}
+
+@theme inline {
+    --color-page: var(--bg);
+    --color-surface: var(--surface);
+    --color-soft: var(--soft);
+    --color-fg: var(--fg);
+    --color-muted: var(--muted);
+    --color-line: var(--line);
+    --color-primary: var(--primary);
+    --color-on-primary: var(--on-primary);
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Space Grotesk', 'Inter', sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--fg);
+}
+
+.dark .bg-white {
+    background-color: var(--surface);
+}
+
+.dark .bg-gray-50,
+.dark .bg-gray-100 {
+    background-color: var(--soft);
+}
+
+.dark .text-gray-800,
+.dark .text-gray-700 {
+    color: var(--fg);
+}
+
+.dark .text-gray-600,
+.dark .text-gray-500 {
+    color: var(--muted);
+}
+
+.dark .border-gray-100,
+.dark .border-gray-200,
+.dark .border-gray-300 {
+    border-color: var(--line);
+}
+
+.dark .bg-red-50,
+.dark .bg-blue-50,
+.dark .bg-green-50,
+.dark .bg-amber-50 {
+    background-color: var(--soft);
+}
+
+.dark .text-red-700,
+.dark .text-red-600 {
+    color: #fca5a5;
+}
+
+.dark .text-green-700 {
+    color: #86efac;
+}
+
+.dark .text-blue-700,
+.dark .text-blue-600 {
+    color: #93c5fd;
+}
+
+.dark .text-amber-700,
+.dark .text-amber-800 {
+    color: #fcd34d;
+}

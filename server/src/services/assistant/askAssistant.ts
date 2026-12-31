@@ -35,14 +35,14 @@ const parseHistory = (input: unknown): ChatTurn[] => {
     return turns
 }
 
-export const askAssistant = async (role: UserRole, input: unknown): Promise<string> => {
+export const askAssistant = async (role: UserRole | undefined, input: unknown): Promise<string> => {
     const history = parseHistory(input)
 
     if (!env.AI.url || !env.AI.key || !env.AI.model) {
         throw new ApiError(503, 'The assistant is not available right now')
     }
 
-    const system = `${SYSTEM_PROMPT}\n\nThe user is a ${role}.`
+    const system = `${SYSTEM_PROMPT}\n\nThe user is ${role ? `a ${role}` : 'a visitor who is not logged in'}.`
 
     try {
         const res = await fetch(env.AI.url, {

@@ -20,12 +20,20 @@ export const startOtpLimiter = rateLimit({
 })
 
 export const assistantLimiter = rateLimit({
-    windowMs: 60 * 60 * 1000,
-    limit: 20,
-    keyGenerator: (req) => req.user!.id,
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
     standardHeaders: 'draft-7',
     legacyHeaders: false,
-    message: { success: false, message: 'You have sent many messages. Please try again later.' },
+    message: { success: false, message: 'Too many messages. Try again in 15 minutes.' },
+})
+
+export const assistantDailyLimiter = rateLimit({
+    windowMs: 24 * 60 * 60 * 1000,
+    limit: 400,
+    keyGenerator: () => 'all',
+    standardHeaders: 'draft-7',
+    legacyHeaders: false,
+    message: { success: false, message: 'The assistant has reached today\'s limit. Please try again tomorrow.' },
 })
 
 const createAuthLimiter = (limit: number, skipSuccessfulRequests: boolean) =>

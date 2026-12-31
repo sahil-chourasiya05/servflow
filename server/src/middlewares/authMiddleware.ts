@@ -25,3 +25,17 @@ export const authMiddleware = asyncHandler(
         }
     }
 )
+
+export const optionalAuth = (req: Request, _res: Response, next: NextFunction) => {
+    const token = req.cookies?.token
+
+    if (token) {
+        try {
+            req.user = verifyToken(token)
+        } catch {
+            // invalid token
+        }
+    }
+
+    next()
+}

@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc && tsc-alias",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "db:indexes": "tsx src/scripts/createIndexes.ts",
+    "db:indexes:prod": "node dist/scripts/createIndexes.js"
   },
   "keywords": [],
   "author": "",

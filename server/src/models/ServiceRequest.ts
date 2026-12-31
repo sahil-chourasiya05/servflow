@@ -79,5 +79,8 @@ const serviceRequestSchema = new Schema<IServiceRequest>(
 
 serviceRequestSchema.index({ location: '2dsphere' })
 serviceRequestSchema.index({ category: 1, status: 1, createdAt: -1, expiresAt: 1 })
+serviceRequestSchema.index({ client: 1, createdAt: -1 })
+serviceRequestSchema.index({ targetProviders: 1, status: 1 })
+serviceRequestSchema.index({ status: 1, expiresAt: 1 })
 
 export const ServiceRequest = model<IServiceRequest>('ServiceRequest', serviceRequestSchema)

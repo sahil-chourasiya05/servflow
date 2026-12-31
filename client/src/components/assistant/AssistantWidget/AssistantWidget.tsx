@@ -18,8 +18,6 @@ export function AssistantWidget() {
         endRef.current?.scrollIntoView({ behavior: 'smooth' })
     }, [messages, isSending, isOpen])
 
-    if (!user) return null
-
     const answerLocally = (question: string, answer: string) => {
         setError('')
         setMessages((current) => [
@@ -79,7 +77,7 @@ export function AssistantWidget() {
 
                         {!isSending && (
                             <div className='flex flex-wrap gap-2 pt-1'>
-                                {QUICK_QUESTIONS[user.role].map(({ question, answer }) => (
+                                {QUICK_QUESTIONS[user?.role ?? 'client'].map(({ question, answer }) => (
                                     <button
                                         key={question}
                                         type='button'
@@ -115,7 +113,7 @@ export function AssistantWidget() {
             <button
                 type='button'
                 onClick={() => setIsOpen((open) => !open)}
-                className='rounded-full bg-primary px-4 py-3 text-sm font-medium text-white shadow-lg'
+                className='rounded-full bg-primary px-4 py-3 text-sm font-medium text-on-primary shadow-lg'
             >
                 {isOpen ? 'Close' : 'Help'}
             </button>

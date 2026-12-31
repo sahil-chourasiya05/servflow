@@ -11,6 +11,7 @@ import { ForProviders } from '@/components/landing/ForProviders/ForProviders'
 import { Faq } from '@/components/landing/Faq/Faq'
 import { FinalCta } from '@/components/landing/FinalCta/FinalCta'
 import { Footer } from '@/components/landing/Footer/Footer'
+import { AssistantWidget } from '@/components/assistant/AssistantWidget/AssistantWidget'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
@@ -48,6 +49,7 @@ export function Landing() {
                 <FinalCta />
             </main>
             <Footer />
+            <AssistantWidget />
         </div>
     )
 }

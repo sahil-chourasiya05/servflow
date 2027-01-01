@@ -30,13 +30,13 @@ export function CategorySearch({ children }: { children: ReactNode }) {
                         onChange={(e) => setQuery(e.target.value)}
                         placeholder='Search a service, like "AC", "plumber" or "bijli"'
                         autoComplete='off'
-                        className='flex-1 rounded border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500'
+                        className='h-12 flex-1 rounded-xl border border-line bg-surface px-4 text-sm outline-none focus:ring-2 focus:ring-primary'
                     />
                     {query && (
                         <button
                             type='button'
                             onClick={() => setQuery('')}
-                            className='rounded border border-gray-300 px-3 py-2 text-sm hover:bg-gray-50'
+                            className='btn-secondary'
                         >
                             Clear
                         </button>
@@ -50,13 +50,13 @@ export function CategorySearch({ children }: { children: ReactNode }) {
             {!isSearching ? (
                 children
             ) : results.length > 0 ? (
-                <div className='grid grid-cols-2 gap-4 sm:grid-cols-3' aria-live='polite'>
+                <div className='grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4' aria-live='polite'>
                     {results.map(({ value, label }) => (
                         <ServiceCard key={value} value={value} label={label} />
                     ))}
                 </div>
             ) : (
-                <p className='rounded bg-gray-50 px-3 py-2 text-sm text-gray-500' aria-live='polite'>
+                <p className='empty' aria-live='polite'>
                     No service found for "{text}". Try another word.
                 </p>
             )}

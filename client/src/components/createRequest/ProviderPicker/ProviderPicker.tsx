@@ -26,20 +26,20 @@ export function ProviderPicker({
 }: ProviderPickerProps) {
     if (!hasLocation) {
         return (
-            <p className='rounded bg-gray-50 px-3 py-2 text-sm text-gray-500'>
+            <p className='rounded empty px-3 py-2 text-sm text-muted'>
                 Detect your location to see providers near you.
             </p>
         )
     }
 
     if (isLoading) {
-        return <p className='px-3 py-2 text-sm text-gray-500'>Finding providers near you...</p>
+        return <p className='px-3 py-2 text-sm text-muted'>Finding providers near you...</p>
     }
 
     if (error) {
         return (
             <div className='flex flex-col items-start gap-2 rounded bg-red-50 px-3 py-2'>
-                <p role='alert' className='text-sm text-red-700'>
+                <p role='alert' className='alert-error'>
                     {error}
                 </p>
                 <Button type='button' onClick={onRetry}>
@@ -51,7 +51,7 @@ export function ProviderPicker({
 
     if (providers.length === 0) {
         return (
-            <p className='rounded bg-gray-50 px-3 py-2 text-sm text-gray-500'>
+            <p className='rounded empty px-3 py-2 text-sm text-muted'>
                 No online providers found within {radiusKm} km. Try a larger radius.
             </p>
         )
@@ -59,7 +59,7 @@ export function ProviderPicker({
 
     return (
         <div className='flex flex-col gap-2'>
-            <p className='text-sm font-medium text-gray-700'>
+            <p className='text-sm font-medium text-muted'>
                 Providers near you ({selectedIds.length} selected)
             </p>
             <ul className='flex flex-col gap-2'>
@@ -69,8 +69,7 @@ export function ProviderPicker({
                     return (
                         <li key={provider.id}>
                             <label
-                                className={`flex cursor-pointer items-center gap-3 rounded border px-3 py-2 ${selected ? 'border-blue-600 bg-blue-50' : 'border-gray-300 hover:bg-gray-50'
-                                    }`}
+                                className={`option flex items-center gap-3 ${selected ? 'option-active' : ''}`}
                             >
                                 <input
                                     type='checkbox'
@@ -81,15 +80,15 @@ export function ProviderPicker({
                                     <span className='block text-sm font-medium'>
                                         {provider.name}
                                     </span>
-                                    {provider.address && <span className='block text-xs text-gray-500'>{provider.address}
+                                    {provider.address && <span className='block text-xs text-muted'>{provider.address}
                                     </span>}
                                 </span>
                                 <span className='flex flex-col items-end gap-0.5'>
-                                    <span className='text-xs text-gray-500'>
+                                    <span className='text-xs text-muted'>
                                         {provider.distanceKm} km away · ₹{provider.travelFee}
                                     </span>
                                     <RatingStars average={provider.ratingAverage} count={provider.ratingCount} />
-                                    <span className='text-xs text-gray-500'>{formatLastSeen(provider.lastSeenAt)}</span>
+                                    <span className='text-xs text-muted'>{formatLastSeen(provider.lastSeenAt)}</span>
                                 </span>
                             </label>
                         </li>

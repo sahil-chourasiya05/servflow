@@ -23,13 +23,10 @@ export function ModeSelector({ value, onChange }: ModeSelectorProps) {
                         role='radio'
                         aria-checked={active}
                         onClick={() => onChange(option.value)}
-                        className={`rounded border px-3 py-2 text-left text-sm ${active
-                                ? 'border-blue-600 bg-blue-50 text-blue-700'
-                                : 'border-gray-300 text-gray-700 hover:bg-gray-50'
-                            }`}
+                        className={`option ${active ? 'option-active' : ''}`}
                     >
                         <span className='block font-medium'>{option.title}</span>
-                        <span className='block text-xs text-gray-500'>{option.hint}</span>
+                        <span className='block text-xs text-muted'>{option.hint}</span>
                     </button>
                 )
             })}

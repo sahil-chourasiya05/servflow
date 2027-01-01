@@ -17,8 +17,7 @@ interface RequestLocationFieldProps {
     onSelect: (index: number) => void
 }
 
-const tabClass = (isActive: boolean) =>
-    `rounded border px-3 py-2 text-sm ${isActive ? 'border-blue-600 bg-blue-50 text-blue-700' : 'border-gray-300 hover:bg-gray-50'}`
+const tabClass = (isActive: boolean) => `option py-2 ${isActive ? 'option-active' : ''}`
 
 export function RequestLocationField({
     savedAddresses,
@@ -54,11 +53,11 @@ export function RequestLocationField({
             )}
 
             {source === 'saved' && selected ? (
-                <div className='rounded border border-gray-300'>
+                <div className='rounded border border-line'>
                     <div className='flex items-center justify-between gap-3 px-3 py-2'>
                         <div>
                             <p className='text-sm font-medium'>{selected.label}</p>
-                            {selected.address && <p className='text-xs text-gray-500'>{selected.address}</p>}
+                            {selected.address && <p className='text-xs text-muted'>{selected.address}</p>}
                         </div>
                         {savedAddresses.length > 1 && (
                             <button
@@ -66,7 +65,7 @@ export function RequestLocationField({
                                 aria-label='Show other saved addresses'
                                 aria-expanded={isOpen}
                                 onClick={() => setIsOpen((open) => !open)}
-                                className='rounded px-2 py-1 text-gray-600 hover:bg-gray-100'
+                                className='rounded px-2 py-1 text-muted hover:bg-soft'
                             >
                                 {isOpen ? '▲' : '▼'}
                             </button>
@@ -83,10 +82,10 @@ export function RequestLocationField({
                                         onSelect(index)
                                         setIsOpen(false)
                                     }}
-                                    className='block w-full border-t border-gray-200 px-3 py-2 text-left hover:bg-gray-50'
+                                    className='block w-full border-t border-line px-3 py-2 text-left hover:bg-soft'
                                 >
                                     <span className='block text-sm font-medium'>{saved.label}</span>
-                                    {saved.address && <span className='block text-xs text-gray-500'>{saved.address}</span>}
+                                    {saved.address && <span className='block text-xs text-muted'>{saved.address}</span>}
                                 </button>
                             )
                         )}

@@ -60,7 +60,7 @@ export function PhotoUpload({ value, onChange, onUploadingChange }: PhotoUploadP
 
     return (
         <div className='flex flex-col gap-2'>
-            <span className='text-sm font-medium text-gray-700'>Photo (optional)</span>
+            <span className='text-sm font-medium text-fg'>Photo (optional)</span>
 
             {src && (
                 <div className='relative w-fit'>
@@ -70,7 +70,7 @@ export function PhotoUpload({ value, onChange, onUploadingChange }: PhotoUploadP
                         className='max-h-48 rounded border border-gray-200 object-cover'
                     />
                     {isUploading && (
-                        <div className='absolute inset-0 flex items-center justify-center rounded bg-white/70 text-sm'>
+                        <div className='absolute inset-0 flex items-center justify-center rounded bg-surface/70 text-sm'>
                             Uploading...
                         </div>
                     )}
@@ -79,7 +79,7 @@ export function PhotoUpload({ value, onChange, onUploadingChange }: PhotoUploadP
 
             <div className='flex items-center gap-3'>
                 <label
-                    className={`cursor-pointer rounded border border-gray-300 px-3 py-2 text-sm hover:bg-gray-50 focus-within:ring-2 focus-within:ring-blue-500 ${isUploading ? 'pointer-events-none opacity-60' : ''
+                    className={`cursor-pointer btn-secondary focus-within:ring-2 focus-within:ring-blue-500 ${isUploading ? 'pointer-events-none opacity-60' : ''
                         }`}
                 >
                     {src ? 'Change photo' : 'Add a photo'}

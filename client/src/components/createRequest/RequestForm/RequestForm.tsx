@@ -13,6 +13,7 @@ import { buildSchedule } from '@/utils/schedule'
 import type { ScheduleDraft } from '@/types/request.types'
 import { useAuth } from '@/hooks/useAuth'
 import { RequestLocationField, type LocationSource } from '../RequestLocationField/RequestLocationField'
+import { PageHeader } from '@/components/common/PageHeader/PageHeader'
 
 const RADIUS_OPTIONS = RADIUS_OPTIONS_KM.map((km) => ({ value: String(km), label: `${km} km` }))
 
@@ -131,19 +132,14 @@ export function RequestForm({ category, onCreated }: RequestFormProps) {
         <form
             onSubmit={handleSubmit}
             noValidate
-            className='flex flex-col gap-5 rounded-xl bg-white p-6 shadow'
+            className='card flex flex-col gap-5 sm:p-8'
         >
-            <div>
-                <h2 className='text-lg font-semibold'>{getCategoryLabel(category)} request</h2>
-                <p className='text-sm text-gray-500'>
-                    Tell us what you need and who should get your request.
-                </p>
-            </div>
+            <PageHeader title={`${getCategoryLabel(category)} request`}>Tell us what you need and who should get your request.</PageHeader>
 
             <ModeSelector value={mode} onChange={setMode} />
 
             {submitError && (
-                <p role='alert' className='rounded bg-red-50 px-3 py-2 text-sm text-red-700'>
+                <p role='alert' className='alert-error'>
                     {submitError}
                 </p>
             )}

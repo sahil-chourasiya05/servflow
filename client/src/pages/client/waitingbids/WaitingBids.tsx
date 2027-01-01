@@ -6,6 +6,7 @@ import { CLIENT_HOME_PATH, CLIENT_ORDERS_PATH, CLIENT_SUBSCRIPTION_PATH } from '
 import { useAuth, useRequestBids } from '@/hooks'
 import { createPayment, releasePayment, verifyPayment } from '@/services/paymentService'
 import { openCheckout } from '@/utils/razorpay'
+import { PageHeader } from '@/components/common/PageHeader/PageHeader'
 
 export function WaitingBids() {
     const { requestId = '' } = useParams<{ requestId: string }>()
@@ -52,26 +53,19 @@ export function WaitingBids() {
     }
 
     return (
-        <div className='mx-auto flex max-w-xl flex-col gap-4'>
-            <div>
-                <h2 className='text-lg font-semibold'>
-                    {hasAccepted ? 'Provider selected' : 'Waiting for bids'}
-                </h2>
-                <p className='text-sm text-gray-500'>
-                    {hasAccepted
-                        ? 'You accepted a bid for this request.'
-                        : 'Offers from providers appear here live. Cheapest first.'}
-                </p>
-            </div>
+        <div className='mx-auto flex max-w-3xl flex-col gap-4'>
+            <PageHeader title={hasAccepted ? 'Provider selected' : 'Waiting for bids'}>
+                {hasAccepted ? 'You accepted a bid for this request.' : 'Offers from providers appear here live. Cheapest first.'}
+            </PageHeader>
 
             {!hasAccepted && bids.some((bid) => bid.platformFee > 0) && (
-                <Link to={CLIENT_SUBSCRIPTION_PATH} className='text-sm text-blue-600 underline'>
+                <Link to={CLIENT_SUBSCRIPTION_PATH} className='text-sm font-semibold text-primary'>
                     Subscribe and pay ₹0 platform fee
                 </Link>
             )}
 
             {acceptError && (
-                <p role='alert' className='rounded bg-red-50 px-3 py-2 text-sm text-red-700'>
+                <p role='alert' className='alert-error'>
                     {acceptError}
                 </p>
             )}
@@ -79,8 +73,8 @@ export function WaitingBids() {
             {isLoading ? (
                 <p className='text-sm text-gray-500'>Loading bids...</p>
             ) : error ? (
-                <div className='flex flex-col items-start gap-2 rounded bg-red-50 px-3 py-2'>
-                    <p role='alert' className='text-sm text-red-700'>
+                <div className='alert-error flex flex-col items-start gap-2'>
+                    <p role='alert'>
                         {error}
                     </p>
                     <Button type='button' onClick={reload}>
@@ -88,7 +82,7 @@ export function WaitingBids() {
                     </Button>
                 </div>
             ) : bids.length === 0 ? (
-                <p className='rounded bg-gray-50 px-3 py-2 text-sm text-gray-500'>
+                <p className='empty'>
                     No bids yet. Providers have been notified, offers will show up here.
                 </p>
             ) : (
@@ -104,7 +98,7 @@ export function WaitingBids() {
                 ))
             )}
 
-            <Link to={CLIENT_HOME_PATH} className='text-sm text-blue-600 underline'>
+            <Link to={CLIENT_HOME_PATH} className='text-sm font-semibold text-primary'>
                 Back to home
             </Link>
         </div>

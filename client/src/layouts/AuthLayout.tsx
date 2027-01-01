@@ -1,13 +1,43 @@
-import { Outlet } from 'react-router-dom'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 import { ThemeToggle } from '@/components/common/ThemeToggle/ThemeToggle'
+import { SIGNUP_PATH } from '@/constants/routes'
+
+const POINTS = [
+    'Compare bids from nearby providers',
+    'Work starts only with your OTP',
+    'Clear pricing before you pay',
+]
 
 export function AuthLayout() {
+    const isSignup = useLocation().pathname === SIGNUP_PATH
+
     return (
-        <div className='relative flex min-h-screen items-center justify-center bg-page p-4'>
-            <div className='absolute right-4 top-4'><ThemeToggle /></div>
-            <div className='w-full max-w-md rounded-2xl border border-line bg-surface p-6'>
-                <h1 className='mb-6 text-center font-display text-2xl font-bold'>ServFlow</h1>
-                <Outlet />
+        <div className='grid min-h-screen bg-surface lg:grid-cols-[5fr_7fr]'>
+            <aside className='sticky top-0 hidden h-screen overflow-hidden lg:block'>
+                <img src='/images/hero.jpeg' alt='' className='absolute inset-0 h-full w-full object-cover' />
+                <div className='absolute inset-0 bg-slate-950/70' />
+                <div className='relative flex h-full flex-col justify-between p-12 text-white'>
+                    <Link to='/' className='font-display text-2xl font-bold'>ServFlow</Link>
+                    <div>
+                        <h2 className='font-display text-3xl font-bold leading-snug'>Local services, booked with clarity.</h2>
+                        <ul className='mt-6 space-y-3 text-slate-200'>
+                            {POINTS.map((point) => (
+                                <li key={point} className='flex gap-3'><span aria-hidden='true'>✓</span>{point}</li>
+                            ))}
+                        </ul>
+                    </div>
+                    <p className='text-sm text-slate-300'>Demo project. Payments run in test mode.</p>
+                </div>
+            </aside>
+
+            <div className='flex flex-col px-4 py-4 sm:px-8'>
+                <div className='flex items-center justify-between'>
+                    <Link to='/' className='text-sm text-muted hover:text-fg'>← Back to home</Link>
+                    <ThemeToggle />
+                </div>
+                <main className={`m-auto w-full py-8 ${isSignup ? 'max-w-xl' : 'max-w-sm'}`}>
+                    <Outlet />
+                </main>
             </div>
         </div>
     )

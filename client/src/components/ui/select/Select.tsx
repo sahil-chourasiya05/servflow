@@ -31,7 +31,7 @@ export function Select({
             <select
                 id={selectId}
                 aria-invalid={Boolean(error)}
-                className={`rounded-lg border bg-surface text-fg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-primary ${error ? 'border-red-500' : 'border-gray-300'
+                className={`rounded-lg border bg-surface text-fg h-11 px-3.5 text-sm outline-none focus:ring-2 focus:ring-primary ${error ? 'border-red-500' : 'border-line'
                     } ${className}`}
                 {...props}
             >

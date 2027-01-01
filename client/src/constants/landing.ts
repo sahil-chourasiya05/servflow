@@ -35,7 +35,7 @@ export const REASONS = [
     { title: 'Nearby providers', text: 'Requests reach providers around your location.' },
     { title: 'OTP-protected start', text: 'A job cannot begin without your code.' },
     { title: 'Clear pricing', text: 'Service fee and platform fee are shown before you pay.' },
-    { title: 'Refund on cancel', text: 'Cancel before confirming completion and get your money back.' },
+    { title: 'Refund on cancel', text: 'Cancel before the work starts and get your money back.' },
     { title: 'Built-in chat', text: 'Talk to your provider inside the order.' },
     { title: 'Help assistant', text: 'Get answers about any step in Hindi or English.' },
 ]
@@ -50,6 +50,6 @@ export const PROVIDER_POINTS = [
 export const FAQS = [
     { q: 'How much is the platform fee?', a: '₹40 for a service fee up to ₹1000 and ₹60 above it. Subscribers pay no platform fee.' },
     { q: 'When do I pay?', a: 'When you accept a bid. The booking is confirmed after payment.' },
-    { q: 'Can I cancel an order?', a: 'Yes. Cancel before you confirm completion and the payment is refunded.' },
+    { q: 'Can I cancel an order?', a: 'Yes, before the work starts. The amount you paid is refunded.' },
     { q: 'What is the start OTP?', a: 'A code shown in your app. Share it with the provider when they arrive.' },
 ]

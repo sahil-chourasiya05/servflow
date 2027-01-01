@@ -5,16 +5,17 @@ import { NAV_LINKS, PRIMARY_BUTTON, SECONDARY_BUTTON } from '@/constants/landing
 import { LOGIN_PATH, SIGNUP_PATH } from '@/constants/routes'
 import { useAuth } from '@/hooks/useAuth'
 import { getHomePath } from '@/utils/roleHome'
-import { scrollToSection } from '@/utils/scrollToSection'
+import { useGoToSection } from '@/hooks/useGoToSection'
 
 export function LandingNavbar() {
     const [isOpen, setIsOpen] = useState(false)
     const { user, isLoading } = useAuth()
+    const goToSection = useGoToSection()
 
     return (
         <header className='sticky top-0 z-30 border-b border-line bg-surface'>
             <div className='mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3 sm:px-6'>
-                <span className='mr-auto font-display text-2xl font-bold'>ServFlow</span>
+                <Link to='/' className='mr-auto font-display text-2xl font-bold'>ServFlow</Link>
                 <button
                     type='button'
                     onClick={() => setIsOpen(!isOpen)}
@@ -23,12 +24,12 @@ export function LandingNavbar() {
                 >
                     Menu
                 </button>
-                <nav className={`${isOpen ? 'flex' : 'hidden'} order-last w-full flex-col gap-4 text-sm text-muted lg:order-none lg:flex lg:w-auto lg:flex-row lg:gap-6`}>
+                <nav className={`${isOpen ? 'flex' : 'hidden'} order-last w-full flex-col gap-4 text-sm text-muted lg:order-0 lg:flex lg:w-auto lg:flex-row lg:gap-6`}>
                     {NAV_LINKS.map(({ id, label }) => (
                         <button
                             key={id}
                             type='button'
-                            onClick={() => { scrollToSection(id); setIsOpen(false) }}
+                            onClick={() => { goToSection(id); setIsOpen(false) }}
                             className='cursor-pointer text-left hover:text-fg'
                         >
                             {label}

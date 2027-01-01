@@ -6,11 +6,23 @@ import { ClientHome, CreateRequest, WaitingBids, ClientOrders, MyRequests, Clien
 import { MyBids, ProviderHome, ProviderOrders, ProviderProfile, Earnings } from '@/pages/provider'
 import { NotFound } from '@/pages/notfound/NotFound'
 import { Landing } from '@/pages/landing/Landing'
+import { PublicLayout } from '@/layouts/PublicLayout'
+import { About } from '@/pages/info/About'
+import { Terms } from '@/pages/info/Terms'
+import { Privacy } from '@/pages/info/Privacy'
+import { ABOUT_PATH, PRIVACY_PATH, TERMS_PATH } from '@/constants/routes'
 
 export function AppRoutes() {
     return (
         <Routes>
             <Route path='/' element={<Landing />} />
+
+            <Route element={<PublicLayout />}>
+                <Route path={ABOUT_PATH} element={<About />} />
+                <Route path={TERMS_PATH} element={<Terms />} />
+                <Route path={PRIVACY_PATH} element={<Privacy />} />
+                <Route path='*' element={<NotFound />} />
+            </Route>
 
             <Route element={<PublicRoute />}>
                 <Route element={<AuthLayout />}>
@@ -45,8 +57,6 @@ export function AppRoutes() {
                     </Route>
                 </Route>
             </Route>
-
-            <Route path='*' element={<NotFound />} />
         </Routes>
     )
 }

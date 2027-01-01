@@ -16,3 +16,6 @@ export const PROVIDER_PROFILE_PATH = '/provider/profile'
 export const getCreateRequestPath = (category: string) => `${CREATE_REQUEST_PATH}?category=${encodeURIComponent(category)}`
 export const CLIENT_SUBSCRIPTION_PATH = '/client/subscription'
 export const PROVIDER_EARNINGS_PATH = '/provider/earnings'
+export const ABOUT_PATH = '/about'
+export const TERMS_PATH = '/terms'
+export const PRIVACY_PATH = '/privacy'

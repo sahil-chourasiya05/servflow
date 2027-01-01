@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
@@ -12,11 +12,20 @@ import { Faq } from '@/components/landing/Faq/Faq'
 import { FinalCta } from '@/components/landing/FinalCta/FinalCta'
 import { Footer } from '@/components/landing/Footer/Footer'
 import { AssistantWidget } from '@/components/assistant/AssistantWidget/AssistantWidget'
+import { useLocation } from 'react-router-dom'
+import { scrollToSection } from '@/utils/scrollToSection'
 
 gsap.registerPlugin(useGSAP, ScrollTrigger)
 
 export function Landing() {
     const root = useRef<HTMLDivElement>(null)
+
+    const section = (useLocation().state as { section?: string } | null)?.section
+
+    useEffect(() => {
+        if (section) scrollToSection(section)
+        else window.scrollTo({ top: 0, behavior: 'instant' })
+    }, [section])
 
     useGSAP(() => {
         const media = gsap.matchMedia(root)

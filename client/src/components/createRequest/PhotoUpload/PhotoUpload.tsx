@@ -77,10 +77,13 @@ export function PhotoUpload({ value, onChange, onUploadingChange }: PhotoUploadP
                 </div>
             )}
 
-            <div className='flex items-center gap-3'>
+            <div className='flex flex-col items-start gap-2'>
                 <label
-                    className={`cursor-pointer btn-secondary focus-within:ring-2 focus-within:ring-blue-500 ${isUploading ? 'pointer-events-none opacity-60' : ''
-                        }`}
+                    className={`flex w-full cursor-pointer flex-col items-center
+                        justify-center rounded-xl border border-dashed border-line
+                        px-4 py-6 text-sm font-medium hover:border-primary hover:bg-soft
+                        focus-within:ring-2 focus-within:ring-primary
+                        ${isUploading ? 'pointer-events-none opacity-60' : ''}`}
                 >
                     {src ? 'Change photo' : 'Add a photo'}
                     <input

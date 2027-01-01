@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { Button, Select, Textarea } from '@/components/ui'
+import { Button, Textarea } from '@/components/ui'
 import { getCategoryLabel, type ServiceCategory } from '@/constants/categories'
 import { DEFAULT_RADIUS_KM, MIN_DESCRIPTION_LENGTH, RADIUS_OPTIONS_KM } from '@/constants/request'
 import { useAddress, useGeolocation, useNearbyProviders } from '@/hooks'
@@ -14,8 +14,13 @@ import type { ScheduleDraft } from '@/types/request.types'
 import { useAuth } from '@/hooks/useAuth'
 import { RequestLocationField, type LocationSource } from '../RequestLocationField/RequestLocationField'
 import { PageHeader } from '@/components/common/PageHeader/PageHeader'
+import { Link } from 'react-router-dom'
+import { CLIENT_HOME_PATH } from '@/constants/routes'
+import { SCHEDULE_OPTIONS } from '@/constants/schedule'
+import { FormStep } from '../FormStep/FormStep'
+import { ChipGroup } from '../ChipGroup/ChipGroup'
 
-const RADIUS_OPTIONS = RADIUS_OPTIONS_KM.map((km) => ({ value: String(km), label: `${km} km` }))
+const RADIUS_OPTIONS = RADIUS_OPTIONS_KM.map((km) => ({ value: km as number, label: `${km} km` }))
 
 interface FormErrors {
     description?: string
@@ -128,77 +133,97 @@ export function RequestForm({ category, onCreated }: RequestFormProps) {
             ? `Send to ${selectedProviderIds.length} selected ${selectedProviderIds.length === 1 ? 'provider' : 'providers'}`
             : 'Send request'
 
+    const summary = [
+        ['Service', getCategoryLabel(category)],
+        ['Send to', mode === 'broadcast' ? `Providers within ${radiusKm} km` : `${selectedProviderIds.length} selected`],
+        ['Where', activeSource === 'saved' ? saved?.label : location ? address ?? 'Current location' : 'Not detected yet'],
+        ['When', draft.option === 'within' ? `Within ${draft.hours || '?'} hours` : SCHEDULE_OPTIONS.find((item) => item.value === draft.option)?.label],
+        ['Photo', photoUrl ? 'Added' : 'Not added'],
+    ]
+
     return (
-        <form
-            onSubmit={handleSubmit}
-            noValidate
-            className='card flex flex-col gap-5 sm:p-8'
-        >
-            <PageHeader title={`${getCategoryLabel(category)} request`}>Tell us what you need and who should get your request.</PageHeader>
-
-            <ModeSelector value={mode} onChange={setMode} />
-
-            {submitError && (
-                <p role='alert' className='alert-error'>
-                    {submitError}
-                </p>
-            )}
-
-            <RequestLocationField
-                savedAddresses={savedAddresses}
-                source={activeSource}
-                selectedIndex={savedIndex}
-                geo={geo}
-                address={address}
-                isAddressLoading={isAddressLoading}
-                error={errors.location}
-                onSourceChange={setSource}
-                onSelect={setSavedIndex}
-            />
-
-            <Select
-                label={mode === 'direct' ? 'Show providers within' : 'Send to providers within'}
-                name='radiusKm'
-                options={RADIUS_OPTIONS}
-                value={String(radiusKm)}
-                onChange={(e) => setRadiusKm(Number(e.target.value))}
-            />
-
-            {mode === 'direct' && (
-                <div className='flex flex-col gap-1'>
-                    <ProviderPicker
-                        providers={nearby.providers}
-                        selectedIds={selectedProviderIds}
-                        isLoading={nearby.isLoading}
-                        error={nearby.error}
-                        hasLocation={location !== null}
-                        radiusKm={radiusKm}
-                        onToggle={toggleProvider}
-                        onRetry={nearby.reload}
-                    />
-                    {errors.providers && <p className='text-xs text-red-600'>{errors.providers}</p>}
+        <form onSubmit={handleSubmit} noValidate className='flex flex-col gap-6'>
+            <div>
+                <Link to={CLIENT_HOME_PATH} className='text-sm text-muted hover:text-fg'>← All services</Link>
+                <div className='mt-2'>
+                    <PageHeader title={`${getCategoryLabel(category)} request`}>Four quick steps and providers can start bidding.</PageHeader>
                 </div>
-            )}
+            </div>
 
-            <ScheduleField value={draft} error={errors.schedule} onChange={setDraft} />
+            <div className='grid items-start gap-6 lg:grid-cols-[1fr_20rem]'>
+                <div className='flex flex-col gap-4'>
+                    <FormStep step={1} title='Who should get it?'>
+                        <ModeSelector value={mode} onChange={setMode} />
+                        <ChipGroup
+                            label={mode === 'direct' ? 'Show providers within' : 'Send to providers within'}
+                            options={RADIUS_OPTIONS}
+                            value={radiusKm}
+                            onChange={setRadiusKm}
+                        />
+                        {mode === 'direct' && (
+                            <div className='flex flex-col gap-1'>
+                                <ProviderPicker
+                                    providers={nearby.providers}
+                                    selectedIds={selectedProviderIds}
+                                    isLoading={nearby.isLoading}
+                                    error={nearby.error}
+                                    hasLocation={location !== null}
+                                    radiusKm={radiusKm}
+                                    onToggle={toggleProvider}
+                                    onRetry={nearby.reload}
+                                />
+                                {errors.providers && <p className='text-xs text-red-600'>{errors.providers}</p>}
+                            </div>
+                        )}
+                    </FormStep>
 
-            <Textarea
-                label='Describe the problem'
-                name='description'
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                error={errors.description}
-            />
+                    <FormStep step={2} title='Where?'>
+                        <RequestLocationField
+                            savedAddresses={savedAddresses}
+                            source={activeSource}
+                            selectedIndex={savedIndex}
+                            geo={geo}
+                            address={address}
+                            isAddressLoading={isAddressLoading}
+                            error={errors.location}
+                            onSourceChange={setSource}
+                            onSelect={setSavedIndex}
+                        />
+                    </FormStep>
 
-            <PhotoUpload
-                value={photoUrl}
-                onChange={setPhotoUrl}
-                onUploadingChange={setIsPhotoUploading}
-            />
+                    <FormStep step={3} title='When?'>
+                        <ScheduleField value={draft} error={errors.schedule} onChange={setDraft} />
+                    </FormStep>
 
-            <Button type='submit' isLoading={isSubmitting} disabled={isPhotoUploading}>
-                {submitLabel}
-            </Button>
+                    <FormStep step={4} title="What's the problem?">
+                        <Textarea
+                            label='Describe the problem'
+                            name='description'
+                            rows={5}
+                            placeholder='e.g., Ceiling fan is making noise and runs slowly'
+                            value={description}
+                            onChange={(e) => setDescription(e.target.value)}
+                            error={errors.description}
+                        />
+                        <PhotoUpload value={photoUrl} onChange={setPhotoUrl} onUploadingChange={setIsPhotoUploading} />
+                    </FormStep>
+                </div>
+
+                <aside className='card flex flex-col gap-4 lg:sticky lg:top-6'>
+                    <h2 className='font-display text-lg font-bold'>Your request</h2>
+                    <dl className='space-y-3 text-sm'>
+                        {summary.map(([label, value]) => (
+                            <div key={label} className='flex justify-between gap-4'>
+                                <dt className='text-muted'>{label}</dt>
+                                <dd className='text-right font-medium'>{value}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                    {submitError && <p role='alert' className='alert-error'>{submitError}</p>}
+                    <Button type='submit' isLoading={isSubmitting} disabled={isPhotoUploading}>{submitLabel}</Button>
+                    <p className='text-center text-xs text-muted'>No payment now. You pay only when you accept a bid.</p>
+                </aside>
+            </div>
         </form>
     )
 }

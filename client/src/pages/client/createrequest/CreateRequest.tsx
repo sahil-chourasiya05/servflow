@@ -12,7 +12,7 @@ export function CreateRequest() {
     if (!category) return <Navigate to={CLIENT_HOME_PATH} replace />
 
     return (
-        <div className='mx-auto max-w-2xl'>
+        <div className='mx-auto max-w-5xl'>
             {created ? (
                 <RequestSent request={created} />
             ) : (

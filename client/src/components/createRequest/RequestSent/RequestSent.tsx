@@ -8,7 +8,7 @@ export function RequestSent({ request }: { request: ServiceRequest }) {
     const audience = request.mode === 'direct' ? 'selected' : 'nearby'
 
     return (
-        <div className='card text-center'>
+        <div className='card mx-auto max-w-xl text-center'>
             <h2 className='text-lg font-semibold'>Request sent</h2>
             <p className='mt-2 text-sm text-gray-600'>
                 Your {getCategoryLabel(request.category).toLowerCase()} request was sent to {count}{' '}

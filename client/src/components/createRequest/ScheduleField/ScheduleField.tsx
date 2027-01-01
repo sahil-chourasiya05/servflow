@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { Input, Select } from '@/components/ui'
+import { Input } from '@/components/ui'
 import { MAX_AHEAD_MS, MIN_AHEAD_MS, SCHEDULE_OPTIONS } from '@/constants/schedule'
 import type { ScheduleDraft } from '@/types/request.types'
 import { toDateInput, toDateTimeInput } from '@/utils/schedule'
+import { ChipGroup } from '../ChipGroup/ChipGroup'
 
 interface ScheduleFieldProps {
     value: ScheduleDraft
@@ -18,12 +19,11 @@ export function ScheduleField({ value, error, onChange }: ScheduleFieldProps) {
 
     return (
         <div className='flex flex-col gap-2'>
-            <Select
+            <ChipGroup
                 label='When do you need it?'
-                name='scheduleOption'
                 options={SCHEDULE_OPTIONS}
                 value={value.option}
-                onChange={(e) => onChange({ ...value, option: e.target.value as ScheduleDraft['option'] })}
+                onChange={(option) => onChange({ ...value, option })}
             />
 
             {value.option === 'within' ? (

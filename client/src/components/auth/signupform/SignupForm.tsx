@@ -29,7 +29,7 @@ const INITIAL_FORM: FormState = {
     phone: '',
     password: '',
     confirmPassword: '',
-    addressLabel: 'Home',
+    addressLabel: '',
     category: '',
     travelFee: '',
 }
@@ -137,9 +137,23 @@ export function SignupForm() {
                 </div>
                 <Input label='Password' name='password' type='password' autoComplete='new-password' value={form.password} onChange={update('password')} error={errors.password} />
                 <Input label='Confirm password' name='confirmPassword' type='password' autoComplete='new-password' value={form.confirmPassword} onChange={update('confirmPassword')} error={errors.confirmPassword} />
+                <div className='sm:col-span-2'>
+                    <LocationField
+                        label={role === 'client' ? 'Address location' : 'Service location'}
+                        location={geo.location}
+                        isLoading={geo.isLoading}
+                        error={geo.location ? undefined : geo.error || errors.location}
+                        address={address}
+                        isAddressLoading={isAddressLoading}
+                        onDetect={geo.detect}
+                    />
+                </div>
                 {role === 'client' ? (
                     <div className='sm:col-span-2'>
-                        <Input label='Address label' name='addressLabel' placeholder='e.g., Home, Work, or Street name' value={form.addressLabel} onChange={update('addressLabel')} error={errors.addressLabel} />
+                        <Input label='Address label' name='addressLabel' placeholder='e.g., Home or Work' value={form.addressLabel} onChange={update('addressLabel')} error={errors.addressLabel} />
+                        <p className='mt-1.5 text-xs text-muted'>
+                            Add a label for your detected location to help providers find you easily.
+                        </p>
                     </div>
                 ) : (
                     <>
@@ -148,16 +162,6 @@ export function SignupForm() {
                     </>
                 )}
             </div>
-
-            <LocationField
-                label={role === 'client' ? 'Address location' : 'Service location'}
-                location={geo.location}
-                isLoading={geo.isLoading}
-                error={geo.location ? undefined : geo.error || errors.location}
-                address={address}
-                isAddressLoading={isAddressLoading}
-                onDetect={geo.detect}
-            />
 
             <Button type='submit' isLoading={isSubmitting}>
                 Sign up

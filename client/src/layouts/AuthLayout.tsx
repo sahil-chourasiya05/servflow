@@ -30,7 +30,14 @@ export function AuthLayout() {
                 </div>
             </aside>
 
-            <div className='flex flex-col px-4 py-4 sm:px-8'>
+            <img
+                src='/images/hero.jpeg'
+                alt=''
+                aria-hidden='true'
+                className='pointer-events-none fixed inset-0 h-full w-full object-cover brightness-20 opacity-30 lg:hidden'
+            />
+
+            <div className='relative flex flex-col px-4 py-4 sm:px-8'>
                 <div className='flex items-center justify-between'>
                     <Link to='/' className='text-sm text-muted hover:text-fg'>← Back to home</Link>
                     <ThemeToggle />

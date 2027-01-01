@@ -22,14 +22,12 @@ export function RoleSelector({ value, onChange }: RoleSelectorProps) {
                         role='radio'
                         aria-checked={active}
                         onClick={() => onChange(opt.value)}
-                        className={`rounded border px-3 py-2 text-left text-sm ${active
-                            ? 'border-blue-600 bg-blue-50 text-blue-700'
-                            : 'border-gray-300 text-gray-700 hover:bg-gray-50'
-                            }`
-                        }
+                        className={`cursor-pointer rounded-xl border p-4 text-left text-sm transition ${active
+                            ? 'border-primary bg-primary/10 ring-1 ring-primary'
+                            : 'border-line hover:bg-soft'}`}
                     >
                         <span className='block font-medium'>{opt.title}</span>
-                        <span className='block text-xs text-gray-500'>{opt.hint}</span>
+                        <span className='block text-xs text-muted'>{opt.hint}</span>
                     </button>
                 )
             })}

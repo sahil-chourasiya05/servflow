@@ -3,6 +3,7 @@ import { Button, Input } from '@/components/ui'
 import { OTP_LENGTH, OTP_RESEND_COOLDOWN_SECONDS } from '@/constants/otp'
 import { useAuth, useCooldown, useToast } from '@/hooks'
 import { resendVerification } from '@/services/authService'
+import { AuthAlert, AuthHeader } from '../shared/AuthParts'
 
 interface VerifyEmailFormProps {
     email: string
@@ -54,18 +55,9 @@ export function VerifyEmailForm({ email, justSent }: VerifyEmailFormProps) {
 
     return (
         <form onSubmit={handleSubmit} noValidate className='flex flex-col gap-4'>
-            <div className='text-center'>
-                <h2 className='text-lg font-semibold'>Verify your email</h2>
-                <p className='mt-1 text-sm text-gray-600'>
-                    We sent a {OTP_LENGTH}-digit code to <span className='font-medium'>{email}</span>
-                </p>
-            </div>
+            <AuthHeader title='Check your email'>Enter the {OTP_LENGTH}-digit code sent to {email}.</AuthHeader>
 
-            {error && (
-                <p role='alert' className='rounded bg-red-50 px-3 py-2 text-sm text-red-700'>
-                    {error}
-                </p>
-            )}
+            <AuthAlert message={error} />
 
             <Input
                 label='Verification code'
@@ -75,6 +67,7 @@ export function VerifyEmailForm({ email, justSent }: VerifyEmailFormProps) {
                 maxLength={OTP_LENGTH}
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
+                className='text-center text-xl tracking-[0.5em]'
             />
 
             <Button type='submit' isLoading={isSubmitting}>
@@ -85,7 +78,7 @@ export function VerifyEmailForm({ email, justSent }: VerifyEmailFormProps) {
                 type='button'
                 onClick={handleResend}
                 disabled={isResending || cooldown.remaining > 0}
-                className='text-sm text-blue-600 underline disabled:text-gray-400 disabled:no-underline'
+                className='text-sm font-medium text-primary hover:underline disabled:text-muted disabled:no-underline'
             >
                 {cooldown.remaining > 0 ? `Resend code in ${cooldown.remaining}s` : 'Resend code'}
             </button>

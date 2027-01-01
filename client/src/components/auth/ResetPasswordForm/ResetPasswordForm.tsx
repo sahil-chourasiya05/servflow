@@ -6,6 +6,7 @@ import { LOGIN_PATH } from '@/constants/routes'
 import { useCooldown, useToast } from '@/hooks'
 import { forgotPassword, resetPassword } from '@/services/authService'
 import { MIN_PASSWORD_LENGTH } from '@/utils/validators'
+import { AuthAlert, AuthHeader } from '../shared/AuthParts'
 
 interface ResetPasswordFormProps {
     email: string
@@ -69,18 +70,9 @@ export function ResetPasswordForm({ email, justSent }: ResetPasswordFormProps) {
 
     return (
         <form onSubmit={handleSubmit} noValidate className='flex flex-col gap-4'>
-            <div className='text-center'>
-                <h2 className='text-lg font-semibold'>Reset your password</h2>
-                <p className='mt-1 text-sm text-gray-600'>
-                    Enter the code sent to <span className='font-medium'>{email}</span>
-                </p>
-            </div>
+            <AuthHeader title='Reset password'>Enter the code sent to {email}.</AuthHeader>
 
-            {error && (
-                <p role='alert' className='rounded bg-red-50 px-3 py-2 text-sm text-red-700'>
-                    {error}
-                </p>
-            )}
+            <AuthAlert message={error} />
 
             <Input
                 label='Reset code'
@@ -90,6 +82,7 @@ export function ResetPasswordForm({ email, justSent }: ResetPasswordFormProps) {
                 maxLength={OTP_LENGTH}
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/\D/g, ''))}
+                className='text-center text-xl tracking-[0.5em]'
             />
             <Input
                 label='New password'
@@ -116,7 +109,7 @@ export function ResetPasswordForm({ email, justSent }: ResetPasswordFormProps) {
                 type='button'
                 onClick={handleResend}
                 disabled={isResending || cooldown.remaining > 0}
-                className='text-sm text-blue-600 underline disabled:text-gray-400 disabled:no-underline'
+                className='text-sm font-medium text-primary hover:underline disabled:text-muted disabled:no-underline'
             >
                 {cooldown.remaining > 0 ? `Resend code in ${cooldown.remaining}s` : 'Resend code'}
             </button>

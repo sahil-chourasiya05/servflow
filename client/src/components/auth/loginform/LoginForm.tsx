@@ -5,6 +5,7 @@ import { useAuth } from '@/hooks/useAuth'
 import { isValidEmail } from '@/utils/validators'
 import { ApiRequestError } from '@/services/api'
 import { FORGOT_PASSWORD_PATH, VERIFY_EMAIL_PATH } from '@/constants/routes'
+import { AuthAlert, AuthHeader } from '../shared/AuthParts'
 
 interface FieldErrors {
     email?: string
@@ -51,13 +52,9 @@ export function LoginForm() {
 
     return (
         <form onSubmit={handleSubmit} noValidate className='flex flex-col gap-4'>
-            <h2 className='text-center text-lg font-semibold'>Log in to your account</h2>
+            <AuthHeader title='Welcome back'>Log in to manage your bookings.</AuthHeader>
 
-            {submitError && (
-                <p role='alert' className='rounded bg-red-50 px-3 py-2 text-sm text-red-700'>
-                    {submitError}
-                </p>
-            )}
+            <AuthAlert message={submitError} />
 
             <Input
                 label='Email'
@@ -78,8 +75,8 @@ export function LoginForm() {
                 onChange={(e) => setPassword(e.target.value)}
                 error={fieldErrors.password}
             />
-            
-            <Link to={FORGOT_PASSWORD_PATH} className='self-end text-sm text-blue-600 underline'>
+
+            <Link to={FORGOT_PASSWORD_PATH} className='self-end text-sm font-medium text-primary hover:underline'>
                 Forgot password?
             </Link>
 
@@ -87,9 +84,9 @@ export function LoginForm() {
                 Log in
             </Button>
 
-            <p className='text-center text-sm text-gray-600'>
+            <p className='text-center text-sm text-muted'>
                 New to ServFlow?{' '}
-                <Link to='/signup' className='text-blue-600 underline'>
+                <Link to='/signup' className='font-medium text-primary hover:underline'>
                     Sign up
                 </Link>
             </p>

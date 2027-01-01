@@ -21,15 +21,15 @@ export function LocationField({
 }: LocationFieldProps) {
     return (
         <div className='flex flex-col gap-1'>
-            <span className='text-sm font-medium text-gray-700'>{label}</span>
+            <span className='text-sm font-medium text-fg'>{label}</span>
             <div className='flex items-center gap-3'>
                 <button
                     type='button'
                     onClick={onDetect}
                     disabled={isLoading}
-                    className='rounded border border-gray-300 px-3 py-2 text-sm hover:bg-gray-50 disabled:opacity-60'
+                    className='h-11 cursor-pointer rounded-lg border border-line px-4 text-sm font-medium hover:bg-soft disabled:opacity-60'
                 >
-                    {isLoading ? 'Detecting...' : location ? 'Detect again' : 'Detect my location'}
+                    {isLoading ? 'Detecting...' : location ? 'Refresh location' : 'Get my location'}
                 </button>
                 {location && (
                     <span className='text-xs text-green-700'>

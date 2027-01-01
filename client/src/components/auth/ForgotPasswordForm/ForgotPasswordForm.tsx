@@ -4,6 +4,7 @@ import { Button, Input } from '@/components/ui'
 import { LOGIN_PATH, RESET_PASSWORD_PATH } from '@/constants/routes'
 import { forgotPassword } from '@/services/authService'
 import { isValidEmail } from '@/utils/validators'
+import { AuthAlert, AuthHeader } from '../shared/AuthParts'
 
 export function ForgotPasswordForm() {
     const navigate = useNavigate()
@@ -32,18 +33,9 @@ export function ForgotPasswordForm() {
 
     return (
         <form onSubmit={handleSubmit} noValidate className='flex flex-col gap-4'>
-            <div className='text-center'>
-                <h2 className='text-lg font-semibold'>Forgot your password?</h2>
-                <p className='mt-1 text-sm text-gray-600'>
-                    Enter your email and we will send you a code to reset it.
-                </p>
-            </div>
+            <AuthHeader title='Forgot password?'>We will email you a code to reset it.</AuthHeader>
 
-            {error && (
-                <p role='alert' className='rounded bg-red-50 px-3 py-2 text-sm text-red-700'>
-                    {error}
-                </p>
-            )}
+            <AuthAlert message={error} />
 
             <Input
                 label='Email'
@@ -58,7 +50,7 @@ export function ForgotPasswordForm() {
                 Send code
             </Button>
 
-            <Link to={LOGIN_PATH} className='text-center text-sm text-blue-600 underline'>
+            <Link to={LOGIN_PATH} className='text-center text-sm font-medium text-primary hover:underline'>
                 Back to login
             </Link>
         </form>

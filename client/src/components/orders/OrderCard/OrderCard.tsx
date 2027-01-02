@@ -6,7 +6,6 @@ import { OrderStatusBadge } from '../OrderStatusBadge/OrderStatusBadge'
 import { MAX_RATING } from '@/constants/review'
 import { ReviewForm } from '../ReviewForm/ReviewForm'
 import { useState } from 'react'
-import { ChatBox } from '../ChatBox/ChatBox'
 import { PhotoThumbnail } from '@/components/common'
 import { StartOtpDisplay } from '../StartOtpDisplay/StartOtpDisplay'
 import { StartOtpForm } from '../StartOtpForm/StartOtpForm'
@@ -58,7 +57,6 @@ interface OrderCardProps {
 export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: OrderCardProps) {
     const other = role === 'client' ? order.provider : order.client
     const otherParty = typeof other === 'string' ? null : other
-    const [isChatOpen, setIsChatOpen] = useState(false)
     const [isOtpOpen, setIsOtpOpen] = useState(false)
     const [isDisputeOpen, setIsDisputeOpen] = useState(false)
 
@@ -85,28 +83,28 @@ export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: O
     }
 
     return (
-        <div className='rounded bg-white p-4 shadow'>
+        <div className='flex flex-col'>
             <div className='flex items-start justify-between gap-3'>
                 <div>
                     <p className='font-medium'>{getCategoryLabel(order.request.category)}</p>
-                    <p className='text-xs text-gray-500'>
+                    <p className='text-xs text-muted'>
                         {new Date(order.createdAt).toLocaleString()}
                     </p>
                 </div>
                 <OrderStatusBadge status={order.status} />
             </div>
 
-            <p className='mt-2 text-sm text-gray-700'>{order.request.description}</p>
-            {order.request.address && <p className='mt-1 text-xs text-gray-500'>Service location: {order.request.address}</p>}
+            <p className='mt-2 text-sm text-muted'>{order.request.description}</p>
+            {order.request.address && <p className='mt-1 text-xs text-muted'>Service location: {order.request.address}</p>}
             {order.request.photoUrl && (
                 <PhotoThumbnail src={order.request.photoUrl} alt='Problem photo' />
             )}
 
             {otherParty && (
                 <p className='mt-3 text-sm'>
-                    <span className='text-gray-500'>{role === 'client' ? 'Provider: ' : 'Client: '}</span>
+                    <span className='text-muted'>{role === 'client' ? 'Provider: ' : 'Client: '}</span>
                     {otherParty.name} ·{' '}
-                    <a href={`tel:${otherParty.phone}`} className='text-blue-600 underline'>
+                    <a href={`tel:${otherParty.phone}`} className='text-primary underline'>
                         {otherParty.phone}
                     </a>
                 </p>
@@ -114,8 +112,8 @@ export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: O
 
             {role === 'client' && order.totalPaid !== null ? (
                 <>
-                    <p className='mt-2 text-sm text-gray-600'>visit: {formatVisit(order.scheduledAt)}</p>
-                    <dl className='mt-2 space-y-1 rounded bg-gray-50 px-3 py-2 text-sm'>
+                    <p className='mt-2 text-sm text-muted'>visit: {formatVisit(order.scheduledAt)}</p>
+                    <dl className='mt-2 space-y-1 rounded-xl bg-soft px-3 py-2 text-sm'>
                         <div className='flex justify-between'>
                             <dt>Service Fee</dt>
                             <dd>₹{order.price}</dd>
@@ -124,7 +122,7 @@ export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: O
                             <dt>Platform fee</dt>
                             <dd>+ ₹{order.totalPaid - order.price}</dd>
                         </div>
-                        <div className='flex justify-between border-t border-gray-200 pt-1 text-base font-semibold'>
+                        <div className='flex justify-between border-t border-line pt-1 text-base font-semibold'>
                             <dt>Total</dt>
                             <dd>₹{order.totalPaid}</dd>
                         </div>
@@ -133,7 +131,7 @@ export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: O
             ) : (
                 <div className='mt-2 flex items-baseline gap-4'>
                     <span className='text-lg font-semibold'>₹{order.price}</span>
-                    <span className='text-sm text-gray-600'>visit: {formatVisit(order.scheduledAt)}</span>
+                    <span className='text-sm text-muted'>visit: {formatVisit(order.scheduledAt)}</span>
                 </div>
             )}
 
@@ -164,16 +162,16 @@ export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: O
                             <p className='text-amber-600'>
                                 {'★'.repeat(order.review.rating)}
                                 {'☆'.repeat(MAX_RATING - order.review.rating)}
-                                <span className='ml-2 text-gray-500'>
+                                <span className='ml-2 text-muted'>
                                     {role === 'client' ? 'Your rating' : 'Client rating'}
                                 </span>
                             </p>
-                            {order.review.comment && <p className='mt-1 text-gray-700'>{order.review.comment}</p>}
+                            {order.review.comment && <p className='mt-1 text-muted'>{order.review.comment}</p>}
                         </div>
                     ) : role === 'client' ? (
                         <ReviewForm orderId={order._id} onSubmitted={onUpdated} />
                     ) : (
-                        <p className='text-sm text-gray-500'>Waiting for the client to rate this job.</p>
+                        <p className='text-sm text-muted'>Waiting for the client to rate this job.</p>
                     )}
                 </div>
             )}
@@ -195,7 +193,7 @@ export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: O
                                 type='button'
                                 disabled={pendingAction !== null}
                                 onClick={() => handleClick(action)}
-                                className='rounded border border-gray-300 px-4 py-2 text-sm hover:bg-gray-50 disabled:opacity-60'
+                                className='btn-secondary'
                             >
                                 {pendingAction === action ? 'Please wait...' : label}
                             </button>
@@ -213,28 +211,7 @@ export function OrderCard({ order, role, pendingAction, onAction, onUpdated }: O
                     )}
                 </div>
             )}
-            <div className='mt-3'>
-                <button
-                    type='button'
-                    onClick={() => setIsChatOpen((open) => !open)}
-                    className='text-sm text-blue-600 underline'
-                >
-                    {isChatOpen ? 'Hide chat' : 'Chat'}
-                </button>
 
-                {!isChatOpen && order.unreadCount > 0 && (
-                    <span className='ml-2 rounded-full bg-red-600 px-1.5 py-0.5 text-xs text-white'>
-                        {order.unreadCount}
-                    </span>
-                )}
-
-                {isChatOpen && (
-                    <ChatBox
-                        orderId={order._id}
-                        canSend={order.status !== 'completed' && order.status !== 'cancelled'}
-                    />
-                )}
-            </div>
         </div>
     )
 }

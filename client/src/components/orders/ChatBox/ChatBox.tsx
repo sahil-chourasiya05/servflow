@@ -58,16 +58,16 @@ export function ChatBox({ orderId, canSend }: ChatBoxProps) {
     }
 
     return (
-        <div className='mt-3 rounded border border-gray-200'>
+        <div className='mt-3 rounded-xl border border-line'>
             <div ref={listRef} className='flex h-64 flex-col gap-2 overflow-y-auto p-3'>
                 {isLoading ? (
-                    <p className='text-sm text-gray-500'>Loading messages...</p>
+                    <p className='text-sm text-muted'>Loading messages...</p>
                 ) : error ? (
                     <p role='alert' className='text-sm text-red-700'>
                         {error}
                     </p>
                 ) : messages.length === 0 ? (
-                    <p className='text-sm text-gray-500'>No messages yet. Say hello!</p>
+                    <p className='text-sm text-muted'>No messages yet. Say hello!</p>
                 ) : (
                     messages.map((message) => {
                         const isMine = message.senderId === user?._id
@@ -76,13 +76,13 @@ export function ChatBox({ orderId, canSend }: ChatBoxProps) {
                             <div
                                 key={message.id}
                                 className={`max-w-[80%] rounded px-3 py-2 text-sm ${isMine
-                                    ? 'self-end bg-blue-600 text-white'
-                                    : 'self-start bg-gray-100 text-gray-800'
+                                    ? 'self-end bg-primary text-on-primary'
+                                    : 'self-start bg-soft text-fg'
                                     }`}
                             >
-                                <p className='whitespace-pre-wrap break-words'>{message.text}</p>
+                                <p className='whitespace-pre-wrap wrap-break-words'>{message.text}</p>
                                 <p
-                                    className={`mt-1 text-[10px] ${isMine ? 'text-blue-100' : 'text-gray-500'
+                                    className={`mt-1 text-[10px] ${isMine ? 'opacity-80' : 'text-muted'
                                         }`}
                                 >
                                     {new Date(message.createdAt).toLocaleTimeString([], {
@@ -97,21 +97,21 @@ export function ChatBox({ orderId, canSend }: ChatBoxProps) {
             </div>
 
             {canSend ? (
-                <form onSubmit={handleSubmit} className='flex gap-2 border-t border-gray-200 p-2'>
+                <form onSubmit={handleSubmit} className='flex gap-2 border-t border-line p-2'>
                     <input
                         value={text}
                         onChange={(e) => setText(e.target.value)}
                         maxLength={MAX_MESSAGE_LENGTH}
                         placeholder='Type a message'
                         aria-label='Message'
-                        className='flex-1 rounded border border-gray-300 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500'
+                        className='flex-1 rounded-xl border border-line px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-500'
                     />
                     <Button type='submit' isLoading={isSending}>
                         Send
                     </Button>
                 </form>
             ) : (
-                <p className='border-t border-gray-200 p-2 text-xs text-gray-500'>
+                <p className='border-t border-line p-2 text-xs text-muted'>
                     Chat is closed for this order.
                 </p>
             )}

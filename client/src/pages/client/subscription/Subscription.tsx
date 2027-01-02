@@ -10,6 +10,7 @@ import {
 } from '@/services/subscriptionService'
 import { openCheckout } from '@/utils/razorpay'
 import { PurchasedBadge } from '@/components/common/PurchasedBadge/PurchasedBadge'
+import { PageHeader } from '@/components/common/PageHeader/PageHeader'
 
 export function Subscription() {
     const { user } = useAuth()
@@ -57,44 +58,49 @@ export function Subscription() {
         }
     }
 
-    return (
-        <div className='mx-auto flex max-w-xl flex-col gap-4'>
-            <div>
-                <h2 className='text-lg font-semibold'>Subscription</h2>
-                <p className='text-sm text-gray-500'>Pay ₹0 platform fee while your plan is active.</p>
-            </div>
+    const sixMonth = info?.plans.find((plan) => plan.id === 'six_months')
+    const yearly = info?.plans.find((plan) => plan.id === 'yearly')
+    const saving = sixMonth && yearly ? sixMonth.price * 2 - yearly.price : 0
 
-            {error && (
-                <p role='alert' className='rounded bg-red-50 px-3 py-2 text-sm text-red-700'>{error}</p>
-            )}
+    return (
+        <div className='mx-auto flex max-w-3xl flex-col gap-6'>
+            <PageHeader title='Subscription'>Pay ₹0 platform fee while your plan is active.</PageHeader>
+
+            {error && <p role='alert' className='alert-error'>{error}</p>}
 
             {info?.isActive && info.expiresAt && (
-                <p className='rounded bg-green-50 px-3 py-2 text-sm text-green-700'>
+                <p className='rounded-xl bg-green-500/15 px-4 py-3 text-sm font-medium text-green-600'>
                     Active till {new Date(info.expiresAt).toLocaleDateString()}. Buying again extends it.
                 </p>
             )}
 
-            {!info && !error && <p className='text-sm text-gray-500'>Loading...</p>}
+            {!info && !error && <p className='text-sm text-muted'>Loading...</p>}
 
-            {info?.plans.map((plan) => (
-                <div key={plan.id} className='flex items-center justify-between rounded bg-white p-4 shadow'>
-                    <div>
-                        <p className='flex items-center gap-2 font-medium'>
-                            {plan.label}
-                            {info.activePlans.includes(plan.id) && <PurchasedBadge />}
-                        </p>
-                        <p className='text-xl font-semibold'>₹{plan.price}</p>
+            <div className='grid gap-4 sm:grid-cols-2'>
+                {info?.plans.map((plan) => (
+                    <div key={plan.id} className={`card flex flex-col gap-4 p-6 px-8 ${plan.id === 'yearly' ? 'border-primary ring-1 ring-primary' : ''}`}>
+                        <div className='flex items-center justify-between gap-2'>
+                            <p className='flex items-center gap-2 font-semibold'>
+                                {plan.label}
+                                {info.activePlans.includes(plan.id) && <PurchasedBadge />}
+                            </p>
+                            {plan.id === 'yearly' && saving > 0 && (
+                                <span className='badge bg-primary/10 text-primary'>Best value · save ₹{saving}</span>
+                            )}
+                        </div>
+                        <p className='font-sans text-4xl font-bold'>₹{plan.price}</p>
+                        <ul className='space-y-2 text-sm text-muted'>
+                            <li>✓ ₹0 platform fee on every booking</li>
+                            <li>✓ Extends your current plan if active</li>
+                        </ul>
+                        <Button type='button' isLoading={payingPlan === plan.id} disabled={payingPlan !== null} onClick={() => handleBuy(plan.id)}>
+                            {info.isActive ? 'Extend' : 'Buy'}
+                        </Button>
                     </div>
-                    <Button
-                        type='button'
-                        isLoading={payingPlan === plan.id}
-                        disabled={payingPlan !== null}
-                        onClick={() => handleBuy(plan.id)}
-                    >
-                        {info.isActive ? 'Extend' : 'Buy'}
-                    </Button>
-                </div>
-            ))}
+                ))}
+            </div>
+
+            <p className='text-xs text-muted'>Without a plan the platform fee is ₹40 for a service fee up to ₹1000 and ₹60 above it.</p>
         </div>
     )
 }

@@ -4,8 +4,10 @@ import { useActivityDot } from '@/hooks/useActivityDot'
 import { SOCKET_EVENTS } from '@/socket/events'
 import { AssistantWidget } from '@/components/assistant/AssistantWidget/AssistantWidget'
 import { AppHeader } from '@/components/common'
+import { useChatUnread } from '@/hooks'
 
 export function ProviderLayout() {
+    const { unreadCount } = useChatUnread()
     const hasNewJobs = useActivityDot(PROVIDER_ORDERS_PATH, SOCKET_EVENTS.BID_ACCEPTED)
 
     return (
@@ -14,7 +16,7 @@ export function ProviderLayout() {
                 links={[
                     { to: PROVIDER_HOME_PATH, label: 'Home', end: true },
                     { to: PROVIDER_BIDS_PATH, label: 'My bids' },
-                    { to: PROVIDER_ORDERS_PATH, label: 'My jobs', dot: hasNewJobs },
+                    { to: PROVIDER_ORDERS_PATH, label: 'My jobs', dot: hasNewJobs, count: unreadCount },
                     { to: PROVIDER_EARNINGS_PATH, label: 'Earnings' },
                     { to: PROVIDER_PROFILE_PATH, label: 'Profile' },
                 ]}

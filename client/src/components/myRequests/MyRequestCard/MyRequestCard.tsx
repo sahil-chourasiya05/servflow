@@ -60,7 +60,11 @@ export function MyRequestCard({ request, isCancelling, onCancel }: MyRequestCard
                 )}
             </div>
 
-            {request.photoUrl && <PhotoThumbnail src={request.photoUrl} alt='Problem photo' />}
+            {request.photoUrl && (
+                <div>
+                    <PhotoThumbnail src={request.photoUrl} alt='Problem photo' />
+                </div>
+            )}
 
             <div className='mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4'>
                 <p className='text-sm text-muted'>

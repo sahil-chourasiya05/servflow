@@ -39,11 +39,11 @@ export function ChangePasswordForm() {
     }
 
     return (
-        <form onSubmit={handleSubmit} noValidate className='flex flex-col gap-4 rounded-xl bg-white p-6 shadow'>
+        <form onSubmit={handleSubmit} noValidate className='flex flex-col gap-4 card sm:p-6'>
             <h3 className='font-semibold'>Change password</h3>
 
             {error && (
-                <p role='alert' className='rounded bg-red-50 px-3 py-2 text-sm text-red-700'>
+                <p role='alert' className='alert-error'>
                     {error}
                 </p>
             )}

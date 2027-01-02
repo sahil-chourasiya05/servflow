@@ -82,18 +82,18 @@ export function ProfileDetailsForm() {
     }
 
     return (
-        <form onSubmit={handleSubmit} noValidate className='flex flex-col gap-4 rounded-xl bg-white p-6 shadow'>
+        <form onSubmit={handleSubmit} noValidate className='flex flex-col gap-4 card sm:p-6'>
             <h3 className='font-semibold'>Your details</h3>
 
             {submitError && (
-                <p role='alert' className='rounded bg-red-50 px-3 py-2 text-sm text-red-700'>
+                <p role='alert' className='alert-error'>
                     {submitError}
                 </p>
             )}
 
             <div className='flex flex-col gap-1'>
                 <Input label='Email' name='email' value={user?.email ?? ''} disabled readOnly />
-                <p className='text-xs text-gray-500'>Email cannot be changed.</p>
+                <p className='text-xs text-muted'>Email cannot be changed.</p>
             </div>
 
             <Input label='Full name' name='name' value={name} onChange={(e) => setName(e.target.value)} error={errors.name} />

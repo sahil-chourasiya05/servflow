@@ -60,20 +60,20 @@ export function SavedAddresses() {
     }
 
     return (
-        <div className='flex flex-col gap-4 rounded-xl bg-white p-6 shadow'>
+        <div className='flex flex-col gap-4 card sm:p-6'>
             <h3 className='font-semibold'>
                 Saved addresses ({addresses.length}/{MAX_SAVED_ADDRESSES})
             </h3>
 
             {addresses.length === 0 ? (
-                <p className='text-sm text-gray-500'>No saved addresses yet.</p>
+                <p className='text-sm text-muted'>No saved addresses yet.</p>
             ) : (
                 <ul className='flex flex-col gap-2'>
                     {addresses.map((address, index) => (
-                        <li key={`${address.label}-${index}`} className='flex items-center justify-between rounded border border-gray-200 px-3 py-2 text-sm'>
+                        <li key={`${address.label}-${index}`} className='flex items-center justify-between rounded-xl border border-gray-200 px-3 py-2 text-sm'>
                             <span>
                                 <span className='font-medium'>{address.label}</span>
-                                <span className='ml-2 text-xs text-gray-500'>
+                                <span className='ml-2 text-xs text-muted'>
                                     {address.address ||
                                         `(${address.location.coordinates[1].toFixed(4)}, ${address.location.coordinates[0].toFixed(4)})`}
                                 </span>
@@ -87,7 +87,6 @@ export function SavedAddresses() {
             )}
 
             <div className='flex flex-col gap-3 border-t border-gray-100 pt-4'>
-                <Input label='New address label' name='addressLabel' placeholder='Home, Office...' value={label} onChange={(e) => setLabel(e.target.value)} />
                 <LocationField
                     label='Location of this address'
                     location={geo.location}
@@ -97,8 +96,9 @@ export function SavedAddresses() {
                     isAddressLoading={detected.isLoading}
                     onDetect={geo.detect}
                 />
+                <Input label='New address label' name='addressLabel' placeholder='Home, Office...' value={label} onChange={(e) => setLabel(e.target.value)} />
                 <div>
-                    <button type='button' onClick={handleAdd} className='rounded border border-gray-300 px-4 py-2 text-sm hover:bg-gray-50'>
+                    <button type='button' onClick={handleAdd} className='btn-secondary'>
                         Add address
                     </button>
                 </div>

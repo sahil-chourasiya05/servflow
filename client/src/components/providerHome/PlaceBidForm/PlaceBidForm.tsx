@@ -77,7 +77,7 @@ export function PlaceBidForm({ requestId, onPlaced, onCancel, schedule }: PlaceB
     return (
         <form onSubmit={handleSubmit} noValidate className='flex flex-col gap-3'>
             {submitError && (
-                <p role='alert' className='rounded bg-red-50 px-3 py-2 text-sm text-red-700'>
+                <p role='alert' className='alert-error'>
                     {submitError}
                 </p>
             )}
@@ -90,10 +90,10 @@ export function PlaceBidForm({ requestId, onPlaced, onCancel, schedule }: PlaceB
                 onChange={(e) => setPrice(e.target.value)}
                 error={errors.price}
             />
-            <p className='text-xs text-amber-700'>
+            <p className='text-xs text-amber-600'>
                 Include your travel fee in this price. No extra travel charge is paid.
             </p>
-            <p className='text-xs text-gray-500'>Client needs: {formatSchedule(schedule)}</p>
+            <p className='text-xs text-muted'>Client needs: {formatSchedule(schedule)}</p>
             <Input
                 label='When can you visit?'
                 name='visitTime'
@@ -118,7 +118,7 @@ export function PlaceBidForm({ requestId, onPlaced, onCancel, schedule }: PlaceB
                 <button
                     type='button'
                     onClick={onCancel}
-                    className='rounded border border-gray-300 px-4 py-2 text-sm hover:bg-gray-50'
+                    className='btn-secondary'
                 >
                     Cancel
                 </button>

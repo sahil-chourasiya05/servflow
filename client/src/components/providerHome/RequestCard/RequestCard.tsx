@@ -16,25 +16,30 @@ export function RequestCard({ request, onBidPlaced }: RequestCardProps) {
     const { myBid } = request
 
     return (
-        <div className='rounded bg-white p-4 shadow'>
-            <div className='flex items-center justify-between'>
-                <span className='font-medium'>{getCategoryLabel(request.category)}</span>
-                <span className='text-xs text-gray-500'>
-                    {new Date(request.createdAt).toLocaleTimeString()}
+        <article className='card flex flex-col gap-4'>
+            <div className='flex items-start justify-between gap-3'>
+                <div>
+                    <h3 className='font-semibold'>{getCategoryLabel(request.category)}</h3>
+                    <p className='text-xs text-muted'>Posted {new Date(request.createdAt).toLocaleString()}</p>
+                </div>
+                <span className='badge bg-primary/10 text-primary'>
+                    {request.mode === 'direct' ? 'Sent to you' : 'Nearby'}
                 </span>
             </div>
-            <p className='mt-2 text-sm text-gray-700'>{request.description}</p>
-            <p className='mt-1 text-sm font-medium text-gray-700'>Needed: {formatSchedule(request.schedule)}</p>
-            {request.address && <p className='mt-1 text-xs text-gray-500'>Location: {request.address}</p>}
-            {request.photoUrl && <PhotoThumbnail src={request.photoUrl} alt='Problem photo' />}
-            <span className='mt-3 inline-block rounded bg-blue-50 px-2 py-1 text-xs text-blue-700'>
-                {request.mode === 'direct' ? 'Sent to you directly' : 'Nearby request'}
-            </span>
 
-            <div className='mt-4'>
+            <p className='text-sm'>{request.description}</p>
+
+            <div className='space-y-1 rounded-xl bg-soft p-3 text-sm'>
+                <p><span className='text-muted'>Needed:</span> {formatSchedule(request.schedule)}</p>
+                {request.address && <p><span className='text-muted'>Location:</span> {request.address}</p>}
+            </div>
+
+            {request.photoUrl && <div><PhotoThumbnail src={request.photoUrl} alt='Problem photo' /></div>}
+
+            <div className='mt-auto border-t border-line pt-4'>
                 {myBid ? (
-                    <p className='rounded bg-green-50 px-3 py-2 text-sm text-green-700'>
-                        Your bid: ₹{myBid.price} · {formatVisit(myBid.scheduledAt)} min (waiting for the client)
+                    <p className='rounded-xl bg-green-500/15 px-3 py-2 text-sm text-green-600'>
+                        Your bid: ₹{myBid.price} · {formatVisit(myBid.scheduledAt)} (waiting for the client)
                     </p>
                 ) : isBidding ? (
                     <PlaceBidForm
@@ -47,11 +52,9 @@ export function RequestCard({ request, onBidPlaced }: RequestCardProps) {
                         onCancel={() => setIsBidding(false)}
                     />
                 ) : (
-                    <Button type='button' onClick={() => setIsBidding(true)}>
-                        Place bid
-                    </Button>
+                    <Button type='button' onClick={() => setIsBidding(true)}>Place bid</Button>
                 )}
             </div>
-        </div>
+        </article>
     )
 }
